@@ -437,16 +437,19 @@ a {
 .vert {
   position: absolute;
   left: 18px;
-  top: 38%;
+  top: 34%;
+  max-height: 42%;
+  overflow: hidden;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   font-family: "Barlow Condensed", sans-serif;
   font-weight: 600;
-  letter-spacing: 0.3em;
-  font-size: 13px;
+  letter-spacing: 0.28em;
+  font-size: 12px;
   color: rgba(255, 255, 255, 0.4);
   text-transform: uppercase;
   z-index: 3;
+  white-space: nowrap;
 }
 
 .ticker-wrap {

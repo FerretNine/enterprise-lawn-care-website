@@ -56,7 +56,9 @@ export function HolidayLighting() {
     <main>
       <section className="hl-hero" aria-labelledby="hl-hero-heading">
         <div>
-          <span className="eyebrow">Seasonal service</span>
+          <span className="tag" style={{ color: 'var(--lime)' }}>
+            Seasonal service
+          </span>
           <h1 className="H" id="hl-hero-heading">
             Holiday lighting for homes <span>&amp; businesses</span>
           </h1>
