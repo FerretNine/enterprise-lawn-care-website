@@ -7,7 +7,7 @@ Production website for [Enterprise Lawn Care](https://www.enterpriselawncarekc.c
 - Vite + React 19 + TypeScript
 - React Router (`/` and `/holiday-lighting`)
 - Tailwind CSS v4 + custom Concept 3 styles
-- Static deploy ready (Vercel / Cloudflare / Render)
+- Static deploy ready for Cloudflare Pages
 
 ## Scripts
 
@@ -17,6 +17,12 @@ npm run dev
 npm run build
 npm run preview
 ```
+
+## Deploy (Cloudflare Pages)
+
+- Build command: `npm run build`
+- Output directory: `dist`
+- SPA fallback: `public/_redirects` → `/* /index.html 200` (copied into `dist/_redirects` on build) so direct loads/refreshes of `/holiday-lighting` do not 404
 
 ## Routes & links
 
