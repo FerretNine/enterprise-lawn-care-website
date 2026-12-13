@@ -16,6 +16,8 @@ export function BeforeAfter({
 }: Props) {
   const [pos, setPos] = useState(58)
   const dragging = useRef(false)
+  const axis = useRef<'h' | 'v' | null>(null)
+  const start = useRef<{ x: number; y: number } | null>(null)
   const frame = useRef<HTMLDivElement>(null)
 
   const updateFromClientX = useCallback((clientX: number) => {
@@ -28,17 +30,35 @@ export function BeforeAfter({
 
   const onPointerDown = (e: React.PointerEvent) => {
     dragging.current = true
+    axis.current = null
+    start.current = { x: e.clientX, y: e.clientY }
     ;(e.target as HTMLElement).setPointerCapture?.(e.pointerId)
-    updateFromClientX(e.clientX)
   }
 
   const onPointerMove = (e: React.PointerEvent) => {
-    if (!dragging.current) return
+    if (!dragging.current || !start.current) return
+
+    if (axis.current === null) {
+      const dx = Math.abs(e.clientX - start.current.x)
+      const dy = Math.abs(e.clientY - start.current.y)
+      if (dx < 8 && dy < 8) return
+      axis.current = dx > dy ? 'h' : 'v'
+      if (axis.current === 'v') {
+        dragging.current = false
+        return
+      }
+      updateFromClientX(start.current.x)
+    }
+
+    if (axis.current !== 'h') return
+    e.preventDefault()
     updateFromClientX(e.clientX)
   }
 
   const onPointerUp = () => {
     dragging.current = false
+    axis.current = null
+    start.current = null
   }
 
   const onKeyDown = (e: React.KeyboardEvent) => {
