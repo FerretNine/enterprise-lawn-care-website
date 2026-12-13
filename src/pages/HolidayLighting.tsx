@@ -164,8 +164,11 @@ export function HolidayLighting() {
             Ready to light up <span>your season?</span>
           </h2>
           <p>
-            Contact Us — Enterprise Lawn Care, {ADDRESS_FULL}. Call us: {PHONE}. Or send the estimate
-            request and we’ll follow up.
+            Contact Us — Enterprise Lawn Care, {ADDRESS_FULL}. Call us:{' '}
+            <a className="phone" href={PHONE_TEL}>
+              {PHONE}
+            </a>
+            . Or send the estimate request and we’ll follow up.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 28 }}>
             <a className="btn b-ink" href={PHONE_TEL}>

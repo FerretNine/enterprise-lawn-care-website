@@ -62,7 +62,12 @@ export function Home() {
           Enterprise Lawn Care · One-stop lawn care solution
         </div>
         <div className="copy">
-          <span className="tag">Grain Valley · Odessa · Oak Grove · Blue Springs</span>
+          <span className="tag hero-towns">
+            <span>Grain Valley</span>
+            <span>Odessa</span>
+            <span>Oak Grove</span>
+            <span>Blue Springs</span>
+          </span>
           <h1 className="H" id="hero-heading">
             Sharp lines.
             <span className="l">Healthy lawns.</span>

@@ -44,9 +44,12 @@ type MapOptions = {
   hq?: boolean
 }
 
+type LabelPlace = 'above' | 'below' | 'left' | 'right'
+
 export function buildServiceMapSvg(o: MapOptions): string {
   const W = o.w || 640
   const H = o.h || 480
+  const narrow = W < 600
   const L0 = o.l0 ?? -94.72
   const L1 = o.l1 ?? -93.8
   const span = (L1 - L0) * 0.777 * (H / W)
@@ -62,6 +65,9 @@ export function buildServiceMapSvg(o: MapOptions): string {
   const path = (pts: number[][]) =>
     'M' + pts.map((p) => P(p[0], p[1]).join(',')).join(' L')
   const t = o.theme
+  const fs = narrow ? Math.max(13, Math.round(t.fs * (W / 620))) : t.fs
+  const ring = narrow ? Math.max(16, Math.round(t.ring * 0.78)) : t.ring
+  const dot = narrow ? Math.max(7, Math.round(t.dot * 0.9)) : t.dot
   const river = [
     [39.115, -94.66],
     [39.12, -94.6],
@@ -109,6 +115,26 @@ export function buildServiceMapSvg(o: MapOptions): string {
     [38.93, -94.27, 10, 7],
   ]
 
+  const labelXY = (
+    cx: number,
+    cy: number,
+    place: LabelPlace,
+    size: number,
+  ): { x: number; y: number; anchor: string } => {
+    const gap = 8
+    switch (place) {
+      case 'left':
+        return { x: cx - ring - gap, y: cy + size * 0.35, anchor: 'end' }
+      case 'right':
+        return { x: cx + ring + gap, y: cy + size * 0.35, anchor: 'start' }
+      case 'below':
+        return { x: cx, y: cy + ring + size + 4, anchor: 'middle' }
+      case 'above':
+      default:
+        return { x: cx, y: cy - ring - 10, anchor: 'middle' }
+    }
+  }
+
   let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" font-family="${t.font || 'inherit'}" aria-hidden="true">`
   s += `<rect width="${W}" height="${H}" fill="${t.land}"/>`
   if (t.stripes) {
@@ -124,10 +150,10 @@ export function buildServiceMapSvg(o: MapOptions): string {
   const cll = A1 - (A1 - A0) * 0.045
   const cl1 = P(cll, -94.13)
   const cl2 = P(cll, -94.08)
-  s += `<text x="${cl1[0]}" y="${cl1[1]}" text-anchor="end" font-size="${t.fs * 0.72}" letter-spacing="2" fill="${t.muted}">JACKSON CO.</text><text x="${cl2[0]}" y="${cl2[1]}" font-size="${t.fs * 0.72}" letter-spacing="2" fill="${t.muted}">LAFAYETTE CO.</text>`
+  s += `<text x="${cl1[0]}" y="${cl1[1]}" text-anchor="end" font-size="${fs * 0.72}" letter-spacing="2" fill="${t.muted}">JACKSON CO.</text><text x="${cl2[0]}" y="${cl2[1]}" font-size="${fs * 0.72}" letter-spacing="2" fill="${t.muted}">LAFAYETTE CO.</text>`
   s += `<path d="${path(river)}" fill="none" stroke="${t.water}" stroke-width="${t.rw || 9}" stroke-linecap="round" stroke-linejoin="round"/>`
   const rl = P(39.215, -94.3)
-  s += `<text x="${rl[0]}" y="${+rl[1] - 12}" font-size="${t.fs * 0.7}" font-style="italic" fill="${t.waterText}">Missouri River</text>`
+  s += `<text x="${rl[0]}" y="${+rl[1] - 12}" font-size="${fs * 0.7}" font-style="italic" fill="${t.waterText}">Missouri River</text>`
   lakes.forEach((l) => {
     const c = P(l[0], l[1])
     s += `<ellipse cx="${c[0]}" cy="${c[1]}" rx="${l[2]}" ry="${l[3]}" fill="${t.water}"/>`
@@ -141,33 +167,73 @@ export function buildServiceMapSvg(o: MapOptions): string {
     const c = P(lat, lon)
     return `<g transform="translate(${c[0]},${c[1]})"><path d="M-13 -11h26v12c0 7-7 10-13 12-6-2-13-5-13-12z" fill="${t.shield}" stroke="${t.shieldStroke}" stroke-width="1.5"/><text y="4" text-anchor="middle" font-size="10" font-weight="800" fill="${t.shieldText}">${lab}</text></g>`
   }
-  s += sh(39.005, -94.02, '70') + sh(39.055, -94.49, '70') + sh(38.92, -94.36, '50')
-  const ref: [string, number, number, string][] = [
-    ['Kansas City', 39.0997, -94.5786, 'start'],
-    ['Independence', 39.0911, -94.4155, 'start'],
-    ["Lee's Summit", 38.9108, -94.3822, 'end'],
-    ['Lone Jack', 38.8706, -94.1736, 'start'],
-    ['Pleasant Hill', 38.7875, -94.2691, 'end'],
+  // Keep the eastern 70 shield east of Oak Grove so labels don't cover it
+  s += sh(39.0, -93.99, '70') + sh(39.055, -94.49, '70') + sh(38.92, -94.36, '50')
+
+  // Reference city labels — prefer anchors that stay clear of the I-70 core towns
+  const ref: [string, number, number, LabelPlace, number, number][] = [
+    ['Kansas City', 39.0997, -94.5786, 'right', 0, narrow ? 10 : 16],
+    ['Independence', 39.0911, -94.4155, 'left', 0, narrow ? -18 : -24],
+    ["Lee's Summit", 38.9108, -94.3822, 'left', 0, 0],
+    ['Lone Jack', 38.8706, -94.1736, 'left', 0, narrow ? 18 : 10],
+    ['Pleasant Hill', 38.7875, -94.2691, 'right', 0, 0],
   ]
+  const refr = t.refr || 3.5
   ref.forEach((r) => {
     const c = P(r[1], r[2])
-    s += `<circle cx="${c[0]}" cy="${c[1]}" r="${t.refr || 3.5}" fill="${o.holiday ? t.holiday : t.muted}"/><text x="${+c[0] + (r[3] === 'end' ? -9 : 9)}" y="${+c[1] + 4}" text-anchor="${r[3]}" font-size="${t.fs * 0.82}" fill="${t.muted}">${r[0]}</text>`
+    const cx = +c[0]
+    const cy = +c[1]
+    const place = r[3]
+    let x = cx + r[4]
+    let y = cy + 4 + r[5]
+    let anchor = 'start'
+    const gap = 9
+    if (place === 'left') {
+      x = cx - gap + r[4]
+      anchor = 'end'
+    } else if (place === 'right') {
+      x = cx + gap + r[4]
+      anchor = 'start'
+    } else if (place === 'above') {
+      y = cy - 10 + r[5]
+      anchor = 'middle'
+    } else {
+      y = cy + 14 + r[5]
+      anchor = 'middle'
+    }
+    s += `<circle cx="${cx}" cy="${cy}" r="${refr}" fill="${o.holiday ? t.holiday : t.muted}"/><text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${fs * 0.82}" fill="${t.muted}">${r[0]}</text>`
   })
-  const core: [string, number, number, number][] = [
-    ['Blue Springs', 39.017, -94.2816, -1],
-    ['Grain Valley', 39.015, -94.1986, 1],
-    ['Oak Grove', 39.005, -94.1294, -1],
-    ['Odessa', 38.9992, -93.953, 1],
+
+  // Core service towns — side/stacked placements keep corridor labels readable
+  // at phone and desktop widths without colliding with Independence or HQ.
+  const core: [string, number, number, LabelPlace][] = [
+    ['Blue Springs', 39.017, -94.2816, 'left'],
+    ['Grain Valley', 39.015, -94.1986, 'above'],
+    ['Oak Grove', 39.005, -94.1294, 'below'],
+    ['Odessa', 38.9992, -93.953, 'above'],
   ]
+
   core.forEach((r) => {
     const c = P(r[1], r[2])
-    s += `<circle cx="${c[0]}" cy="${c[1]}" r="${t.ring}" fill="${t.dotRing}"/><circle cx="${c[0]}" cy="${c[1]}" r="${t.dot}" fill="${t.dotc}" stroke="${t.dotStroke}" stroke-width="3"/>`
-    const ty = +c[1] + (r[3] < 0 ? -(t.ring + 12) : t.ring + t.fs + 6)
-    s += `<text x="${c[0]}" y="${ty}" text-anchor="middle" font-size="${t.fs}" font-weight="${t.fw || 700}" fill="${t.label}" ${t.halo ? `paint-order="stroke" stroke="${t.halo}" stroke-width="5"` : ''} letter-spacing="${t.ls || 0}">${t.upper ? r[0].toUpperCase() : r[0]}</text>`
+    const cx = +c[0]
+    const cy = +c[1]
+    s += `<circle cx="${cx}" cy="${cy}" r="${ring}" fill="${t.dotRing}"/><circle cx="${cx}" cy="${cy}" r="${dot}" fill="${t.dotc}" stroke="${t.dotStroke}" stroke-width="3"/>`
+    const lab = labelXY(cx, cy, r[3], fs)
+    const name = t.upper ? r[0].toUpperCase() : r[0]
+    s += `<text x="${lab.x}" y="${lab.y}" text-anchor="${lab.anchor}" font-size="${fs}" font-weight="${t.fw || 700}" fill="${t.label}" ${t.halo ? `paint-order="stroke" stroke="${t.halo}" stroke-width="5"` : ''} letter-spacing="${narrow ? Math.min(t.ls || 0, 1) : t.ls || 0}">${name}</text>`
   })
+
   if (o.hq) {
-    const c = P(38.9992, -93.953)
-    s += `<text x="${c[0]}" y="${+c[1] + t.ring + t.fs * 2 + 10}" text-anchor="middle" font-size="${t.fs * 0.68}" letter-spacing="1.5" fill="${t.muted}">HQ · 614 W. MAIN ST.</text>`
+    const odessaPt = P(38.9992, -93.953)
+    const odessaX = +odessaPt[0]
+    const odessaY = +odessaPt[1]
+    const hqFs = fs * (narrow ? 0.6 : 0.68)
+    const hqLs = narrow ? 0.6 : 1.2
+    // Always end-anchor near the right edge so the long HQ string stays inside
+    const hqX = Math.min(odessaX + (narrow ? 2 : 6), W - 10)
+    // Sit below Oak Grove's below-label band and clear Lone Jack
+    const hqY = odessaY + ring + hqFs + (narrow ? 32 : 42)
+    s += `<text x="${hqX}" y="${hqY}" text-anchor="end" font-size="${hqFs}" letter-spacing="${hqLs}" fill="${t.muted}">HQ · 614 W. MAIN ST.</text>`
   }
   s += '</svg>'
   return s

@@ -60,10 +60,13 @@ export function EstimateForm() {
         <p className="s">
           Thanks, {form.name.split(' ')[0] || 'there'}. We’ll follow up soon about your estimate for{' '}
           {form.address}. Prefer to talk now? Call{' '}
-          <a href={PHONE_TEL}>{PHONE}</a>.
+          <a className="phone" href={PHONE_TEL}>
+            {PHONE}
+          </a>
+          .
         </p>
         <a className="btn b-lime" href={PHONE_TEL}>
-          <Icon name="phone" /> Call {PHONE}
+          <Icon name="phone" /> Call <span className="phone">{PHONE}</span>
         </a>
         <p className="fine">
           Existing customer?{' '}
