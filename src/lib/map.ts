@@ -176,7 +176,8 @@ export function buildServiceMapSvg(o: MapOptions): string {
     ['Independence', 39.0911, -94.4155, 'left', 0, narrow ? -18 : -24],
     ["Lee's Summit", 38.9108, -94.3822, 'left', 0, 0],
     ['Lone Jack', 38.8706, -94.1736, 'left', 0, narrow ? 18 : 10],
-    ['Pleasant Hill', 38.7875, -94.2691, 'right', 0, 0],
+    // Keep Pleasant Hill above the bottom legend band on phone widths
+    ['Pleasant Hill', 38.7875, -94.2691, narrow ? 'left' : 'right', 0, narrow ? -18 : 0],
   ]
   const refr = t.refr || 3.5
   ref.forEach((r) => {

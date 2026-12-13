@@ -1621,6 +1621,8 @@ a[href^="tel:"] {
   gap: 8px;
   font-size: 13px;
   border-left: 5px solid var(--lime);
+  z-index: 2;
+  max-width: min(260px, calc(100% - 48px));
 }
 
 .leg span {
@@ -2344,6 +2346,14 @@ a[href^="tel:"] {
     bottom: 24px;
     padding: 18px 20px;
     max-width: min(460px, calc(100% - 36px));
+  }
+  .leg {
+    left: auto;
+    right: 16px;
+    bottom: 16px;
+    max-width: min(220px, calc(100% - 32px));
+    padding: 10px 12px;
+    font-size: 12px;
   }
 }
 
