@@ -5,7 +5,7 @@ Production website for [Enterprise Lawn Care](https://www.enterpriselawncarekc.c
 ## Stack
 
 - Vite + React 19 + TypeScript
-- React Router (`/` and `/holiday-lighting`)
+- React Router (`/`, `/our-work`, `/holiday-lighting`)
 - Tailwind CSS v4 + custom Concept 3 styles
 - Static deploy ready for Cloudflare Pages
 
@@ -22,22 +22,23 @@ npm run preview
 
 - Build command: `npm run build`
 - Output directory: `dist`
-- SPA fallback: `public/_redirects` → `/* /index.html 200` (copied into `dist/_redirects` on build) so direct loads/refreshes of `/holiday-lighting` do not 404
+- SPA fallback: `public/_redirects` → `/* /index.html 200` (copied into `dist/_redirects` on build) so direct loads/refreshes of `/our-work` and `/holiday-lighting` do not 404
 
 ## Routes & links
 
-- `/` — full Concept 3 homepage
-- `/holiday-lighting` — holiday lighting page
+- `/` — Concept 3 homepage (no gallery images)
+- `/our-work` — Lawns gallery (lazy-loaded route)
+- `/holiday-lighting` — holiday lighting page + Holiday Lights gallery
 - Pay Now: https://www.yardbook.com/204720/pay_now
 - Phone: `tel:816-263-7965`
-- Anchors: `#services`, `#about`, `#our-work`, `#service-areas`, `#estimate`
+- Anchors: `#services`, `#about`, `#service-areas`, `#estimate`
 
 ## Our Work gallery photos
 
 Add client photos under:
 
-- `public/assets/gallery/lawns/` — lawn / landscaping work
-- `public/assets/gallery/holiday/` — holiday lighting installs
+- `public/assets/gallery/lawns/` — lawn / landscaping work (shown on `/our-work`)
+- `public/assets/gallery/holiday/` — holiday lighting installs (shown on `/holiday-lighting`)
 
 Then register each file in `src/data/gallery.ts` with `{ src, alt, category: 'lawns' | 'holiday' }`. Prefer descriptive filenames (e.g. `lawn-retaining-wall.jpg`). Replace any `placeholder-holiday-*.jpg` files with real holiday lighting photos when the client supplies them.
 

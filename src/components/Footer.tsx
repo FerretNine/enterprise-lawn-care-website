@@ -76,7 +76,7 @@ export function Footer() {
               <a href="/#about">About Us</a>
             </li>
             <li>
-              <a href="/#our-work">Our Work</a>
+              <Link to="/our-work">Our Work</Link>
             </li>
             <li>
               <a href="/#service-areas">Service Areas</a>

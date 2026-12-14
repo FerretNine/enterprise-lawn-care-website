@@ -3,7 +3,6 @@ import { BeforeAfter } from '../components/BeforeAfter'
 import { EstimateForm } from '../components/EstimateForm'
 import { FAQ } from '../components/FAQ'
 import { Icon } from '../components/Icon'
-import { OurWork } from '../components/OurWork'
 import { ServiceMap } from '../components/ServiceMap'
 import {
   ADDRESS_FULL,
@@ -517,8 +516,6 @@ export function Home() {
         beforeSrc="/assets/gen/before.jpg"
         afterSrc="/assets/gen/after-matched.jpg"
       />
-
-      <OurWork />
 
       <section className="tst" id="testimonials" aria-labelledby="testimonials-heading">
         <div>

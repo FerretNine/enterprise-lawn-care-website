@@ -129,8 +129,7 @@ export function HolidayLighting() {
       </section>
 
       <OurWork
-        lockedCategory="holiday"
-        defaultCategory="holiday"
+        category="holiday"
         headingId="hl-our-work-heading"
         className="our-work-hl"
       />
