@@ -33,7 +33,7 @@ export function ServiceMap() {
   }, [])
 
   return (
-    <div className="map-wrap" ref={ref} role="img" aria-label="I-70 corridor service area map covering Blue Springs, Grain Valley, Oak Grove, and Odessa">
+    <div className="map-wrap" ref={ref} role="img" aria-label="I-70 corridor service area map covering Blue Springs, Grain Valley, Oak Grove, Odessa, and Lee's Summit">
       <div dangerouslySetInnerHTML={{ __html: svg }} />
       <div className="leg">
         <span>

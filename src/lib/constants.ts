@@ -11,9 +11,22 @@ export const LEGAL_NAME = 'Enterprise Lawn Care KC LLC'
 export const CORE_TOWNS = [
   'Blue Springs',
   'Grain Valley',
+  "Lee's Summit",
   'Oak Grove',
   'Odessa',
 ] as const
+
+/** Towns for the hero eyebrow — order tuned for clean wrap at phone widths. */
+export const HERO_TOWNS = [
+  'Grain Valley',
+  'Odessa',
+  'Oak Grove',
+  'Blue Springs',
+  "Lee's Summit",
+] as const
+
+export const CORE_TOWNS_LIST =
+  'Grain Valley, Odessa, Oak Grove, Blue Springs & Lee’s Summit'
 
 export const HOLIDAY_AREAS =
   "Lee's Summit, Blue Springs, Independence, Grain Valley, Oak Grove, Lone Jack, Pleasant Hill, and the Greater Kansas City Metro."
@@ -24,6 +37,7 @@ export const TICKER_ITEMS = [
   'Weed Prevention',
   'Landscaping',
   'Yard Clean-Up',
+  'Leaf Cleanup',
   'Gutter Cleaning',
   'Snow Removal',
   'Holiday Lighting',
@@ -35,6 +49,7 @@ export const SERVICES = [
   'Fertilization',
   'Landscaping',
   'Clean-up',
+  'Leaf cleanup',
   'Gutters',
   'Snow removal',
   'Aeration',
@@ -78,7 +93,7 @@ export const TESTIMONIALS = [
 export const FAQS = [
   {
     q: 'Where do you provide lawn care?',
-    a: 'Grain Valley, Odessa, Oak Grove and Blue Springs, Missouri. Holiday lighting also covers Lee’s Summit, Independence, Lone Jack, Pleasant Hill and the greater KC metro.',
+    a: 'Grain Valley, Odessa, Oak Grove, Blue Springs and Lee’s Summit, Missouri. Holiday lighting also covers Independence, Lone Jack, Pleasant Hill and the greater KC metro.',
   },
   {
     q: 'Can I book a one-time mow?',
@@ -94,7 +109,7 @@ export const FAQS = [
   },
   {
     q: 'Do you offer snow removal & gutters?',
-    a: 'Yes. Along with mowing and maintenance, we offer yard clean-up, gutter cleaning and snow removal.',
+    a: 'Yes. Along with mowing and maintenance, we offer yard clean-up, leaf cleanup, gutter cleaning and snow removal.',
   },
   {
     q: 'Do you light up businesses too?',

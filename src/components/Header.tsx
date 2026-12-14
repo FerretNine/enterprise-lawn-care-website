@@ -6,6 +6,7 @@ import { Icon } from './Icon'
 const NAV = [
   { to: '/#services', label: 'Services', hash: 'services' },
   { to: '/#about', label: 'About Us', hash: 'about' },
+  { to: '/#our-work', label: 'Our Work', hash: 'our-work' },
   { to: '/holiday-lighting', label: 'Holiday Lighting' },
   { to: '/#service-areas', label: 'Service Areas', hash: 'service-areas' },
   { to: '/#estimate', label: 'Contact', hash: 'estimate' },
