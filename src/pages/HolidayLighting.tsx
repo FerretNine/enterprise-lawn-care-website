@@ -2,8 +2,10 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { EstimateForm } from '../components/EstimateForm'
 import { Icon } from '../components/Icon'
+import { OurWork } from '../components/OurWork'
 import {
   ADDRESS_FULL,
+  CORE_TOWNS_LIST,
   HOLIDAY_AREAS,
   PHONE,
   PHONE_TEL,
@@ -45,10 +47,10 @@ const WHY = [
 export function HolidayLighting() {
   useEffect(() => {
     document.title =
-      'Holiday Lighting | Enterprise Lawn Care — Grain Valley, Odessa, Oak Grove & Blue Springs, MO'
+      'Holiday Lighting | Enterprise Lawn Care — Grain Valley, Odessa, Oak Grove, Blue Springs & Lee’s Summit, MO'
     return () => {
       document.title =
-        'Enterprise Lawn Care | Grain Valley, Odessa, Oak Grove & Blue Springs, MO'
+        'Enterprise Lawn Care | Grain Valley, Odessa, Oak Grove, Blue Springs & Lee’s Summit, MO'
     }
   }, [])
 
@@ -121,39 +123,16 @@ export function HolidayLighting() {
             ))}
         </div>
         <p style={{ marginTop: 28, color: 'rgba(255,255,255,.65)', maxWidth: 560 }}>
-          Lawn care core towns remain Grain Valley, Odessa, Oak Grove &amp; Blue Springs. Holiday
-          lighting expands across the greater Kansas City metro.
+          Lawn care core towns are {CORE_TOWNS_LIST}. Holiday lighting expands across the greater
+          Kansas City metro.
         </p>
       </section>
 
-      <section className="hl-section" aria-labelledby="gallery-heading">
-        <span className="tag">Our holiday lighting gallery</span>
-        <h2 className="H" id="gallery-heading">
-          Light up <span>the curb.</span>
-        </h2>
-        <div className="film" style={{ marginTop: 36 }}>
-          <figure>
-            <img src="/assets/gen/holiday.jpg" alt="Holiday lighting display" />
-            <figcaption>Seasonal install</figcaption>
-          </figure>
-          <figure>
-            <img src="/assets/real-striped-home.jpg" alt="Residential property we serve" />
-            <figcaption>Homes we serve</figcaption>
-          </figure>
-          <figure>
-            <img src="/assets/real-odessa-sign.jpg" alt="Odessa community entrance" />
-            <figcaption>Community pride</figcaption>
-          </figure>
-          <figure>
-            <img src="/assets/real-project-1.jpg" alt="Landscaped property ready for lighting" />
-            <figcaption>Property ready</figcaption>
-          </figure>
-          <figure>
-            <img src="/assets/gen/c3-hero.jpg" alt="Sharp lines and curb appeal" />
-            <figcaption>Curb appeal</figcaption>
-          </figure>
-        </div>
-      </section>
+      <OurWork
+        category="holiday"
+        headingId="hl-our-work-heading"
+        className="our-work-hl"
+      />
 
       <section className="hl-cta-band stripes" id="holiday-estimate" aria-labelledby="hl-est-heading">
         <div>

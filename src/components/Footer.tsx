@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import {
   ADDRESS_CITY,
   ADDRESS_LINE,
+  CORE_TOWNS_LIST,
   FACEBOOK_URL,
   LEGAL_NAME,
   PAY_URL,
@@ -19,8 +20,7 @@ export function Footer() {
             <img src="/assets/logo.png" alt="Enterprise Lawn Care" width={200} height={70} />
           </div>
           <p className="foot-blurb">
-            The one-stop lawn care solution for Grain Valley, Odessa, Oak Grove &amp; Blue Springs
-            neighbors.
+            The one-stop lawn care solution for {CORE_TOWNS_LIST} neighbors.
           </p>
         </div>
         <div>
@@ -37,6 +37,9 @@ export function Footer() {
             </li>
             <li>
               <a href="/#services">Yard Clean-Up</a>
+            </li>
+            <li>
+              <a href="/#services">Leaf Cleanup</a>
             </li>
             <li>
               <a href="/#services">Gutter Cleaning</a>
@@ -71,6 +74,9 @@ export function Footer() {
           <ul>
             <li>
               <a href="/#about">About Us</a>
+            </li>
+            <li>
+              <Link to="/our-work">Our Work</Link>
             </li>
             <li>
               <a href="/#service-areas">Service Areas</a>
@@ -118,13 +124,13 @@ export function Footer() {
         </div>
       </div>
       <div className="mega" aria-hidden="true">
-        Grain Valley · Odessa · Oak Grove · Blue Springs
+        Grain Valley · Odessa · Oak Grove · Blue Springs · Lee’s Summit
       </div>
       <div className="fb">
         <span>
           © {new Date().getFullYear()} {LEGAL_NAME}
         </span>
-        <span>Grain Valley · Odessa · Oak Grove · Blue Springs, Missouri</span>
+        <span>Grain Valley · Odessa · Oak Grove · Blue Springs · Lee’s Summit, Missouri</span>
       </div>
       <div className="fstripe stripes" aria-hidden="true" />
     </footer>

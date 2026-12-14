@@ -1,14 +1,42 @@
+import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
-import { HolidayLighting } from './pages/HolidayLighting'
 import { Home } from './pages/Home'
+
+const HolidayLighting = lazy(() =>
+  import('./pages/HolidayLighting').then((m) => ({ default: m.HolidayLighting })),
+)
+const OurWorkPage = lazy(() => import('./pages/OurWorkPage'))
+
+function RouteFallback() {
+  return (
+    <div className="route-fallback" role="status" aria-live="polite">
+      Loading…
+    </div>
+  )
+}
 
 export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
-        <Route path="holiday-lighting" element={<HolidayLighting />} />
+        <Route
+          path="our-work"
+          element={
+            <Suspense fallback={<RouteFallback />}>
+              <OurWorkPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="holiday-lighting"
+          element={
+            <Suspense fallback={<RouteFallback />}>
+              <HolidayLighting />
+            </Suspense>
+          }
+        />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

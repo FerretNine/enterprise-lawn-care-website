@@ -171,10 +171,10 @@ export function buildServiceMapSvg(o: MapOptions): string {
   s += sh(39.0, -93.99, '70') + sh(39.055, -94.49, '70') + sh(38.92, -94.36, '50')
 
   // Reference city labels — prefer anchors that stay clear of the I-70 core towns
+  // (Lee's Summit is a core lawn town now, so it is not listed here.)
   const ref: [string, number, number, LabelPlace, number, number][] = [
     ['Kansas City', 39.0997, -94.5786, 'right', 0, narrow ? 10 : 16],
     ['Independence', 39.0911, -94.4155, 'left', 0, narrow ? -18 : -24],
-    ["Lee's Summit", 38.9108, -94.3822, 'left', 0, 0],
     ['Lone Jack', 38.8706, -94.1736, 'left', 0, narrow ? 18 : 10],
     // Keep Pleasant Hill clear of the bottom-right mobile legend
     ['Pleasant Hill', 38.7875, -94.2691, narrow ? 'left' : 'right', narrow ? -6 : 0, narrow ? -22 : 0],
@@ -207,11 +207,14 @@ export function buildServiceMapSvg(o: MapOptions): string {
 
   // Core service towns — side/stacked placements keep corridor labels readable
   // at phone and desktop widths without colliding with Independence or HQ.
+  // Lee's Summit sits south of I-70; label left keeps it clear of Blue Springs
+  // and Pleasant Hill at 375–390px and desktop.
   const core: [string, number, number, LabelPlace][] = [
     ['Blue Springs', 39.017, -94.2816, 'left'],
     ['Grain Valley', 39.015, -94.1986, 'above'],
     ['Oak Grove', 39.005, -94.1294, 'below'],
     ['Odessa', 38.9992, -93.953, 'above'],
+    ["Lee's Summit", 38.9108, -94.3822, narrow ? 'below' : 'left'],
   ]
 
   core.forEach((r) => {

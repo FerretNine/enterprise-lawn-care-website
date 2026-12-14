@@ -6,6 +6,8 @@ import { Icon } from '../components/Icon'
 import { ServiceMap } from '../components/ServiceMap'
 import {
   ADDRESS_FULL,
+  CORE_TOWNS_LIST,
+  HERO_TOWNS,
   PAY_URL,
   PHONE,
   PHONE_TEL,
@@ -63,10 +65,9 @@ export function Home() {
         </div>
         <div className="copy">
           <span className="tag hero-towns">
-            <span>Grain Valley</span>
-            <span>Odessa</span>
-            <span>Oak Grove</span>
-            <span>Blue Springs</span>
+            {HERO_TOWNS.map((town) => (
+              <span key={town}>{town}</span>
+            ))}
           </span>
           <h1 className="H" id="hero-heading">
             Sharp lines.
@@ -117,12 +118,12 @@ export function Home() {
 
       <section className="nums" aria-label="At a glance">
         <div className="nm">
-          <b>04</b>
+          <b>05</b>
           <h4>Hometowns</h4>
-          <p>Grain Valley, Odessa, Oak Grove &amp; Blue Springs.</p>
+          <p>{CORE_TOWNS_LIST}.</p>
         </div>
         <div className="nm">
-          <b>12</b>
+          <b>13</b>
           <h4>Services</h4>
           <p>From weekly mowing to holiday lights — one company.</p>
         </div>
@@ -155,7 +156,7 @@ export function Home() {
             At our company, we go above and beyond just mowing your lawn. We provide an all-inclusive
             lawn care service that covers everything you need to achieve a healthy and beautiful lawn.
             We provide lawn mowing packages or one-time mows, lawn maintenance (fertilization/weed
-            prevention), landscaping, yard clean up, gutter cleaning and snow removal.
+            prevention), landscaping, yard clean up, leaf cleanup, gutter cleaning and snow removal.
           </p>
         </div>
         <div className="sg">
@@ -166,8 +167,7 @@ export function Home() {
               <h3>Lawn mowing</h3>
               <p>
                 Residential mowing packages on your preferred days — or one-time mows when you need
-                them. You’ll see our beautiful lawns throughout Grain Valley, Odessa, Oak Grove &amp;
-                Blue Springs.
+                them. You’ll see our beautiful lawns throughout {CORE_TOWNS_LIST}.
               </p>
             </div>
           </article>
@@ -196,7 +196,7 @@ export function Home() {
               <p>Beds, stone borders, retaining walls and front-yard makeovers.</p>
             </div>
           </article>
-          <div className="bar3">
+          <div className="bar3 bar4">
             <div>
               <Icon name="rake" strokeWidth={1.4} />
               <div>
@@ -206,9 +206,17 @@ export function Home() {
               </div>
             </div>
             <div>
-              <Icon name="gutter" strokeWidth={1.4} />
+              <Icon name="leaf" strokeWidth={1.4} />
               <div>
                 <small>05</small>
+                <h4>Leaf cleanup</h4>
+                <p>Fall &amp; seasonal leaf removal</p>
+              </div>
+            </div>
+            <div>
+              <Icon name="gutter" strokeWidth={1.4} />
+              <div>
+                <small>06</small>
                 <h4>Gutter cleaning</h4>
                 <p>Protect your home’s drainage</p>
               </div>
@@ -216,7 +224,7 @@ export function Home() {
             <div>
               <Icon name="snow" strokeWidth={1.4} />
               <div>
-                <small>06</small>
+                <small>07</small>
                 <h4>Snow removal</h4>
                 <p>Clear drives &amp; walks all winter</p>
               </div>
@@ -509,29 +517,6 @@ export function Home() {
         afterSrc="/assets/gen/after-matched.jpg"
       />
 
-      <div className="film" aria-label="Project gallery">
-        <figure>
-          <img src="/assets/real-project-3.jpg" alt="Landscaping bed refresh project" />
-          <figcaption>Bed refresh</figcaption>
-        </figure>
-        <figure>
-          <img src="/assets/real-odessa-sign.jpg" alt="Odessa entrance landscaping" />
-          <figcaption>Odessa entrance</figcaption>
-        </figure>
-        <figure>
-          <img src="/assets/real-project-4.jpg" alt="Stone border landscaping" />
-          <figcaption>Stone border</figcaption>
-        </figure>
-        <figure>
-          <img src="/assets/real-project-2.jpg" alt="Retaining wall project" />
-          <figcaption>Retaining wall</figcaption>
-        </figure>
-        <figure>
-          <img src="/assets/real-project-5.jpg" alt="Garden bed installation" />
-          <figcaption>Bed install</figcaption>
-        </figure>
-      </div>
-
       <section className="tst" id="testimonials" aria-labelledby="testimonials-heading">
         <div>
           <span className="tag">Customer testimonials</span>
@@ -634,6 +619,7 @@ export function Home() {
           <div className="towns">
             <div className="on">Blue Springs</div>
             <div>Grain Valley</div>
+            <div>Lee’s Summit</div>
             <div>Oak Grove</div>
             <div>
               Odessa <small>Home base</small>
