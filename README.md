@@ -40,11 +40,10 @@ Add client photos under:
 - `public/assets/gallery/lawns/` — lawn / landscaping work (shown on `/our-work`)
 - `public/assets/gallery/holiday/` — holiday lighting installs (shown on `/holiday-lighting`)
 
-Then register each file in `src/data/gallery.ts` with `{ src, alt, category: 'lawns' | 'holiday' }`. Prefer descriptive filenames (e.g. `lawn-retaining-wall.jpg`). Replace any `placeholder-holiday-*.jpg` files with real holiday lighting photos when the client supplies them.
+Then register each file in `src/data/gallery.ts` with `{ src, alt, category: 'lawns' | 'holiday' }`. Prefer descriptive filenames (e.g. `lawn-retaining-wall.jpg`).
 
 ## Notes for go-live
 
 - Estimate form is client-side validated with a success state; wire to email/CRM/backend before launch.
 - Package names (Mowing / Mow + Maintain / All-Inclusive) come from Concept 3 — confirm with client.
 - Several hero/service photos are Concept 3 placeholders under `public/assets/gen/` — swap for final photography when available.
-- Holiday Lights gallery still includes `placeholder-holiday-02.jpg`–`05.jpg` until real installs are provided.

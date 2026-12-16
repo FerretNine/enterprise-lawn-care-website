@@ -13,6 +13,7 @@ export type GalleryItem = {
  * then add an entry here with src, alt, and category.
  */
 export const GALLERY: GalleryItem[] = [
+  // Existing lawns
   {
     src: '/assets/gallery/lawns/lawn-striped-home.jpg',
     alt: 'Professionally striped residential lawn',
@@ -53,29 +54,281 @@ export const GALLERY: GalleryItem[] = [
     alt: 'Wide striped lawn field after mowing',
     category: 'lawns',
   },
+  // Added from live site gallery
+  {
+    src: '/assets/gallery/lawns/lawn-striped-backyard-fence.jpg',
+    alt: 'Striped backyard lawn bordered by a wooden fence',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-backyard-tree.jpg',
+    alt: 'Green backyard lawn with a mature shade tree',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-patio-firepit.jpg',
+    alt: 'Mowed lawn beyond a patio with fire pit seating',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-diagonal-stripes.jpg',
+    alt: 'Close-up of diagonal professional mowing stripes',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-sidewalk-edge.jpg',
+    alt: 'Clean lawn edge along a concrete sidewalk',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-brick-home-front.jpg',
+    alt: 'Front yard of a brick home with freshly maintained turf',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-mulched-evergreen-bed.jpg',
+    alt: 'Freshly mulched planting bed with evergreen beside the house',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-yard-cleanup-trailer.jpg',
+    alt: 'Dump trailer loaded with cut logs after yard cleanup',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-mulch-bed-brick-wall.jpg',
+    alt: 'Garden bed refresh with dark mulch along a brick wall',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-front-curved-walk.jpg',
+    alt: 'Residential front yard with a curved concrete walkway',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-front-straight-stripes.jpg',
+    alt: 'Front yard lawn with clean straight mowing lines',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-pathside-turf.jpg',
+    alt: 'Lush green lawn bordering a wide concrete path',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-landscape-rebuild.jpg',
+    alt: 'Landscape rebuild with bare soil prepared for new plantings',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-simple-backyard.jpg',
+    alt: 'Neatly mowed residential backyard lawn',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-stone-border-detail.jpg',
+    alt: 'Stone masonry garden border detail',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-suburban-front.jpg',
+    alt: 'Mowed front lawn of a suburban home',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-wide-striped-property.jpg',
+    alt: 'Wide striped lawn stretching toward the house',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-alternating-stripes.jpg',
+    alt: 'Front yard with alternating professional mowing stripes',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-turf-stripe-closeup.jpg',
+    alt: 'Close-up of thick striped turf after mowing',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-mulch-pile-cleanup.jpg',
+    alt: 'Wood mulch pile and trailer during yard cleanup',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-diagonal-backyard.jpg',
+    alt: 'Backyard lawn with diagonal stripe pattern',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-sloped-front.jpg',
+    alt: 'Sloped front lawn with clean professional mowing',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-stone-wall-edge.jpg',
+    alt: 'Green lawn beside a low stone retaining wall',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-blue-sky-front.jpg',
+    alt: 'Striped front yard under a clear blue sky',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-debris-trailer-load.jpg',
+    alt: 'Trailer loaded with yard waste after cleanup',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-fenced-backyard-patio.jpg',
+    alt: 'Fenced backyard lawn with patio seating area',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-open-neighborhood.jpg',
+    alt: 'Open green lawn in a suburban neighborhood',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-side-yard-treatment.jpg',
+    alt: 'Side yard lawn after seeding or turf treatment',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-healthy-turf-detail.jpg',
+    alt: 'Close-up of thick, healthy green turf',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-street-view-mow.jpg',
+    alt: 'Street view of a newly mowed residential front lawn',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-cleanup-equipment.jpg',
+    alt: 'Yard cleanup in progress with debris and equipment',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-crosshatch-backyard.jpg',
+    alt: 'Backyard with intricate cross-hatch mowing pattern',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-island-bed-stripes.jpg',
+    alt: 'Front yard landscaped island bed with striped turf',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-foundation-planting.jpg',
+    alt: 'Foundation landscaping work along the side of a home',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-narrow-fence-stripes.jpg',
+    alt: 'Narrow striped lawn strip along a fence line',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-weed-fabric-bed.jpg',
+    alt: 'New landscape bed with weed fabric prepared for planting',
+    category: 'lawns',
+  },
+  // Holiday lighting — real installs from live site (placeholders removed)
   {
     src: '/assets/gallery/holiday/holiday-install-01.jpg',
     alt: 'Home with professionally installed holiday lighting at night',
     category: 'holiday',
   },
   {
-    src: '/assets/gallery/holiday/placeholder-holiday-02.jpg',
-    alt: 'Placeholder for holiday lighting install photo',
+    src: '/assets/gallery/holiday/holiday-install-boom-lift.jpg',
+    alt: 'Crew installing warm white roofline lights with a boom lift',
     category: 'holiday',
   },
   {
-    src: '/assets/gallery/holiday/placeholder-holiday-03.jpg',
-    alt: 'Placeholder for holiday lighting install photo',
+    src: '/assets/gallery/holiday/holiday-ranch-warm-white.jpg',
+    alt: 'Ranch home with warm white holiday lights tracing the roofline',
     category: 'holiday',
   },
   {
-    src: '/assets/gallery/holiday/placeholder-holiday-04.jpg',
-    alt: 'Placeholder for holiday lighting install photo',
+    src: '/assets/gallery/holiday/holiday-blue-roofline.jpg',
+    alt: 'Home outlined with bright blue holiday lighting at night',
     category: 'holiday',
   },
   {
-    src: '/assets/gallery/holiday/placeholder-holiday-05.jpg',
-    alt: 'Placeholder for holiday lighting install photo',
+    src: '/assets/gallery/holiday/holiday-long-white-roofline.jpg',
+    alt: 'Long single-story home with white lights along the roof',
+    category: 'holiday',
+  },
+  {
+    src: '/assets/gallery/holiday/holiday-red-white-gables.jpg',
+    alt: 'Modern home with alternating red and white gable lights',
+    category: 'holiday',
+  },
+  {
+    src: '/assets/gallery/holiday/holiday-multicolor-split-level.jpg',
+    alt: 'Split-level home with multicolor holiday lights on the roofline',
+    category: 'holiday',
+  },
+  {
+    src: '/assets/gallery/holiday/holiday-green-red-peaks.jpg',
+    alt: 'Two-story home with green and red lights on roof peaks',
+    category: 'holiday',
+  },
+  {
+    src: '/assets/gallery/holiday/holiday-purple-porch-white.jpg',
+    alt: 'Two-story home with purple roofline lights and warm porch lighting',
+    category: 'holiday',
+  },
+  {
+    src: '/assets/gallery/holiday/holiday-purple-white-wide.jpg',
+    alt: 'Wide night view of a home with purple and white holiday lights',
+    category: 'holiday',
+  },
+  {
+    src: '/assets/gallery/holiday/holiday-garage-warm-white.jpg',
+    alt: 'Home and garage outlined in warm white holiday lights',
+    category: 'holiday',
+  },
+  {
+    src: '/assets/gallery/holiday/holiday-porch-white-ridge.jpg',
+    alt: 'Dark-sided home with white lights along the roof ridge',
+    category: 'holiday',
+  },
+  {
+    src: '/assets/gallery/holiday/holiday-red-white-lawn-accents.jpg',
+    alt: 'Ranch home with red and white roofline lights and lawn accents',
+    category: 'holiday',
+  },
+  {
+    src: '/assets/gallery/holiday/holiday-blue-gables-driveway.jpg',
+    alt: 'Suburban home with blue gable lights and cars in the driveway',
+    category: 'holiday',
+  },
+  {
+    src: '/assets/gallery/holiday/holiday-complex-white-roofline.jpg',
+    alt: 'Tall home with a complex white-lit roofline across the lawn',
+    category: 'holiday',
+  },
+  {
+    src: '/assets/gallery/holiday/holiday-blue-red-roofline-detail.jpg',
+    alt: 'Close-up of blue and red holiday lights on a roofline',
+    category: 'holiday',
+  },
+  {
+    src: '/assets/gallery/holiday/holiday-green-red-snowy.jpg',
+    alt: 'Home with green and red holiday lights over a snowy lawn',
+    category: 'holiday',
+  },
+  {
+    src: '/assets/gallery/holiday/holiday-warm-white-two-story.jpg',
+    alt: 'Two-story home with warm white professional holiday lighting',
+    category: 'holiday',
+  },
+  {
+    src: '/assets/gallery/holiday/holiday-commercial-pony-express.jpg',
+    alt: 'Commercial storefront with red holiday lights along the facade',
     category: 'holiday',
   },
 ]
