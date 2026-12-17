@@ -196,8 +196,8 @@ export const GALLERY: GalleryItem[] = [
     category: 'lawns',
   },
   {
-    src: '/assets/gallery/lawns/lawn-healthy-turf-detail.jpg',
-    alt: 'Close-up of thick, healthy green turf',
+    src: '/assets/real-mower.jpg',
+    alt: 'Lawn aeration equipment on a residential lawn in early spring',
     category: 'lawns',
   },
   {
