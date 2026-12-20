@@ -665,7 +665,10 @@ export function Home() {
         </div>
         <div className="contact-form-stack">
           <Link className="estimate-banner" to={ESTIMATE_PATH}>
-            Need an estimate? <Icon name="arrow" strokeWidth={2.2} />
+            <span>
+              Need an estimate? <u>Click here</u>
+            </span>
+            <Icon name="arrow" strokeWidth={2.2} />
           </Link>
           <ContactForm />
         </div>

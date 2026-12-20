@@ -1900,7 +1900,7 @@ a[href^="tel:"] {
 
 .contact-form-stack {
   display: grid;
-  gap: 14px;
+  gap: 28px;
   width: 100%;
 }
 
@@ -1909,32 +1909,56 @@ a[href^="tel:"] {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  background: var(--ink);
-  color: #fff;
+  width: fit-content;
+  max-width: 100%;
+  background: #fff;
+  color: var(--ink);
   text-decoration: none;
-  padding: 18px 24px;
+  padding: 14px 20px;
+  border: 3px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
   font-family: "Barlow Condensed", sans-serif;
   font-weight: 800;
-  font-size: clamp(22px, 2.4vw, 30px);
-  letter-spacing: 0.08em;
+  font-size: clamp(20px, 2.2vw, 26px);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.estimate-banner u {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .estimate-banner .ic {
   width: 22px;
   height: 22px;
-  color: var(--lime);
+  color: var(--ink);
   flex: none;
 }
 
 .estimate-banner:hover,
 .estimate-banner:focus-visible {
-  background: #000;
+  background: var(--lime);
 }
 
 .estimate-banner:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .estimate-banner {
+    width: 100%;
+    font-size: 18px;
+    letter-spacing: 0.04em;
+    padding: 12px 14px;
+    gap: 10px;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .estimate-banner span {
+    white-space: nowrap;
+  }
 }
 
 .conv .lead {
