@@ -235,6 +235,72 @@ export const GALLERY: GalleryItem[] = [
     alt: 'New landscape bed with weed fabric prepared for planting',
     category: 'lawns',
   },
+  // Added from client Drive share (lawn / hardscape)
+  {
+    src: '/assets/gallery/lawns/lawn-fountain-mulch-retaining-wall.jpg',
+    alt: 'Curved stone retaining wall with mulch bed and decorative fountain',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-tiered-retaining-wall-ac.jpg',
+    alt: 'Three-tier grey stone retaining wall beside a home foundation',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-retaining-wall-construction-loader.jpg',
+    alt: 'Crew building a curved dark stone retaining wall with a compact loader',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-tiered-wall-straw-seeding.jpg',
+    alt: 'Tiered dark stone retaining wall with straw over newly seeded soil',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-curved-tiered-wall-slope.jpg',
+    alt: 'Curved multi-tier retaining wall stepped into a side-yard slope',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-curved-wall-river-rock-maple.jpg',
+    alt: 'Curved tan stone wall with river rock bed and a Japanese maple',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-stone-stairs-retaining-wall.jpg',
+    alt: 'Dark stone retaining wall with matching stairs beside a driveway',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-flagstone-walkway-mulch.jpg',
+    alt: 'Natural flagstone walkway set in dark mulch along a white house',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-pea-gravel-foundation-border.jpg',
+    alt: 'Clean pea gravel foundation border with landscape edging',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-front-yard-island-bed-wall.jpg',
+    alt: 'Front yard with river-rock island bed and stone retaining wall',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-dusk-fountain-sign-bed.jpg',
+    alt: 'Front bed with stone wall and lit rock fountain at dusk',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-river-rock-evergreen-maples.jpg',
+    alt: 'River rock garden bed with pruned evergreen and Japanese maples',
+    category: 'lawns',
+  },
+  {
+    src: '/assets/gallery/lawns/lawn-patio-stone-steps-terraces.jpg',
+    alt: 'Multi-tier grey stone retaining wall and steps from a patio',
+    category: 'lawns',
+  },
   // Holiday lighting — real installs from live site (placeholders removed)
   {
     src: '/assets/gallery/holiday/holiday-install-01.jpg',
@@ -329,6 +395,57 @@ export const GALLERY: GalleryItem[] = [
   {
     src: '/assets/gallery/holiday/holiday-commercial-pony-express.jpg',
     alt: 'Commercial storefront with red holiday lights along the facade',
+    category: 'holiday',
+  },
+  // Added from client Drive share (holiday lighting)
+  {
+    src: '/assets/gallery/holiday/holiday-multicolor-grey-gables.jpg',
+    alt: 'Grey two-story home with multicolor holiday lights on complex gables',
+    category: 'holiday',
+  },
+  {
+    src: '/assets/gallery/holiday/holiday-red-white-porch-glow.jpg',
+    alt: 'Two-story home with red and white roofline lights and a warm red porch glow',
+    category: 'holiday',
+  },
+  {
+    src: '/assets/gallery/holiday/holiday-green-white-ranch-trees.jpg',
+    alt: 'Ranch home with green and white roofline lights and lit entry trees',
+    category: 'holiday',
+  },
+  {
+    src: '/assets/gallery/holiday/holiday-red-green-basketball-drive.jpg',
+    alt: 'Suburban home with alternating red and green lights along the roofline',
+    category: 'holiday',
+  },
+  {
+    src: '/assets/gallery/holiday/holiday-cool-white-stone-garage.jpg',
+    alt: 'Modern home with cool white holiday lights tracing stone and garage gables',
+    category: 'holiday',
+  },
+  {
+    src: '/assets/gallery/holiday/holiday-red-white-blue-patriotic.jpg',
+    alt: 'Two-story home outlined in red, white, and blue holiday lights',
+    category: 'holiday',
+  },
+  {
+    src: '/assets/gallery/holiday/holiday-red-roofline-reindeer.jpg',
+    alt: 'Home with bright red roofline lights and illuminated reindeer on the lawn',
+    category: 'holiday',
+  },
+  {
+    src: '/assets/gallery/holiday/holiday-red-white-green-lit-tree.jpg',
+    alt: 'Home with red, white, and green roofline lights and a lit front-yard tree',
+    category: 'holiday',
+  },
+  {
+    src: '/assets/gallery/holiday/holiday-warm-orange-roofline-dusk.jpg',
+    alt: 'Single-story home at dusk with warm orange holiday lights on the roofline',
+    category: 'holiday',
+  },
+  {
+    src: '/assets/gallery/holiday/holiday-red-green-white-red-truck.jpg',
+    alt: 'Two-story home with red, green, and white lights and a red truck in the drive',
     category: 'holiday',
   },
 ]
