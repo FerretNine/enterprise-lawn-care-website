@@ -56,6 +56,17 @@ export const SERVICES = [
   'Holiday lights',
 ] as const
 
+/** Package names from the live contact form at enterpriselawncarekc.com. */
+export const CONTACT_PACKAGES = [
+  'Lieutenant Package',
+  'Commander Package',
+  'Captain Package',
+  'Admiral Package',
+] as const
+
+export const ESTIMATE_PATH = '/estimate'
+export const CONTACT_HREF = '/#contact'
+
 export const TESTIMONIALS = [
   {
     name: 'Donna Whiting',

@@ -5,7 +5,7 @@ Production website for [Enterprise Lawn Care](https://www.enterpriselawncarekc.c
 ## Stack
 
 - Vite + React 19 + TypeScript
-- React Router (`/`, `/our-work`, `/holiday-lighting`)
+- React Router (`/`, `/our-work`, `/holiday-lighting`, `/estimate`)
 - Tailwind CSS v4 + custom Concept 3 styles
 - Static deploy ready for Cloudflare Pages
 
@@ -22,16 +22,17 @@ npm run preview
 
 - Build command: `npm run build`
 - Output directory: `dist`
-- SPA fallback: `public/_redirects` → `/* /index.html 200` (copied into `dist/_redirects` on build) so direct loads/refreshes of `/our-work` and `/holiday-lighting` do not 404
+- SPA fallback: `public/_redirects` → `/* /index.html 200` (copied into `dist/_redirects` on build) so direct loads/refreshes of `/our-work`, `/holiday-lighting`, and `/estimate` do not 404
 
 ## Routes & links
 
-- `/` — Concept 3 homepage (no gallery images)
+- `/` — Concept 3 homepage (no gallery images). Contact form lives at `#contact`.
+- `/estimate` — request-estimate form (lazy-loaded route)
 - `/our-work` — Lawns gallery (lazy-loaded route)
-- `/holiday-lighting` — holiday lighting page + Holiday Lights gallery
+- `/holiday-lighting` — holiday lighting page + Holiday Lights gallery + estimate form
 - Pay Now: https://www.yardbook.com/204720/pay_now
 - Phone: `tel:816-263-7965`
-- Anchors: `#services`, `#about`, `#service-areas`, `#estimate`
+- Anchors: `#services`, `#about`, `#service-areas`, `#contact`
 
 ## Our Work gallery photos
 
@@ -44,6 +45,7 @@ Then register each file in `src/data/gallery.ts` with `{ src, alt, category: 'la
 
 ## Notes for go-live
 
-- Estimate form is client-side validated with a success state; wire to email/CRM/backend before launch.
+- Contact form and estimate form are client-side validated with a success state; wire to email/CRM/backend before launch.
+- Contact form package options (Lieutenant / Commander / Captain / Admiral) match the live site contact form.
 - Package names (Mowing / Mow + Maintain / All-Inclusive) come from Concept 3 — confirm with client.
 - Several hero/service photos are Concept 3 placeholders under `public/assets/gen/` — swap for final photography when available.

@@ -7,6 +7,9 @@ const HolidayLighting = lazy(() =>
   import('./pages/HolidayLighting').then((m) => ({ default: m.HolidayLighting })),
 )
 const OurWorkPage = lazy(() => import('./pages/OurWorkPage'))
+const EstimatePage = lazy(() =>
+  import('./pages/EstimatePage').then((m) => ({ default: m.EstimatePage })),
+)
 
 function RouteFallback() {
   return (
@@ -34,6 +37,14 @@ export default function App() {
           element={
             <Suspense fallback={<RouteFallback />}>
               <HolidayLighting />
+            </Suspense>
+          }
+        />
+        <Route
+          path="estimate"
+          element={
+            <Suspense fallback={<RouteFallback />}>
+              <EstimatePage />
             </Suspense>
           }
         />

@@ -2,7 +2,9 @@ import { Link } from 'react-router-dom'
 import {
   ADDRESS_CITY,
   ADDRESS_LINE,
+  CONTACT_HREF,
   CORE_TOWNS_LIST,
+  ESTIMATE_PATH,
   FACEBOOK_URL,
   LEGAL_NAME,
   PAY_URL,
@@ -82,7 +84,7 @@ export function Footer() {
               <a href="/#service-areas">Service Areas</a>
             </li>
             <li>
-              <a href="/#estimate">Contact</a>
+              <a href={CONTACT_HREF}>Contact</a>
             </li>
             <li>
               <a href={PAY_URL} target="_blank" rel="noopener noreferrer">
@@ -90,7 +92,7 @@ export function Footer() {
               </a>
             </li>
             <li>
-              <a href="/#estimate">Request an Estimate</a>
+              <Link to={ESTIMATE_PATH}>Request an Estimate</Link>
             </li>
           </ul>
         </div>
