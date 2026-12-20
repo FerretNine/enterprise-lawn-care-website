@@ -652,8 +652,8 @@ export function Home() {
             Your green lawn <span>awaits.</span>
           </h2>
           <p className="lead">
-            Contact us today to get started and see the amazing results for yourself. Tell us which
-            package you want, or ask about a one-time service.
+            Contact us today to get started and see the amazing results for yourself. Send a message
+            and we’ll get back to you.
           </p>
           <a className="cl" href={PHONE_TEL}>
             <Icon name="phone" strokeWidth={2} />
@@ -663,7 +663,12 @@ export function Home() {
             </div>
           </a>
         </div>
-        <ContactForm />
+        <div className="contact-form-stack">
+          <Link className="estimate-banner" to={ESTIMATE_PATH}>
+            Need an estimate? <Icon name="arrow" strokeWidth={2.2} />
+          </Link>
+          <ContactForm />
+        </div>
       </section>
     </main>
   )

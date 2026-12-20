@@ -1,13 +1,11 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { CONTACT_PACKAGES, PAY_URL, PHONE, PHONE_TEL } from '../lib/constants'
+import { PAY_URL, PHONE, PHONE_TEL } from '../lib/constants'
 
 type FormState = {
   name: string
   email: string
   phone: string
-  packageName: string
-  other: string
   message: string
 }
 
@@ -15,8 +13,6 @@ const INITIAL: FormState = {
   name: '',
   email: '',
   phone: '',
-  packageName: '',
-  other: '',
   message: '',
 }
 
@@ -36,8 +32,6 @@ export function ContactForm() {
     if (!form.phone.trim() || form.phone.replace(/\D/g, '').length < 10) {
       next.phone = 'Enter a valid phone number.'
     }
-    if (!form.packageName) next.packageName = 'Please select a package.'
-    if (!form.other.trim()) next.other = 'Please fill in Other.'
     setErrors(next)
     return Object.keys(next).length === 0
   }
@@ -130,41 +124,6 @@ export function ContactForm() {
           onChange={(e) => setForm({ ...form, phone: e.target.value })}
         />
         {errors.phone ? <em>{errors.phone}</em> : null}
-      </div>
-      <div className={`cf-field ${errors.packageName ? 'err' : ''}`}>
-        <label className="sr-only" htmlFor="contact-package">
-          Package
-        </label>
-        <select
-          id="contact-package"
-          name="package"
-          required
-          className={form.packageName ? undefined : 'placeholder'}
-          value={form.packageName}
-          onChange={(e) => setForm({ ...form, packageName: e.target.value })}
-        >
-          <option value="">* Package</option>
-          {CONTACT_PACKAGES.map((pkg) => (
-            <option key={pkg} value={pkg}>
-              {pkg}
-            </option>
-          ))}
-        </select>
-        {errors.packageName ? <em>{errors.packageName}</em> : null}
-      </div>
-      <div className={`cf-field ${errors.other ? 'err' : ''}`}>
-        <label className="sr-only" htmlFor="contact-other">
-          Other
-        </label>
-        <input
-          id="contact-other"
-          name="other"
-          placeholder="* Other"
-          required
-          value={form.other}
-          onChange={(e) => setForm({ ...form, other: e.target.value })}
-        />
-        {errors.other ? <em>{errors.other}</em> : null}
       </div>
       <div className="cf-field">
         <label className="sr-only" htmlFor="contact-message">

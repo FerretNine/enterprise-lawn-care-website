@@ -46,6 +46,6 @@ Then register each file in `src/data/gallery.ts` with `{ src, alt, category: 'la
 ## Notes for go-live
 
 - Contact form and estimate form are client-side validated with a success state; wire to email/CRM/backend before launch.
-- Contact form package options (Lieutenant / Commander / Captain / Admiral) match the live site contact form.
+- Homepage contact form collects Full Name, Email, Phone Number, and an optional Message. Estimate requests go to `/estimate`.
 - Package names (Mowing / Mow + Maintain / All-Inclusive) come from Concept 3 — confirm with client.
 - Several hero/service photos are Concept 3 placeholders under `public/assets/gen/` — swap for final photography when available.
