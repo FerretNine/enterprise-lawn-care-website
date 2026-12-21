@@ -1,0 +1,93 @@
+---
+import '../styles/global.css'
+import Footer from '../components/Footer.astro'
+import Header from '../components/Header.astro'
+import {
+  ADDRESS_LINE,
+  BUSINESS_NAME,
+  CORE_TOWNS,
+  LEGAL_NAME,
+  PHONE,
+} from '../lib/constants'
+
+interface Props {
+  title: string
+  description: string
+  canonicalPath?: string
+  ogImage?: string
+  jsonLdExtra?: Record<string, unknown>
+}
+
+const siteUrl = (import.meta.env.PUBLIC_SITE_URL || 'https://www.enterpriselawncarekc.com').replace(
+  /\/$/,
+  '',
+)
+const {
+  title,
+  description,
+  canonicalPath = '/',
+  ogImage = `${siteUrl}/assets/gen/c3-hero.jpg`,
+  jsonLdExtra = {},
+} = Astro.props
+
+const canonical = `${siteUrl}${canonicalPath === '/' ? '/' : canonicalPath}`
+const phoneE164 = '+1-816-263-7965'
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: BUSINESS_NAME,
+  legalName: LEGAL_NAME,
+  url: siteUrl + '/',
+  telephone: phoneE164,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: ADDRESS_LINE,
+    addressLocality: 'Odessa',
+    addressRegion: 'MO',
+    postalCode: '64076',
+    addressCountry: 'US',
+  },
+  areaServed: CORE_TOWNS.map((name) => ({ '@type': 'City', name })),
+  ...jsonLdExtra,
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#79D021" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={BUSINESS_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="icon" type="image/jpeg" href="/favicon.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="sr-only" href="#main">Skip to content</a>
+    <Header />
+    <div id="main">
+      <slot />
+    </div>
+    <Footer />
+    <script src="../scripts/site.ts"></script>
+  </body>
+</html>

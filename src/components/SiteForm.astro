@@ -1,0 +1,180 @@
+---
+/**
+ * Estimate forms wired to the Cloudflare Worker (Resend).
+ * formType: "estimate" | "holiday-estimate"
+ * (Homepage general contact uses ContactForm.astro with formType "contact".)
+ */
+import { PAY_URL, PHONE, PHONE_TEL, SERVICES } from '../lib/constants'
+import Icon from './Icon.astro'
+
+export type FormType = 'estimate' | 'holiday-estimate'
+
+interface Props {
+  formType: FormType
+  idPrefix?: string
+}
+
+const { formType, idPrefix = 'site' } = Astro.props
+const apiUrl = import.meta.env.PUBLIC_ESTIMATE_API_URL || ''
+const estimateDefaults = ['Mowing', 'Fertilization']
+const holidayDefaults = ['Holiday lights']
+const defaults = formType === 'holiday-estimate' ? holidayDefaults : estimateDefaults
+---
+
+<div
+  class="site-form-root"
+  data-site-form
+  data-form-type={formType}
+  data-api-url={apiUrl}
+  data-page-path={Astro.url.pathname.replace(/\/$/, '') || '/'}
+  data-phone={PHONE}
+  data-phone-tel={PHONE_TEL}
+  data-pay-url={PAY_URL}
+  data-default-services={JSON.stringify(defaults)}
+>
+  <div class="fm success" data-form-success hidden role="status" aria-live="polite">
+    <h3>Request received</h3>
+    <p class="s" data-success-copy></p>
+    <a class="btn b-lime" href={PHONE_TEL}>
+      <Icon name="phone" /> Call <span class="phone">{PHONE}</span>
+    </a>
+    <p class="fine">
+      Existing customer?{' '}
+      <a href={PAY_URL} target="_blank" rel="noopener noreferrer">Pay your invoice online</a>.
+    </p>
+    <button type="button" class="reset-link" data-form-reset>Submit another request</button>
+  </div>
+
+  <form class="fm" data-form-panel novalidate>
+    <h3>
+      {formType === 'holiday-estimate' ? 'Holiday lighting quote' : 'Estimate request'}
+    </h3>
+    <p class="s">Takes about a minute.</p>
+
+    <div class="hp" aria-hidden="true">
+      <label for={`${idPrefix}-website`}>Website</label>
+      <input
+        type="text"
+        id={`${idPrefix}-website`}
+        name="website"
+        tabindex="-1"
+        autocomplete="off"
+        data-honeypot
+      />
+    </div>
+
+    <input type="hidden" name="formType" value={formType} data-form-type-input />
+    <input
+      type="hidden"
+      name="page"
+      value={Astro.url.pathname.replace(/\/$/, '') || '/'}
+      data-page-input
+    />
+
+    <div class="g2">
+      <div class="in" data-field="name">
+        <label for={`${idPrefix}-name`}>Name</label>
+        <input
+          id={`${idPrefix}-name`}
+          name="name"
+          autocomplete="name"
+          placeholder="Jane Smith"
+          required
+        />
+        <em data-error></em>
+      </div>
+      <div class="in" data-field="email">
+        <label for={`${idPrefix}-email`}>Email</label>
+        <input
+          id={`${idPrefix}-email`}
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder="you@example.com"
+        />
+        <em data-error></em>
+      </div>
+      <div class="in" data-field="phone">
+        <label for={`${idPrefix}-phone`}>Phone</label>
+        <input
+          id={`${idPrefix}-phone`}
+          name="phone"
+          type="tel"
+          autocomplete="tel"
+          placeholder="(816) 555-0123"
+        />
+        <em data-error></em>
+      </div>
+      <div class="in full" data-field="address">
+        <label for={`${idPrefix}-address`}>Property address</label>
+        <input
+          id={`${idPrefix}-address`}
+          name="address"
+          autocomplete="street-address"
+          placeholder="Street, city, ZIP"
+        />
+        <em data-error></em>
+      </div>
+      <div class="full" data-field="services">
+        <span class="svc-label" id={`${idPrefix}-services-label`}>Services</span>
+        <div class="pills" role="group" aria-labelledby={`${idPrefix}-services-label`} data-services>
+          {
+            SERVICES.map((svc) => {
+              const on = defaults.includes(svc)
+              return (
+                <button
+                  type="button"
+                  class={on ? 'on' : undefined}
+                  aria-pressed={on ? 'true' : 'false'}
+                  data-service={svc}
+                >
+                  {svc}
+                </button>
+              )
+            })
+          }
+        </div>
+        <em class="pill-err" data-error></em>
+      </div>
+      <div class="in full" data-field="message">
+        <label for={`${idPrefix}-message`}>Details</label>
+        <textarea
+          id={`${idPrefix}-message`}
+          name="message"
+          rows="3"
+          placeholder="Lot size, goals, timing…"
+          data-message-input
+        ></textarea>
+        <em data-error></em>
+      </div>
+    </div>
+
+    <p class="form-api-error" data-api-error hidden role="alert"></p>
+
+    <button type="submit" class="btn b-lime submit" data-submit>
+      <span data-submit-label>Send my request</span>
+      <Icon name="arrow" strokeWidth={2.2} />
+    </button>
+    <p class="fine">
+      Existing customer?{' '}
+      <a href={PAY_URL} target="_blank" rel="noopener noreferrer">Pay your invoice online</a>.
+    </p>
+  </form>
+</div>
+
+<style>
+  .hp {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .form-api-error {
+    color: #b42318;
+    font-size: 14px;
+    margin: 12px 0 0;
+    line-height: 1.45;
+  }
+</style>

@@ -1,0 +1,67 @@
+---
+import Icon from './Icon.astro'
+
+interface Props {
+  beforeSrc: string
+  afterSrc: string
+  beforeAlt?: string
+  afterAlt?: string
+}
+
+const {
+  beforeSrc,
+  afterSrc,
+  beforeAlt = 'Lawn before Enterprise Lawn Care service',
+  afterAlt = 'Lawn after Enterprise Lawn Care service',
+} = Astro.props
+
+const initial = 58
+const top = initial
+const bottom = Math.max(8, initial - 12)
+---
+
+<section class="ba" aria-label="Before and after comparison" data-before-after>
+  <div class="ba-frame" data-ba-frame>
+    <img class="ba-before" src={beforeSrc} alt={beforeAlt} draggable="false" />
+    <img
+      class="ba-after"
+      src={afterSrc}
+      alt={afterAlt}
+      draggable="false"
+      data-ba-after
+      style={`clip-path: polygon(${top}% 0, 100% 0, 100% 100%, ${bottom}% 100%)`}
+    />
+    <svg class="ba-ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path
+        data-ba-line
+        d={`M${top} 0 L${bottom} 100`}
+        stroke="#79D021"
+        stroke-width="1.2"
+        vector-effect="non-scaling-stroke"></path>
+    </svg>
+    <div class="ba-lbl left">Before</div>
+    <div class="ba-lbl right">After</div>
+    <button
+      type="button"
+      class="ba-knob"
+      data-ba-knob
+      style={`left: ${(top + bottom) / 2}%`}
+      aria-label="Drag to compare before and after"
+      aria-valuemin="8"
+      aria-valuemax="92"
+      aria-valuenow={Math.round(initial)}
+      role="slider"
+    >
+      <Icon name="arrow" strokeWidth={2.4} />
+      Drag
+    </button>
+    <div class="ba-cap">
+      <span class="tag">Before &amp; after</span>
+      <h3 class="H">
+        Same yard.
+        <br />
+        Whole new curb appeal.
+      </h3>
+    </div>
+  </div>
+</section>

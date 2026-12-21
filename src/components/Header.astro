@@ -1,0 +1,139 @@
+---
+import { CONTACT_HREF, ESTIMATE_PATH, PAY_URL, PHONE, PHONE_TEL } from '../lib/constants'
+import Icon from './Icon.astro'
+
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/'
+
+const NAV = [
+  { href: '/#about', label: 'About Us' },
+  { href: '/our-work', label: 'Our Work' },
+  { href: '/#service-areas', label: 'Service Areas' },
+  { href: CONTACT_HREF, label: 'Contact' },
+] as const
+
+const SERVICE_ITEMS = [
+  { href: '/#services', label: 'Lawn Care' },
+  { href: '/holiday-lighting', label: 'Holiday Lighting' },
+] as const
+
+const servicesActive = pathname === '/holiday-lighting'
+---
+
+<header class="site-header" data-site-header>
+  <a href="/" class="logo-link" aria-label="Enterprise Lawn Care home">
+    <span class="logo-plate">
+      <img src="/assets/logo.png" alt="Enterprise Lawn Care" width="220" height="72" />
+    </span>
+  </a>
+
+  <nav class="desk-nav" aria-label="Primary">
+    <div class:list={['nav-drop', servicesActive && 'on']} data-nav-drop>
+      <button
+        type="button"
+        class="nav-drop-btn"
+        aria-expanded="false"
+        aria-controls="desk-services"
+        aria-haspopup="menu"
+        data-nav-drop-btn
+      >
+        Services
+        <span class="nav-caret" aria-hidden="true"></span>
+      </button>
+      <div id="desk-services" class="nav-drop-menu" role="menu" hidden data-nav-drop-menu>
+        {
+          SERVICE_ITEMS.map((item) => (
+            <a href={item.href} role="menuitem" data-nav-drop-item>
+              {item.label}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    {
+      NAV.map((item) => (
+        <a
+          href={item.href}
+          class={item.href === '/our-work' && pathname === '/our-work' ? 'on' : undefined}
+        >
+          {item.label}
+        </a>
+      ))
+    }
+    <a href={PAY_URL} target="_blank" rel="noopener noreferrer">Online Payment</a>
+  </nav>
+
+  <a class="hph" href={PHONE_TEL}>
+    <Icon name="phone" />
+    <b class="phone">{PHONE}</b>
+  </a>
+
+  <a class="hcta" href={ESTIMATE_PATH}>
+    Request an Estimate <Icon name="arrow" strokeWidth={2.2} />
+  </a>
+
+  <button
+    type="button"
+    class="menu-btn"
+    aria-expanded="false"
+    aria-controls="mobile-nav"
+    aria-label="Open menu"
+    data-menu-btn
+  >
+    <Icon name="menu" strokeWidth={2.2} class="menu-icon-open" />
+    <Icon name="x" strokeWidth={2.2} class="menu-icon-close" />
+  </button>
+
+  <div id="mobile-nav" class="mobile-nav" hidden data-mobile-nav>
+    <nav aria-label="Mobile">
+      <div class="mobile-drop" data-mobile-drop>
+        <button
+          type="button"
+          class="mobile-drop-btn"
+          aria-expanded="false"
+          aria-controls="mobile-services"
+          data-mobile-drop-btn
+        >
+          Services
+          <span class="nav-caret" aria-hidden="true"></span>
+        </button>
+        <div id="mobile-services" class="mobile-sub" hidden data-mobile-sub>
+          {
+            SERVICE_ITEMS.map((item) => (
+              <a href={item.href} data-mobile-link>
+                {item.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      {
+        NAV.map((item) => (
+          <a href={item.href} data-mobile-link>
+            {item.label}
+          </a>
+        ))
+      }
+      <a href={PAY_URL} target="_blank" rel="noopener noreferrer">Online Payment / Pay Now</a>
+      <a href={PHONE_TEL} class="mobile-phone">
+        <Icon name="phone" /> <span class="phone">{PHONE}</span>
+      </a>
+      <a class="btn b-lime" href={ESTIMATE_PATH} data-mobile-link>
+        Request an Estimate <Icon name="arrow" strokeWidth={2.2} />
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  :global(.menu-btn .menu-icon-close) {
+    display: none;
+  }
+  :global(.menu-btn[aria-expanded='true'] .menu-icon-open) {
+    display: none;
+  }
+  :global(.menu-btn[aria-expanded='true'] .menu-icon-close) {
+    display: inline-block;
+  }
+</style>

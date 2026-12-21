@@ -1,0 +1,19 @@
+---
+import OurWork from '../components/OurWork.astro'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { CORE_TOWNS_LIST } from '../lib/constants'
+
+const title = 'Our Work | Enterprise Lawn Care — Lawn & landscaping gallery'
+const description = `Lawn care and landscaping projects by Enterprise Lawn Care serving ${CORE_TOWNS_LIST}, MO.`
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/our-work"
+  ogImage="https://www.enterpriselawncarekc.com/assets/gallery/lawns/lawn-striped-home.jpg"
+>
+  <main class="our-work-page">
+    <OurWork category="lawns" headingId="our-work-page-heading" />
+  </main>
+</BaseLayout>

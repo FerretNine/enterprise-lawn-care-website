@@ -1,0 +1,584 @@
+---
+import BeforeAfter from '../components/BeforeAfter.astro'
+import FAQ from '../components/FAQ.astro'
+import Icon from '../components/Icon.astro'
+import ServiceMap from '../components/ServiceMap.astro'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import ContactForm from '../components/ContactForm.astro'
+import {
+  ADDRESS_FULL,
+  CORE_TOWNS_LIST,
+  ESTIMATE_PATH,
+  HERO_TOWNS,
+  PAY_URL,
+  PHONE,
+  PHONE_TEL,
+  TESTIMONIALS,
+  TICKER_ITEMS,
+} from '../lib/constants'
+
+const title =
+  'Enterprise Lawn Care | Grain Valley, Odessa, Oak Grove, Blue Springs & Lee’s Summit, MO'
+const description =
+  'Enterprise Lawn Care — one-stop lawn care for Grain Valley, Odessa, Oak Grove, Blue Springs & Lee’s Summit, MO. Mowing, fertilization, landscaping, leaf cleanup, holiday lighting and more.'
+
+const featured = TESTIMONIALS.find((t) => 'featured' in t && t.featured)!
+const others = TESTIMONIALS.filter((t) => !('featured' in t && t.featured))
+
+const LIGHT_BULBS = (() => {
+  const pts = [
+    [0, 10],
+    [180, 60],
+    [360, 10],
+    [540, 60],
+    [720, 10],
+    [900, 60],
+    [1080, 10],
+    [1260, 60],
+    [1440, 10],
+  ]
+  const nodes: { x: number; y: number; fill: string; key: string }[] = []
+  for (let k = 0; k < pts.length - 1; k++) {
+    for (let j = 1; j < 6; j++) {
+      const t = j / 6
+      const x = pts[k][0] + (pts[k + 1][0] - pts[k][0]) * t
+      const y = pts[k][1] + (pts[k + 1][1] - pts[k][1]) * t
+      nodes.push({
+        x,
+        y: y + 6,
+        fill: j % 3 === 0 ? '#79D021' : '#FFD98A',
+        key: `${k}-${j}`,
+      })
+    }
+  }
+  return nodes
+})()
+
+const packages = [
+  {
+    name: 'Mowing',
+    label: 'Package 01',
+    blurb: 'Dependable cuts on your schedule.',
+    items: ['Mowing on your preferred days'],
+  },
+  {
+    name: 'Mow + Maintain',
+    label: 'Package 02 · Most complete care',
+    blurb: 'Mowing plus a healthier, greener lawn.',
+    featured: true,
+    items: [
+      'Mowing on your preferred days',
+      'Pet- & family-safe fertilization',
+      'Weed prevention',
+    ],
+  },
+  {
+    name: 'All-Inclusive',
+    label: 'Package 03',
+    blurb: 'Your whole property, every season.',
+    items: [
+      'Mowing on your preferred days',
+      'Pet- & family-safe fertilization',
+      'Weed prevention',
+      'Yard clean-up & gutter cleaning',
+      'Tree & shrub care',
+      'Snow removal',
+    ],
+  },
+]
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/">
+  <main>
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="tex" aria-hidden="true"></div>
+      <div class="vert" aria-hidden="true">
+        Enterprise Lawn Care · One-stop lawn care solution
+      </div>
+      <div class="copy">
+        <span class="tag hero-towns">
+          {HERO_TOWNS.map((town) => <span>{town}</span>)}
+        </span>
+        <h1 class="H" id="hero-heading">
+          Sharp lines.
+          <span class="l">Healthy lawns.</span>
+          <span class="o">Zero hassle.</span>
+        </h1>
+        <p>
+          We understand that achieving the perfect lawn requires time and dedication, and that’s
+          where our team comes in. We’re committed to giving you that Starfleet approach to your
+          lawn, so you can sit back and relax while we handle the hard work.
+        </p>
+        <div class="ctas">
+          <a class="btn b-lime" href={ESTIMATE_PATH}>
+            Request an Estimate <Icon name="arrow" strokeWidth={2.2} />
+          </a>
+          <a class="btn b-line" href={PHONE_TEL}>
+            <Icon name="phone" />
+            <span class="phone">{PHONE}</span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-media" aria-hidden="true">
+        <img class="ph1" src="/assets/gen/c3-hero.jpg" alt="" />
+      </div>
+      <div class="limeblk stripes" aria-hidden="true">
+        <div class="t">
+          <b>Pet- &amp; family-safe</b>
+          <span>Fertilization we trust at home</span>
+        </div>
+      </div>
+      <img class="ph2" src="/assets/gen/aerial-stripes.jpg" alt="" aria-hidden="true" />
+    </section>
+
+    <div class="ticker-wrap">
+      <div class="ticker stripes" aria-label="Services">
+        <div class="ticker-track">
+          {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item) => <span>{item}</span>)}
+        </div>
+      </div>
+    </div>
+
+    <section class="nums" aria-label="At a glance">
+      <div class="nm">
+        <b>05</b>
+        <h4>Hometowns</h4>
+        <p>{CORE_TOWNS_LIST}.</p>
+      </div>
+      <div class="nm">
+        <b>13</b>
+        <h4>Services</h4>
+        <p>From weekly mowing to holiday lights — one company.</p>
+      </div>
+      <div class="nm">
+        <b>01</b>
+        <h4>Call does it all</h4>
+        <p>No more juggling multiple contractors.</p>
+      </div>
+      <div class="nm">
+        <b>24/7</b>
+        <h4>Online bill pay</h4>
+        <p>
+          Pay your invoice securely whenever it suits you via{' '}
+          <a href={PAY_URL} target="_blank" rel="noopener noreferrer">Yardbook</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="svc" id="services" aria-labelledby="services-heading">
+      <div class="head">
+        <h2 class="H" id="services-heading">
+          One crew.
+          <br />
+          <span>Every service.</span>
+        </h2>
+        <p>
+          At our company, we go above and beyond just mowing your lawn. We provide an all-inclusive
+          lawn care service that covers everything you need to achieve a healthy and beautiful lawn.
+          We provide lawn mowing packages or one-time mows, lawn maintenance (fertilization/weed
+          prevention), landscaping, yard clean up, leaf cleanup, gutter cleaning and snow removal.
+        </p>
+      </div>
+      <div class="sg">
+        <article class="tA">
+          <img src="/assets/real-striped-home.jpg" alt="Professionally striped residential lawn" />
+          <div class="c">
+            <span class="no">01</span>
+            <h3>Lawn mowing</h3>
+            <p>
+              Residential mowing packages on your preferred days — or one-time mows when you need
+              them. You’ll see our beautiful lawns throughout {CORE_TOWNS_LIST}.
+            </p>
+          </div>
+        </article>
+        <article class="tB stripes">
+          <span class="no">02</span>
+          <h3>
+            Fertilization &amp;
+            <br />
+            weed prevention
+          </h3>
+          <p>
+            Safer fertilization — we utilize products that we trust for our pets and family. Not all
+            fertilizers are safe, and you don’t want to track it into your home.
+          </p>
+          <span class="pet">
+            <Icon name="paw" />
+            Pet- &amp; family-safe
+          </span>
+          <Icon class="big" name="leaf" strokeWidth={1.4} />
+        </article>
+        <article class="tC">
+          <img src="/assets/gen/service-wall.jpg" alt="" aria-hidden="true" />
+          <div class="c">
+            <span class="no">03</span>
+            <h3>Landscaping</h3>
+            <p>Beds, stone borders, retaining walls and front-yard makeovers.</p>
+          </div>
+        </article>
+        <div class="bar3 bar4">
+          <div>
+            <Icon name="rake" strokeWidth={1.4} />
+            <div>
+              <small>04</small>
+              <h4>Yard clean-up</h4>
+              <p>Seasonal &amp; one-time resets</p>
+            </div>
+          </div>
+          <div>
+            <Icon name="leaf" strokeWidth={1.4} />
+            <div>
+              <small>05</small>
+              <h4>Leaf cleanup</h4>
+              <p>Fall &amp; seasonal leaf removal</p>
+            </div>
+          </div>
+          <div>
+            <Icon name="gutter" strokeWidth={1.4} />
+            <div>
+              <small>06</small>
+              <h4>Gutter cleaning</h4>
+              <p>Protect your home’s drainage</p>
+            </div>
+          </div>
+          <div>
+            <Icon name="snow" strokeWidth={1.4} />
+            <div>
+              <small>07</small>
+              <h4>Snow removal</h4>
+              <p>Clear drives &amp; walks all winter</p>
+            </div>
+          </div>
+        </div>
+        <div class="tape">
+          <b>À la carte</b>
+          <span>Seeding</span>
+          <span>Aeration</span>
+          <span>Verticut</span>
+          <span style="border:0">Tree &amp; Shrub Care</span>
+          <a href={ESTIMATE_PATH}>
+            Free estimate <Icon name="arrow" strokeWidth={2.2} />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pk" id="packages" aria-labelledby="packages-heading">
+      <div class="head">
+        <h2 class="H" id="packages-heading">
+          Choose
+          <br />
+          <span>your cut.</span>
+        </h2>
+        <p>
+          Our one-stop worry-free solution keeps it simple: just pick one of our residential
+          packages, select your preferred days for mowing, and we’ll take care of the rest. Every
+          package is quoted to your property.
+        </p>
+      </div>
+
+      <div class="tbl" aria-hidden="false">
+        <div class="h0">What’s included</div>
+        <div class="h">
+          <small>Package 01</small>
+          <h3>Mowing</h3>
+          <p>Dependable cuts on your schedule.</p>
+        </div>
+        <div class="h f">
+          <small>Package 02 · Most complete care</small>
+          <h3>Mow + Maintain</h3>
+          <p>Mowing plus a healthier, greener lawn.</p>
+        </div>
+        <div class="h">
+          <small>Package 03</small>
+          <h3>All-Inclusive</h3>
+          <p>Your whole property, every season.</p>
+        </div>
+
+        <div class="r">Mowing on your preferred days</div>
+        <div class="c"><span class="ck" aria-hidden="true"><Icon name="check" strokeWidth={3} /></span></div>
+        <div class="c fcol"><span class="ck" aria-hidden="true"><Icon name="check" strokeWidth={3} /></span></div>
+        <div class="c"><span class="ck" aria-hidden="true"><Icon name="check" strokeWidth={3} /></span></div>
+
+        <div class="r st">Pet- &amp; family-safe fertilization</div>
+        <div class="c st"><span class="dash"></span></div>
+        <div class="c st fcol"><span class="ck" aria-hidden="true"><Icon name="check" strokeWidth={3} /></span></div>
+        <div class="c st"><span class="ck" aria-hidden="true"><Icon name="check" strokeWidth={3} /></span></div>
+
+        <div class="r">Weed prevention</div>
+        <div class="c"><span class="dash"></span></div>
+        <div class="c fcol"><span class="ck" aria-hidden="true"><Icon name="check" strokeWidth={3} /></span></div>
+        <div class="c"><span class="ck" aria-hidden="true"><Icon name="check" strokeWidth={3} /></span></div>
+
+        <div class="r st">Seeding · aeration · verticut</div>
+        <div class="c st"><span class="add">Add-on</span></div>
+        <div class="c st fcol"><span class="add">Add-on</span></div>
+        <div class="c st"><span class="add">Add-on</span></div>
+
+        <div class="r">Yard clean-up &amp; gutter cleaning</div>
+        <div class="c"><span class="add">Add-on</span></div>
+        <div class="c fcol"><span class="add">Add-on</span></div>
+        <div class="c"><span class="ck" aria-hidden="true"><Icon name="check" strokeWidth={3} /></span></div>
+
+        <div class="r st">Tree &amp; shrub care</div>
+        <div class="c st"><span class="dash"></span></div>
+        <div class="c st fcol"><span class="add">Add-on</span></div>
+        <div class="c st"><span class="ck" aria-hidden="true"><Icon name="check" strokeWidth={3} /></span></div>
+
+        <div class="r">Snow removal</div>
+        <div class="c"><span class="dash"></span></div>
+        <div class="c fcol"><span class="dash"></span></div>
+        <div class="c"><span class="ck" aria-hidden="true"><Icon name="check" strokeWidth={3} /></span></div>
+
+        <div class="q note">Quoted to your property — contact us for a free estimate.</div>
+        <div class="q"><a class="btn b-lineD" href={ESTIMATE_PATH}>Get a quote</a></div>
+        <div class="q fcol"><a class="btn b-lime" href={ESTIMATE_PATH}>Get a quote</a></div>
+        <div class="q"><a class="btn b-lineD" href={ESTIMATE_PATH}>Get a quote</a></div>
+      </div>
+
+      <div class="pkg-mobile">
+        {
+          packages.map((pkg) => (
+            <article class:list={['pkg-card', pkg.featured && 'feat']}>
+              <small>{pkg.label}</small>
+              <h3>{pkg.name}</h3>
+              <p>{pkg.blurb}</p>
+              <ul>
+                {pkg.items.map((item) => (
+                  <li>
+                    <span class="ck" aria-hidden="true">
+                      <Icon name="check" strokeWidth={3} />
+                    </span>{' '}
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <a class:list={['btn', pkg.featured ? 'b-lime' : 'b-lineD']} href={ESTIMATE_PATH}>
+                Get a quote
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="why stripes" id="about" aria-labelledby="about-heading">
+      <span class="tag" style="color:var(--ink)">Why Enterprise Lawn Care</span>
+      <h2 class="H" id="about-heading">
+        The Starfleet approach <span>to your lawn.</span>
+      </h2>
+      <p class="lead">
+        At our company, we pride ourselves in putting ourselves in our customer’s shoes. We
+        understand the frustration that comes with trying to maintain a beautiful lawn, which is why
+        we’ve designed our services to make your life easier. Say goodbye to the hassle of lawn care
+        and hello to the lawn of your dreams.
+      </p>
+      <div class="wy">
+        <article>
+          <b>01</b>
+          <Icon name="paw" strokeWidth={1.4} />
+          <h4>Healthy fertilization</h4>
+          <p>
+            Safer fertilization, unlike other providers that might be more economical. We utilize
+            products that we trust for our pets and family.
+          </p>
+        </article>
+        <article>
+          <b>02</b>
+          <Icon name="house" strokeWidth={1.4} />
+          <h4>All-inclusive solutions</h4>
+          <p>
+            We go above and beyond just mowing your lawn. If you’re looking for more than just a
+            basic mowing service, you’ve come to the right place!
+          </p>
+        </article>
+        <article>
+          <b>03</b>
+          <Icon name="users" strokeWidth={1.4} />
+          <h4>Top-notch service</h4>
+          <p>
+            When you choose our company for your lawn care needs, you can trust that our team is
+            dedicated to providing the utmost professionalism and putting your needs first.
+          </p>
+        </article>
+        <article>
+          <b>04</b>
+          <Icon name="shield" strokeWidth={1.4} />
+          <h4>Guaranteed results</h4>
+          <p>
+            We take pride in our work and stand behind our services with a guarantee of excellence.
+            We’ll do everything we can to ensure your lawn looks better than ever in no time.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="how" id="how-it-works" aria-labelledby="how-heading">
+      <div class="head">
+        <h2 class="H" id="how-heading">
+          Three steps.
+          <br />
+          <span>Done.</span>
+        </h2>
+        <p>
+          No more dealing with multiple contractors or stressing about scheduling. Our one-stop
+          worry-free solution keeps it simple.
+        </p>
+      </div>
+      <div class="zig">
+        <article class="zg">
+          <b>1</b>
+          <small>Step one</small>
+          <h4>Request an estimate</h4>
+          <p>
+            Call {PHONE} or <a href={ESTIMATE_PATH}>request an estimate</a> with your address and needs. Give us
+            a call for a free estimate.
+          </p>
+        </article>
+        <article class="zg">
+          <b>2</b>
+          <small>Step two</small>
+          <h4>Pick package &amp; days</h4>
+          <p>Choose a residential package and select your preferred mowing days.</p>
+        </article>
+        <article class="zg">
+          <b>3</b>
+          <small>Step three</small>
+          <h4>Sit back &amp; relax</h4>
+          <p>We handle the hard work. Pay online whenever it’s convenient.</p>
+        </article>
+      </div>
+    </section>
+
+    <BeforeAfter beforeSrc="/assets/gen/before.jpg" afterSrc="/assets/gen/after-matched.jpg" />
+
+    <section class="tst" id="testimonials" aria-labelledby="testimonials-heading">
+      <div>
+        <span class="tag">Customer testimonials</span>
+        <h2 class="H" id="testimonials-heading">Word around <span>the block.</span></h2>
+        <blockquote class="feat">
+          <div class="qm" aria-hidden="true">“</div>
+          <p>{featured.quote}</p>
+          <div class="who">
+            <em></em>
+            <div>
+              <b>{featured.name}</b>
+              <br />
+              <span>{'detail' in featured ? featured.detail : ''}</span>
+            </div>
+          </div>
+        </blockquote>
+      </div>
+      <div class="qs">
+        {
+          others.map((t) => (
+            <blockquote class:list={['qq', 'lime' in t && t.lime && 'l']}>
+              <p>“{t.quote}”</p>
+              <b>{t.name}</b>
+            </blockquote>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="hol" id="holiday-preview" aria-labelledby="holiday-heading">
+      <svg class="lights" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          d="M0 10 L180 60 L360 10 L540 60 L720 10 L900 60 L1080 10 L1260 60 L1440 10"
+          fill="none"
+          stroke="#3a3b3e"
+          stroke-width="2"></path>
+        {LIGHT_BULBS.map((b) => <circle cx={b.x} cy={b.y} r="5" fill={b.fill} />)}
+      </svg>
+      <div class="pic">
+        <img src="/assets/gen/holiday.jpg" alt="Home decorated with professional holiday lighting" />
+        <svg class="roof" viewBox="0 0 720 600" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 180 L360 0 L720 180" fill="none" stroke="#79D021" stroke-width="6"></path>
+        </svg>
+      </div>
+      <div>
+        <span class="tag">Seasonal · Holiday lighting</span>
+        <h2 class="H" id="holiday-heading">
+          Light up
+          <br />
+          <span>the season.</span>
+        </h2>
+        <p>
+          Professional, safe, and beautifully installed holiday lights that make your property shine
+          all season long. From family homes to storefronts and commercial buildings, our team
+          handles everything: design, installation, maintenance, and takedown.
+        </p>
+        <ul class="hl">
+          <li><Icon name="spark" /> Custom designs</li>
+          <li><Icon name="lights" /> Energy-efficient LEDs</li>
+          <li><Icon name="shield" /> Pro installation</li>
+          <li><Icon name="check" /> Maintenance</li>
+          <li><Icon name="house" /> Residential &amp; commercial</li>
+          <li><Icon name="calendar" /> Takedown &amp; storage</li>
+        </ul>
+        <a class="btn b-lime" href="/holiday-lighting">
+          Book holiday lighting <Icon name="arrow" strokeWidth={2.2} />
+        </a>
+        <div class="ar">
+          Serving Lee’s Summit, Blue Springs, Independence, Grain Valley, Oak Grove, Lone Jack,
+          Pleasant Hill &amp; the greater Kansas City metro.
+        </div>
+      </div>
+    </section>
+
+    <section class="area" id="service-areas" aria-labelledby="areas-heading">
+      <div class="l">
+        <span class="tag" id="areas-heading">Service areas</span>
+        <div class="towns">
+          <div class="on">Blue Springs</div>
+          <div>Grain Valley</div>
+          <div>Lee’s Summit</div>
+          <div>Oak Grove</div>
+          <div>Odessa <small>Home base</small></div>
+        </div>
+        <div class="hq">
+          <Icon name="pin" />
+          <div>
+            <b style="color:#fff">Enterprise Lawn Care</b>
+            <br />
+            {ADDRESS_FULL}
+          </div>
+        </div>
+      </div>
+      <div class="map">
+        <ServiceMap />
+      </div>
+    </section>
+
+    <FAQ />
+
+    <section class="conv stripes contact-section" id="contact" aria-labelledby="contact-heading">
+      <div>
+        <span class="tag" style="color:var(--ink)">Contact</span>
+        <h2 class="H" id="contact-heading">
+          Your green lawn <span>awaits.</span>
+        </h2>
+        <p class="lead">
+          Contact us today to get started and see the amazing results for yourself. Send a message
+          and we’ll get back to you.
+        </p>
+        <a class="cl" href={PHONE_TEL}>
+          <Icon name="phone" strokeWidth={2} />
+          <div>
+            <span>Rather talk? Call us</span>
+            <b class="phone">{PHONE}</b>
+          </div>
+        </a>
+      </div>
+      <div class="contact-form-stack">
+        <a class="estimate-banner" href={ESTIMATE_PATH}>
+          <span>
+            Need an estimate? <u>Click here</u>
+          </span>
+          <Icon name="arrow" strokeWidth={2.2} />
+        </a>
+        <ContactForm />
+      </div>
+    </section>
+  </main>
+</BaseLayout>
