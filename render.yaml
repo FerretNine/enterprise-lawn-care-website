@@ -1,0 +1,13 @@
+# Render Blueprint — Static Site for the Astro build.
+# The Cloudflare Worker lives in workers/estimate-api/ and is deployed separately.
+services:
+  - type: web
+    name: enterprise-lawn-care
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: PUBLIC_ESTIMATE_API_URL
+        sync: false
+      - key: PUBLIC_SITE_URL
+        value: https://www.enterpriselawncarekc.com

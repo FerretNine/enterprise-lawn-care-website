@@ -4,48 +4,96 @@ Production website for [Enterprise Lawn Care](https://www.enterpriselawncarekc.c
 
 ## Stack
 
-- Vite + React 19 + TypeScript
-- React Router (`/`, `/our-work`, `/holiday-lighting`, `/estimate`)
-- Tailwind CSS v4 + custom Concept 3 styles
-- Static deploy ready for Cloudflare Pages
+- **Astro** (`output: 'static'`) + TypeScript
+- Tailwind CSS v4 (via `@tailwindcss/vite`) + custom Concept 3 styles
+- Static deploy ready for **Render Static Site** and Cloudflare Pages
+- Cloudflare Worker (`workers/estimate-api`) sends form emails via **Resend**
 
 ## Scripts
 
 ```bash
-npm install
-npm run dev
-npm run build
+npm ci
+npm run dev      # http://0.0.0.0:4321
+npm run build    # writes static HTML to dist/
 npm run preview
 ```
 
-## Deploy (Cloudflare Pages)
+## Routes
 
-- Build command: `npm run build`
-- Output directory: `dist`
-- SPA fallback: `public/_redirects` → `/* /index.html 200` (copied into `dist/_redirects` on build) so direct loads/refreshes of `/our-work`, `/holiday-lighting`, and `/estimate` do not 404
+| Path | Page |
+| --- | --- |
+| `/` | Homepage (no gallery images). Forms: **Lawn Care Estimate** + **General Contact** |
+| `/our-work` | Lawn Care gallery only (57 photos + lightbox) |
+| `/holiday-lighting` | Holiday Lighting page + holiday gallery (29 photos) + holiday estimate form |
 
-## Routes & links
-
-- `/` — Concept 3 homepage (no gallery images). Contact form lives at `#contact`.
-- `/estimate` — request-estimate form (lazy-loaded route)
-- `/our-work` — Lawns gallery (lazy-loaded route)
-- `/holiday-lighting` — holiday lighting page + Holiday Lights gallery + estimate form
 - Pay Now: https://www.yardbook.com/204720/pay_now
-- Phone: `tel:816-263-7965`
-- Anchors: `#services`, `#about`, `#service-areas`, `#contact`
+- Phone: `816-263-7965`
+- Address: `614 W. Main St., Odessa, MO 64076`
+
+## Deploy — Render Static Site
+
+Use the included `render.yaml`, or create a **Static Site** manually:
+
+| Setting | Value |
+| --- | --- |
+| Build Command | `npm ci && npm run build` |
+| Publish Directory | `dist` |
+
+Environment variables:
+
+| Name | Purpose |
+| --- | --- |
+| `PUBLIC_ESTIMATE_API_URL` | Full Worker URL for form POSTs (e.g. `https://enterprise-lawn-care-estimate-api.<account>.workers.dev/api/estimate`) |
+| `PUBLIC_SITE_URL` | Canonical site origin (default `https://www.enterpriselawncarekc.com`) |
+
+Cloudflare Pages previews can use the same build (`npm run build` → `dist`). Do **not** put a root `wrangler.toml` in this repo — the Worker lives only under `workers/estimate-api/`.
+
+## Deploy — Cloudflare Worker (Resend)
+
+Account: **jtwonine-cf** (or your linked Cloudflare account).
+
+```bash
+cd workers/estimate-api
+npm ci
+npx wrangler secret put RESEND_API_KEY
+npx wrangler secret put ESTIMATE_TO_EMAIL
+npx wrangler secret put ESTIMATE_FROM_EMAIL
+# Non-secret CORS list (or set as a plain var in the dashboard):
+npx wrangler secret put ALLOWED_ORIGINS
+# Example ALLOWED_ORIGINS:
+# https://www.enterpriselawncarekc.com,https://enterpriselawncarekc.com,*.pages.dev,*.onrender.com
+npx wrangler deploy
+```
+
+Worker name: `enterprise-lawn-care-estimate-api`
+
+### Endpoints (aliases)
+
+- `OPTIONS|POST /api/estimate`
+- `OPTIONS|POST /api/contact`
+- `POST /` (alias)
+
+JSON body includes `formType`:
+
+| `formType` | Email subject label |
+| --- | --- |
+| `contact` | General Contact |
+| `estimate` | Lawn Care Estimate Request |
+| `holiday-estimate` | Holiday Lighting Estimate Request |
+
+Honeypot field: `website` (if filled → `{ ok: true }` without calling Resend).  
+Customer `email` is set as Resend `reply_to` when provided.
+
+If `PUBLIC_ESTIMATE_API_URL` is unset (e.g. early Pages preview), forms show a graceful “call us” message instead of throwing.
 
 ## Our Work gallery photos
 
-Add client photos under:
+- `public/assets/gallery/lawns/` — lawn / landscaping (shown on `/our-work`)
+- `public/assets/gallery/holiday/` — holiday lighting (shown on `/holiday-lighting`)
 
-- `public/assets/gallery/lawns/` — lawn / landscaping work (shown on `/our-work`)
-- `public/assets/gallery/holiday/` — holiday lighting installs (shown on `/holiday-lighting`)
+Register each file in `src/data/gallery.ts`.
 
-Then register each file in `src/data/gallery.ts` with `{ src, alt, category: 'lawns' | 'holiday' }`. Prefer descriptive filenames (e.g. `lawn-retaining-wall.jpg`).
+## Notes
 
-## Notes for go-live
-
-- Contact form and estimate form are client-side validated with a success state; wire to email/CRM/backend before launch.
-- Homepage contact form collects Full Name, Email, Phone Number, and an optional Message. Estimate requests go to `/estimate`.
 - Package names (Mowing / Mow + Maintain / All-Inclusive) come from Concept 3 — confirm with client.
-- Several hero/service photos are Concept 3 placeholders under `public/assets/gen/` — swap for final photography when available.
+- Several hero/service photos under `public/assets/gen/` are Concept 3 placeholders.

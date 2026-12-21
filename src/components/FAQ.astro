@@ -1,0 +1,71 @@
+---
+import { FAQS, PHONE, PHONE_TEL } from '../lib/constants'
+import Icon from './Icon.astro'
+
+const mid = Math.ceil(FAQS.length / 2)
+const cols = [FAQS.slice(0, mid), FAQS.slice(mid)]
+---
+
+<section class="faq" id="faq" aria-labelledby="faq-heading" data-faq>
+  <div class="hd">
+    <h2 class="H" id="faq-heading">Got <span>questions?</span></h2>
+    <a class="btn b-ink" href={PHONE_TEL}>
+      <Icon name="phone" />
+      <span class="phone">{PHONE}</span>
+    </a>
+  </div>
+  {
+    cols.map((col, ci) => (
+      <div class="faq-col">
+        {col.map((item, i) => {
+          const idx = ci === 0 ? i : mid + i
+          const isOpen = idx === 0
+          const panelId = `faq-panel-${idx}`
+          const btnId = `faq-btn-${idx}`
+          return (
+            <div class:list={['fq', isOpen && 'open']} data-faq-item>
+              <small>Q.{String(idx + 1).padStart(2, '0')}</small>
+              <h4>
+                <button
+                  type="button"
+                  id={btnId}
+                  aria-expanded={isOpen ? 'true' : 'false'}
+                  aria-controls={panelId}
+                  data-faq-trigger
+                >
+                  {item.q}
+                </button>
+              </h4>
+              <button
+                type="button"
+                class="fq-toggle"
+                aria-label={isOpen ? 'Collapse answer' : 'Expand answer'}
+                aria-expanded={isOpen ? 'true' : 'false'}
+                aria-controls={panelId}
+                data-faq-trigger
+              >
+                <Icon name="plus" strokeWidth={2.4} class="faq-icon-plus" />
+                <Icon name="minus" strokeWidth={2.4} class="faq-icon-minus" />
+              </button>
+              <div id={panelId} role="region" aria-labelledby={btnId} hidden={!isOpen}>
+                <p>{item.a}</p>
+              </div>
+            </div>
+          )
+        })}
+      </div>
+    ))
+  }
+</section>
+
+<style>
+  :global(.fq .faq-icon-minus) {
+    display: none;
+  }
+  :global(.fq.open .faq-icon-plus) {
+    display: none;
+  }
+  :global(.fq.open .faq-icon-minus) {
+    display: inline-block;
+  }
+</style>

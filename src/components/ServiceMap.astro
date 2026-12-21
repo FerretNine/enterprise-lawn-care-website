@@ -1,0 +1,64 @@
+---
+import { buildServiceMapSvg, MAP_THEME_C3 } from '../lib/map'
+
+// SSR a desktop-sized map; client script re-renders on resize.
+const initialSvg = buildServiceMapSvg({
+  w: 640,
+  h: 480,
+  l0: -94.62,
+  l1: -93.86,
+  mid: 38.98,
+  theme: MAP_THEME_C3,
+  holiday: true,
+  hq: true,
+})
+---
+
+<div
+  class="map-wrap"
+  data-service-map
+  role="img"
+  aria-label="I-70 corridor service area map covering Blue Springs, Grain Valley, Oak Grove, Odessa, and Lee's Summit"
+>
+  <div data-map-svg set:html={initialSvg} />
+  <div class="leg">
+    <span>
+      <em style="background:#79D021"></em>
+      Lawn care service area
+    </span>
+    <span>
+      <em style="background:#A7A9AC"></em>
+      Holiday lighting coverage
+    </span>
+  </div>
+</div>
+
+<script>
+  import { buildServiceMapSvg, MAP_THEME_C3 } from '../lib/map'
+
+  function mountMap(el: HTMLElement) {
+    const host = el.querySelector<HTMLElement>('[data-map-svg]')
+    if (!host) return
+
+    const render = () => {
+      const w = Math.max(320, el.clientWidth)
+      const h = Math.max(360, el.clientHeight)
+      host.innerHTML = buildServiceMapSvg({
+        w,
+        h,
+        l0: -94.62,
+        l1: -93.86,
+        mid: 38.98,
+        theme: MAP_THEME_C3,
+        holiday: true,
+        hq: true,
+      })
+    }
+
+    render()
+    const ro = new ResizeObserver(render)
+    ro.observe(el)
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-service-map]').forEach(mountMap)
+</script>
