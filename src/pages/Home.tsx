@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom'
 import { BeforeAfter } from '../components/BeforeAfter'
-import { EstimateForm } from '../components/EstimateForm'
+import { ContactForm } from '../components/ContactForm'
 import { FAQ } from '../components/FAQ'
 import { Icon } from '../components/Icon'
 import { ServiceMap } from '../components/ServiceMap'
 import {
   ADDRESS_FULL,
   CORE_TOWNS_LIST,
+  ESTIMATE_PATH,
   HERO_TOWNS,
   PAY_URL,
   PHONE,
@@ -80,9 +81,9 @@ export function Home() {
             lawn, so you can sit back and relax while we handle the hard work.
           </p>
           <div className="ctas">
-            <a className="btn b-lime" href="#estimate">
+            <Link className="btn b-lime" to={ESTIMATE_PATH}>
               Request an Estimate <Icon name="arrow" strokeWidth={2.2} />
-            </a>
+            </Link>
             <a className="btn b-line" href={PHONE_TEL}>
               <Icon name="phone" />
               {PHONE}
@@ -236,9 +237,9 @@ export function Home() {
             <span>Aeration</span>
             <span>Verticut</span>
             <span style={{ border: 0 }}>Tree &amp; Shrub Care</span>
-            <a href="#estimate">
+            <Link to={ESTIMATE_PATH}>
               Free estimate <Icon name="arrow" strokeWidth={2.2} />
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -354,19 +355,19 @@ export function Home() {
 
           <div className="q note">Quoted to your property — contact us for a free estimate.</div>
           <div className="q">
-            <a className="btn b-lineD" href="#estimate">
+            <Link className="btn b-lineD" to={ESTIMATE_PATH}>
               Get a quote
-            </a>
+            </Link>
           </div>
           <div className="q fcol">
-            <a className="btn b-lime" href="#estimate">
+            <Link className="btn b-lime" to={ESTIMATE_PATH}>
               Get a quote
-            </a>
+            </Link>
           </div>
           <div className="q">
-            <a className="btn b-lineD" href="#estimate">
+            <Link className="btn b-lineD" to={ESTIMATE_PATH}>
               Get a quote
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -414,9 +415,9 @@ export function Home() {
                   </li>
                 ))}
               </ul>
-              <a className={`btn ${pkg.featured ? 'b-lime' : 'b-lineD'}`} href="#estimate">
+              <Link className={`btn ${pkg.featured ? 'b-lime' : 'b-lineD'}`} to={ESTIMATE_PATH}>
                 Get a quote
-              </a>
+              </Link>
             </article>
           ))}
         </div>
@@ -493,8 +494,9 @@ export function Home() {
             <small>Step one</small>
             <h4>Request an estimate</h4>
             <p>
-              Call {PHONE} or send the form below with your address and needs. Give us a call for a
-              free estimate.
+              Call {PHONE} or{' '}
+              <Link to={ESTIMATE_PATH}>request an estimate</Link> with your address and needs. Give us
+              a call for a free estimate.
             </p>
           </article>
           <article className="zg">
@@ -641,17 +643,17 @@ export function Home() {
 
       <FAQ />
 
-      <section className="conv stripes" id="estimate" aria-labelledby="estimate-heading">
+      <section className="conv stripes contact-section" id="contact" aria-labelledby="contact-heading">
         <div>
           <span className="tag" style={{ color: 'var(--ink)' }}>
-            Request an estimate
+            Contact
           </span>
-          <h2 className="H" id="estimate-heading">
-            Let’s get your lawn <span>in line.</span>
+          <h2 className="H" id="contact-heading">
+            Your green lawn <span>awaits.</span>
           </h2>
           <p className="lead">
-            Contact us today to get started and see the amazing results for yourself. Tell us about
-            your property and what you need — we’ll put together your free estimate.
+            Contact us today to get started and see the amazing results for yourself. Send a message
+            and we’ll get back to you.
           </p>
           <a className="cl" href={PHONE_TEL}>
             <Icon name="phone" strokeWidth={2} />
@@ -661,7 +663,15 @@ export function Home() {
             </div>
           </a>
         </div>
-        <EstimateForm />
+        <div className="contact-form-stack">
+          <Link className="estimate-banner" to={ESTIMATE_PATH}>
+            <span>
+              Need an estimate? <u>Click here</u>
+            </span>
+            <Icon name="arrow" strokeWidth={2.2} />
+          </Link>
+          <ContactForm />
+        </div>
       </section>
     </main>
   )

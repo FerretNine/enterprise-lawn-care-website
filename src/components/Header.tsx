@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { PAY_URL, PHONE, PHONE_TEL } from '../lib/constants'
+import { CONTACT_HREF, ESTIMATE_PATH, PAY_URL, PHONE, PHONE_TEL } from '../lib/constants'
 import { Icon } from './Icon'
 
 type NavLinkItem = {
@@ -13,7 +13,7 @@ const NAV: NavLinkItem[] = [
   { to: '/#about', label: 'About Us', hash: 'about' },
   { to: '/our-work', label: 'Our Work' },
   { to: '/#service-areas', label: 'Service Areas', hash: 'service-areas' },
-  { to: '/#estimate', label: 'Contact', hash: 'estimate' },
+  { to: CONTACT_HREF, label: 'Contact', hash: 'contact' },
 ]
 
 const SERVICE_ITEMS = [
@@ -187,9 +187,9 @@ export function Header() {
         <b>{PHONE}</b>
       </a>
 
-      <a className="hcta" href="/#estimate">
+      <Link className="hcta" to={ESTIMATE_PATH}>
         Request an Estimate <Icon name="arrow" strokeWidth={2.2} />
-      </a>
+      </Link>
 
       <button
         type="button"
@@ -241,9 +241,9 @@ export function Header() {
           <a href={PHONE_TEL} className="mobile-phone">
             <Icon name="phone" /> {PHONE}
           </a>
-          <a className="btn b-lime" href="/#estimate" onClick={() => setOpen(false)}>
+          <Link className="btn b-lime" to={ESTIMATE_PATH} onClick={() => setOpen(false)}>
             Request an Estimate <Icon name="arrow" strokeWidth={2.2} />
-          </a>
+          </Link>
         </nav>
       </div>
     </header>

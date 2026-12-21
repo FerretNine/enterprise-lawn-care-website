@@ -56,6 +56,9 @@ export const SERVICES = [
   'Holiday lights',
 ] as const
 
+export const ESTIMATE_PATH = '/estimate'
+export const CONTACT_HREF = '/#contact'
+
 export const TESTIMONIALS = [
   {
     name: 'Donna Whiting',

@@ -1675,6 +1675,12 @@ a[href^="tel:"] {
   color: #fff;
 }
 
+.area .map {
+  position: relative;
+  min-height: 640px;
+  overflow: hidden;
+}
+
 .area .l {
   padding: clamp(70px, 10vw, 110px) var(--pad) 70px;
 }
@@ -1729,15 +1735,20 @@ a[href^="tel:"] {
 }
 
 .map-wrap {
-  position: relative;
+  position: absolute;
+  inset: 0;
   min-height: 420px;
-  height: 100%;
 }
 
 .map-wrap > div:first-child {
   width: 100%;
   height: 100%;
-  min-height: 420px;
+}
+
+.map-wrap svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .leg {
@@ -1865,14 +1876,89 @@ a[href^="tel:"] {
   clip-path: polygon(0 50px, 100% 0, 100% 100%, 0 100%);
 }
 
-.conv h2 {
+.conv h2,
+.conv h1 {
   font-size: clamp(56px, 9vw, 120px);
   color: var(--ink);
   margin-top: 16px;
 }
 
-.conv h2 span {
+.conv h2 span,
+.conv h1 span {
   color: #fff;
+}
+
+.estimate-page {
+  clip-path: none;
+  min-height: calc(100vh - 96px);
+  align-content: center;
+}
+
+.contact-section .cf {
+  width: 100%;
+}
+
+.contact-form-stack {
+  display: grid;
+  gap: 28px;
+  width: 100%;
+}
+
+.estimate-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: fit-content;
+  max-width: 100%;
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 14px 20px;
+  border: 3px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  font-size: clamp(20px, 2.2vw, 26px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.estimate-banner u {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.estimate-banner .ic {
+  width: 22px;
+  height: 22px;
+  color: var(--ink);
+  flex: none;
+}
+
+.estimate-banner:hover,
+.estimate-banner:focus-visible {
+  background: var(--lime);
+}
+
+.estimate-banner:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .estimate-banner {
+    width: 100%;
+    font-size: 18px;
+    letter-spacing: 0.04em;
+    padding: 12px 14px;
+    gap: 10px;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .estimate-banner span {
+    white-space: nowrap;
+  }
 }
 
 .conv .lead {
@@ -2053,6 +2139,127 @@ a[href^="tel:"] {
   text-decoration: underline;
   cursor: pointer;
   font: inherit;
+}
+
+/* Homepage contact form — underline fields, in-field labels, black SUBMIT */
+.cf {
+  background: #fff;
+  color: var(--ink);
+  padding: 36px 32px 32px;
+}
+
+.cf-field {
+  margin: 0 0 18px;
+}
+
+.cf-field input,
+.cf-field textarea {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  outline: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  padding: 10px 0 8px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.cf-field textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+.cf-field input::placeholder,
+.cf-field textarea::placeholder {
+  color: #6a6b6e;
+}
+
+.cf-field input:focus,
+.cf-field textarea:focus {
+  border-bottom-width: 2px;
+  padding-bottom: 7px;
+}
+
+.cf-field.err input {
+  border-bottom-color: #c0392b;
+}
+
+.cf-field em {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  font-style: normal;
+  color: #c0392b;
+}
+
+.cf-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+  min-width: 160px;
+  padding: 14px 36px;
+  background: #000;
+  color: #fff;
+  border: 0;
+  border-radius: 0;
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.cf-submit:hover,
+.cf-submit:focus-visible {
+  background: var(--ink);
+}
+
+.cf-submit:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 3px;
+}
+
+.cf.success h3 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 900;
+  font-size: clamp(28px, 3vw, 40px);
+  text-transform: uppercase;
+  margin: 0 0 12px;
+  line-height: 1;
+}
+
+.cf.success .s {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #3a3b3e;
+  margin: 0 0 16px;
+}
+
+.cf.success a {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.cf .fine {
+  font-size: 13px;
+  color: #6a6b6e;
+  margin: 12px 0 0;
+}
+
+.cf .reset-link {
+  color: var(--char);
+  margin-left: 0;
+}
+
+.zg p a {
+  color: var(--lime);
+  font-weight: 600;
 }
 
 /* Footer */
@@ -2385,6 +2592,9 @@ a[href^="tel:"] {
   .hl-cta-band {
     grid-template-columns: 1fr;
   }
+  .area .map {
+    min-height: 420px;
+  }
   .sg {
     grid-template-columns: 1fr;
   }
@@ -2441,6 +2651,9 @@ a[href^="tel:"] {
 }
 
 @media (max-width: 640px) {
+  .cf {
+    padding: 28px 20px 24px;
+  }
   .nums {
     grid-template-columns: 1fr;
   }
@@ -2500,6 +2713,7 @@ a[href^="tel:"] {
 #about,
 #our-work,
 #service-areas,
+#contact,
 #estimate,
 #holiday-estimate {
   scroll-margin-top: 104px;

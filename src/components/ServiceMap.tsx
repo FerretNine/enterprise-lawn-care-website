@@ -9,9 +9,14 @@ export function ServiceMap() {
     const el = ref.current
     if (!el) return
 
+    let lastW = 0
+    let lastH = 0
     const render = () => {
-      const w = Math.max(320, el.clientWidth)
-      const h = Math.max(360, el.clientHeight)
+      const w = Math.max(320, Math.round(el.clientWidth))
+      const h = Math.max(360, Math.round(el.clientHeight))
+      if (w === lastW && h === lastH) return
+      lastW = w
+      lastH = h
       setSvg(
         buildServiceMapSvg({
           w,
