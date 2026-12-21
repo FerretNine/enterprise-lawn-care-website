@@ -2,7 +2,9 @@
 import {
   ADDRESS_CITY,
   ADDRESS_LINE,
+  CONTACT_HREF,
   CORE_TOWNS_LIST,
+  ESTIMATE_PATH,
   FACEBOOK_URL,
   LEGAL_NAME,
   PAY_URL,
@@ -52,11 +54,11 @@ const year = new Date().getFullYear()
         <li><a href="/#about">About Us</a></li>
         <li><a href="/our-work">Our Work</a></li>
         <li><a href="/#service-areas">Service Areas</a></li>
-        <li><a href="/#contact">Contact</a></li>
+        <li><a href={CONTACT_HREF}>Contact</a></li>
         <li>
           <a href={PAY_URL} target="_blank" rel="noopener noreferrer">Online Payment</a>
         </li>
-        <li><a href="/#estimate">Request an Estimate</a></li>
+        <li><a href={ESTIMATE_PATH}>Request an Estimate</a></li>
       </ul>
     </div>
     <div>

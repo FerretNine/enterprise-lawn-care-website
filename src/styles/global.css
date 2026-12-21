@@ -2687,6 +2687,9 @@ a[href^="tel:"] {
   .hero h1 .o {
     -webkit-text-stroke: 1.5px #fff;
   }
+  .cf {
+    padding: 28px 20px 24px;
+  }
   .hero-towns {
     font-size: 14px;
     letter-spacing: 0.14em;

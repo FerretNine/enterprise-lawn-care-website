@@ -12,6 +12,26 @@ function firstName(name: string) {
   return name.trim().split(/\s+/)[0] || 'there'
 }
 
+async function postForm(
+  apiUrl: string,
+  payload: Record<string, unknown>,
+): Promise<{ ok: boolean; error?: string }> {
+  const res = await fetch(apiUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  })
+  const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string }
+  if (!res.ok || !data.ok) {
+    return { ok: false, error: data.error || 'Something went wrong. Please try again.' }
+  }
+  return { ok: true }
+}
+
+function previewMessage(phone: string, phoneTel: string) {
+  return `Form submissions aren’t connected in this preview yet. Please call <a class="phone" href="${phoneTel}">${phone}</a> and we’ll help you right away.`
+}
+
 /* ---------- Header / mobile nav ---------- */
 function initHeader() {
   const header = document.querySelector<HTMLElement>('[data-site-header]')
@@ -75,7 +95,6 @@ function initHeader() {
 
   const openFromPointer = () => {
     openServices()
-    // Suppress the click that often follows hover on desktop until the pointer leaves.
     ignoreClick = true
   }
 
@@ -92,7 +111,6 @@ function initHeader() {
 
   dropBtn?.addEventListener('click', () => {
     if (ignoreClick) {
-      // Already open from hover — keep open; don't toggle closed.
       ignoreClick = false
       return
     }
@@ -318,8 +336,128 @@ function initGalleries() {
   })
 }
 
-/* ---------- Site forms (contact / estimate / holiday-estimate) ---------- */
-function initForms() {
+/* ---------- Contact form (.cf) ---------- */
+function initContactForms() {
+  document.querySelectorAll<HTMLElement>('[data-contact-form]').forEach((root) => {
+    const panel = root.querySelector<HTMLFormElement>('[data-form-panel]')
+    const success = root.querySelector<HTMLElement>('[data-form-success]')
+    const successCopy = root.querySelector<HTMLElement>('[data-success-copy]')
+    const apiError = root.querySelector<HTMLElement>('[data-api-error]')
+    const submitBtn = root.querySelector<HTMLButtonElement>('[data-submit]')
+    const submitLabel = root.querySelector<HTMLElement>('[data-submit-label]')
+    const honeypot = root.querySelector<HTMLInputElement>('[data-honeypot]')
+    if (!panel || !success || !submitBtn || !submitLabel) return
+
+    const apiUrl = (root.dataset.apiUrl || '').trim()
+    const phone = root.dataset.phone || '816-263-7965'
+    const phoneTel = root.dataset.phoneTel || 'tel:816-263-7965'
+
+    const field = (name: string) => root.querySelector<HTMLElement>(`[data-field="${name}"]`)
+    const input = (name: string) =>
+      root.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+        `[data-field="${name}"] input, [data-field="${name}"] textarea`,
+      )
+
+    const setError = (name: string, message: string) => {
+      const wrap = field(name)
+      if (!wrap) return
+      wrap.classList.toggle('err', Boolean(message))
+      const em = wrap.querySelector('[data-error]')
+      if (em) em.textContent = message
+    }
+
+    const clearErrors = () => {
+      ;['name', 'email', 'phone', 'message'].forEach((n) => setError(n, ''))
+      if (apiError) {
+        apiError.hidden = true
+        apiError.textContent = ''
+      }
+    }
+
+    const validate = () => {
+      clearErrors()
+      let ok = true
+      const name = input('name')?.value.trim() || ''
+      const email = input('email')?.value.trim() || ''
+      const phoneVal = input('phone')?.value.trim() || ''
+      if (!name) {
+        setError('name', 'Please enter your full name.')
+        ok = false
+      }
+      if (!email || !EMAIL_RE.test(email)) {
+        setError('email', 'Enter a valid email address.')
+        ok = false
+      }
+      if (!phoneVal || digits(phoneVal).length < 10) {
+        setError('phone', 'Enter a valid phone number.')
+        ok = false
+      }
+      return ok
+    }
+
+    const resetForm = () => {
+      panel.reset()
+      panel.hidden = false
+      success.hidden = true
+      clearErrors()
+      submitBtn.disabled = false
+      submitLabel.textContent = 'SUBMIT'
+    }
+
+    root.querySelector('[data-form-reset]')?.addEventListener('click', resetForm)
+
+    panel.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      if (!validate()) return
+
+      const name = input('name')?.value.trim() || ''
+      const email = input('email')?.value.trim() || ''
+      const phoneVal = input('phone')?.value.trim() || ''
+      const message = input('message')?.value.trim() || ''
+      const website = honeypot?.value || ''
+
+      if (!apiUrl) {
+        if (apiError) {
+          apiError.hidden = false
+          apiError.innerHTML = previewMessage(phone, phoneTel)
+        }
+        return
+      }
+
+      submitBtn.disabled = true
+      submitLabel.textContent = 'SENDING…'
+
+      try {
+        const result = await postForm(apiUrl, {
+          formType: 'contact' satisfies FormType,
+          name,
+          email,
+          phone: phoneVal,
+          message,
+          page: root.dataset.pagePath || '/',
+          website,
+        })
+        if (!result.ok) throw new Error(result.error)
+        panel.hidden = true
+        success.hidden = false
+        if (successCopy) {
+          successCopy.innerHTML = `Thanks, ${firstName(name)}. We’ll follow up soon. Prefer to talk now? Call <a class="phone" href="${phoneTel}">${phone}</a>.`
+        }
+      } catch (err) {
+        if (apiError) {
+          apiError.hidden = false
+          apiError.innerHTML = `${err instanceof Error ? err.message : 'Something went wrong.'} You can also call <a class="phone" href="${phoneTel}">${phone}</a>.`
+        }
+      } finally {
+        submitBtn.disabled = false
+        submitLabel.textContent = 'SUBMIT'
+      }
+    })
+  })
+}
+
+/* ---------- Estimate forms (.fm) ---------- */
+function initEstimateForms() {
   document.querySelectorAll<HTMLElement>('[data-site-form]').forEach((root) => {
     const panel = root.querySelector<HTMLFormElement>('[data-form-panel]')
     const success = root.querySelector<HTMLElement>('[data-form-success]')
@@ -329,9 +467,6 @@ function initForms() {
     const submitBtn = root.querySelector<HTMLButtonElement>('[data-submit]')
     const submitLabel = root.querySelector<HTMLElement>('[data-submit-label]')
     const honeypot = root.querySelector<HTMLInputElement>('[data-honeypot]')
-    const messageLabel = root.querySelector<HTMLElement>('[data-message-label]')
-    const messageInput = root.querySelector<HTMLTextAreaElement>('[data-message-input]')
-    const sub = root.querySelector<HTMLElement>('[data-form-sub]')
     if (!panel || !success || !typeInput || !submitBtn || !submitLabel) return
 
     const apiUrl = (root.dataset.apiUrl || '').trim()
@@ -346,7 +481,9 @@ function initForms() {
 
     const field = (name: string) => root.querySelector<HTMLElement>(`[data-field="${name}"]`)
     const input = (name: string) =>
-      root.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[data-field="${name}"] input, [data-field="${name}"] textarea`)
+      root.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+        `[data-field="${name}"] input, [data-field="${name}"] textarea`,
+      )
 
     const setError = (name: string, message: string) => {
       const wrap = field(name)
@@ -377,34 +514,6 @@ function initForms() {
       })
     }
 
-    const setMode = (mode: FormType) => {
-      root.dataset.formType = mode
-      typeInput.value = mode
-      root.querySelectorAll<HTMLButtonElement>('.form-mode [data-mode]').forEach((btn) => {
-        const on = btn.dataset.mode === mode
-        btn.classList.toggle('on', on)
-        btn.setAttribute('aria-selected', String(on))
-      })
-      if (messageLabel) messageLabel.textContent = mode === 'contact' ? 'Message' : 'Details'
-      if (messageInput) {
-        messageInput.placeholder =
-          mode === 'contact' ? 'How can we help?' : 'Lot size, goals, timing…'
-      }
-      if (sub) {
-        sub.textContent =
-          mode === 'contact'
-            ? 'Send a message — we usually reply the same day.'
-            : 'Takes about a minute.'
-      }
-      if (mode === 'holiday-estimate') setServices(['Holiday lights'])
-      else if (mode === 'estimate') setServices(defaultServices.length ? defaultServices : ['Mowing', 'Fertilization'])
-      clearErrors()
-    }
-
-    root.querySelectorAll<HTMLButtonElement>('.form-mode [data-mode]').forEach((btn) => {
-      btn.addEventListener('click', () => setMode((btn.dataset.mode || 'estimate') as FormType))
-    })
-
     root.querySelectorAll<HTMLButtonElement>('[data-service]').forEach((btn) => {
       btn.addEventListener('click', () => {
         btn.classList.toggle('on')
@@ -413,25 +522,13 @@ function initForms() {
       })
     })
 
-    const syncFromHash = () => {
-      const hash = window.location.hash.replace('#', '')
-      if (hash === 'contact' && root.querySelector('.form-mode [data-mode="contact"]')) {
-        setMode('contact')
-      } else if (hash === 'estimate' && root.querySelector('.form-mode [data-mode="estimate"]')) {
-        setMode('estimate')
-      }
-    }
-    syncFromHash()
-    window.addEventListener('hashchange', syncFromHash)
-
-    const validate = (mode: FormType) => {
+    const validate = () => {
       clearErrors()
       let ok = true
       const name = input('name')?.value.trim() || ''
       const email = input('email')?.value.trim() || ''
       const phoneVal = input('phone')?.value.trim() || ''
       const address = input('address')?.value.trim() || ''
-      const message = input('message')?.value.trim() || ''
       const services = selectedServices()
 
       if (!name) {
@@ -451,41 +548,21 @@ function initForms() {
           ok = false
         }
       }
-
-      if (mode !== 'contact') {
-        if (!address || address.length < 5) {
-          setError('address', 'Enter your property address.')
-          ok = false
-        }
-        if (services.length === 0) {
-          setError('services', 'Select at least one service.')
-          ok = false
-        }
-      } else if (!message) {
-        setError('message', 'Please enter a message.')
+      if (!address || address.length < 5) {
+        setError('address', 'Enter your property address.')
         ok = false
       }
-
-      return ok
-    }
-
-    const showSuccess = (name: string, address: string, mode: FormType) => {
-      panel.hidden = true
-      success.hidden = false
-      if (successCopy) {
-        if (mode === 'contact') {
-          successCopy.innerHTML = `Thanks, ${firstName(name)}. We’ll get back to you soon. Prefer to talk now? Call <a class="phone" href="${phoneTel}">${phone}</a>.`
-        } else {
-          successCopy.innerHTML = `Thanks, ${firstName(name)}. We’ll follow up soon about your estimate${address ? ` for ${address}` : ''}. Prefer to talk now? Call <a class="phone" href="${phoneTel}">${phone}</a>.`
-        }
+      if (services.length === 0) {
+        setError('services', 'Select at least one service.')
+        ok = false
       }
+      return ok
     }
 
     const resetForm = () => {
       panel.reset()
       panel.hidden = false
       success.hidden = true
-      setMode((root.dataset.formType as FormType) || 'estimate')
       setServices(defaultServices)
       clearErrors()
       submitBtn.disabled = false
@@ -497,7 +574,7 @@ function initForms() {
     panel.addEventListener('submit', async (e) => {
       e.preventDefault()
       const mode = (typeInput.value || root.dataset.formType || 'estimate') as FormType
-      if (!validate(mode)) return
+      if (!validate()) return
 
       const name = input('name')?.value.trim() || ''
       const email = input('email')?.value.trim() || ''
@@ -508,10 +585,9 @@ function initForms() {
       const website = honeypot?.value || ''
 
       if (!apiUrl) {
-        // Preview / local without Worker — graceful degrade, no console errors.
         if (apiError) {
           apiError.hidden = false
-          apiError.innerHTML = `Form submissions aren’t connected in this preview yet. Please call <a class="phone" href="${phoneTel}">${phone}</a> and we’ll help you right away.`
+          apiError.innerHTML = previewMessage(phone, phoneTel)
         }
         return
       }
@@ -520,27 +596,24 @@ function initForms() {
       submitLabel.textContent = 'Sending…'
 
       try {
-        const res = await fetch(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            formType: mode,
-            name,
-            email,
-            phone: phoneVal,
-            address,
-            services,
-            message,
-            details: message,
-            page: root.dataset.pagePath || '/',
-            website,
-          }),
+        const result = await postForm(apiUrl, {
+          formType: mode,
+          name,
+          email,
+          phone: phoneVal,
+          address,
+          services,
+          message,
+          details: message,
+          page: root.dataset.pagePath || '/',
+          website,
         })
-        const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string }
-        if (!res.ok || !data.ok) {
-          throw new Error(data.error || 'Something went wrong. Please try again.')
+        if (!result.ok) throw new Error(result.error)
+        panel.hidden = true
+        success.hidden = false
+        if (successCopy) {
+          successCopy.innerHTML = `Thanks, ${firstName(name)}. We’ll follow up soon about your estimate${address ? ` for ${address}` : ''}. Prefer to talk now? Call <a class="phone" href="${phoneTel}">${phone}</a>.`
         }
-        showSuccess(name, address, mode)
       } catch (err) {
         if (apiError) {
           apiError.hidden = false
@@ -559,7 +632,8 @@ function init() {
   initFaq()
   initBeforeAfter()
   initGalleries()
-  initForms()
+  initContactForms()
+  initEstimateForms()
 }
 
 init()

@@ -1,48 +1,37 @@
 ---
 /**
- * Site forms wired to the Cloudflare Worker (Resend).
- * formType:
- *   - contact          → General Contact
- *   - estimate         → Lawn Care Estimate Request
- *   - holiday-estimate → Holiday Lighting Estimate Request
- *
- * Homepage renders BOTH contact + estimate (mode switcher).
- * Holiday page renders holiday-estimate only.
+ * Estimate forms wired to the Cloudflare Worker (Resend).
+ * formType: "estimate" | "holiday-estimate"
+ * (Homepage general contact uses ContactForm.astro with formType "contact".)
  */
 import { PAY_URL, PHONE, PHONE_TEL, SERVICES } from '../lib/constants'
 import Icon from './Icon.astro'
 
-export type FormType = 'contact' | 'estimate' | 'holiday-estimate'
+export type FormType = 'estimate' | 'holiday-estimate'
 
 interface Props {
-  /** Single form type, or both contact+estimate for the homepage switcher. */
-  formType: FormType | 'home'
+  formType: FormType
   idPrefix?: string
 }
 
 const { formType, idPrefix = 'site' } = Astro.props
 const apiUrl = import.meta.env.PUBLIC_ESTIMATE_API_URL || ''
-const isHome = formType === 'home'
-const defaultType: FormType = isHome ? 'estimate' : formType
-const showSwitcher = isHome
 const estimateDefaults = ['Mowing', 'Fertilization']
 const holidayDefaults = ['Holiday lights']
+const defaults = formType === 'holiday-estimate' ? holidayDefaults : estimateDefaults
 ---
 
 <div
   class="site-form-root"
   data-site-form
-  data-form-type={defaultType}
+  data-form-type={formType}
   data-api-url={apiUrl}
   data-page-path={Astro.url.pathname.replace(/\/$/, '') || '/'}
   data-phone={PHONE}
   data-phone-tel={PHONE_TEL}
   data-pay-url={PAY_URL}
-  data-default-services={JSON.stringify(
-    defaultType === 'holiday-estimate' ? holidayDefaults : estimateDefaults,
-  )}
+  data-default-services={JSON.stringify(defaults)}
 >
-  {/* Success state (hidden until submit succeeds) */}
   <div class="fm success" data-form-success hidden role="status" aria-live="polite">
     <h3>Request received</h3>
     <p class="s" data-success-copy></p>
@@ -57,48 +46,11 @@ const holidayDefaults = ['Holiday lights']
   </div>
 
   <form class="fm" data-form-panel novalidate>
-    {
-      showSwitcher ? (
-        <div class="form-mode" role="tablist" aria-label="Form type">
-          <button
-            type="button"
-            role="tab"
-            class="on"
-            data-mode="estimate"
-            aria-selected="true"
-            id={`${idPrefix}-tab-estimate`}
-          >
-            Estimate request
-          </button>
-          <button
-            type="button"
-            role="tab"
-            data-mode="contact"
-            aria-selected="false"
-            id={`${idPrefix}-tab-contact`}
-          >
-            General contact
-          </button>
-        </div>
-      ) : (
-        <h3 data-form-heading>
-          {defaultType === 'holiday-estimate'
-            ? 'Holiday lighting quote'
-            : defaultType === 'contact'
-              ? 'Contact us'
-              : 'Estimate request'}
-        </h3>
-      )
-    }
-    <p class="s" data-form-sub>
-      {
-        defaultType === 'contact'
-          ? 'Send a message — we usually reply the same day.'
-          : 'Takes about a minute.'
-      }
-    </p>
+    <h3>
+      {formType === 'holiday-estimate' ? 'Holiday lighting quote' : 'Estimate request'}
+    </h3>
+    <p class="s">Takes about a minute.</p>
 
-    {/* Honeypot — leave empty */}
     <div class="hp" aria-hidden="true">
       <label for={`${idPrefix}-website`}>Website</label>
       <input
@@ -111,7 +63,7 @@ const holidayDefaults = ['Holiday lights']
       />
     </div>
 
-    <input type="hidden" name="formType" value={defaultType} data-form-type-input />
+    <input type="hidden" name="formType" value={formType} data-form-type-input />
     <input
       type="hidden"
       name="page"
@@ -153,7 +105,7 @@ const holidayDefaults = ['Holiday lights']
         />
         <em data-error></em>
       </div>
-      <div class="in full" data-field="address" data-estimate-only>
+      <div class="in full" data-field="address">
         <label for={`${idPrefix}-address`}>Property address</label>
         <input
           id={`${idPrefix}-address`}
@@ -163,17 +115,19 @@ const holidayDefaults = ['Holiday lights']
         />
         <em data-error></em>
       </div>
-      <div class="full" data-field="services" data-estimate-only>
+      <div class="full" data-field="services">
         <span class="svc-label" id={`${idPrefix}-services-label`}>Services</span>
         <div class="pills" role="group" aria-labelledby={`${idPrefix}-services-label`} data-services>
           {
             SERVICES.map((svc) => {
-              const on =
-                defaultType === 'holiday-estimate'
-                  ? holidayDefaults.includes(svc)
-                  : estimateDefaults.includes(svc)
+              const on = defaults.includes(svc)
               return (
-                <button type="button" class={on ? 'on' : undefined} aria-pressed={on ? 'true' : 'false'} data-service={svc}>
+                <button
+                  type="button"
+                  class={on ? 'on' : undefined}
+                  aria-pressed={on ? 'true' : 'false'}
+                  data-service={svc}
+                >
                   {svc}
                 </button>
               )
@@ -183,18 +137,12 @@ const holidayDefaults = ['Holiday lights']
         <em class="pill-err" data-error></em>
       </div>
       <div class="in full" data-field="message">
-        <label for={`${idPrefix}-message`} data-message-label>
-          {defaultType === 'contact' ? 'Message' : 'Details'}
-        </label>
+        <label for={`${idPrefix}-message`}>Details</label>
         <textarea
           id={`${idPrefix}-message`}
           name="message"
           rows="3"
-          placeholder={
-            defaultType === 'contact'
-              ? 'How can we help?'
-              : 'Lot size, goals, timing…'
-          }
+          placeholder="Lot size, goals, timing…"
           data-message-input
         ></textarea>
         <em data-error></em>
@@ -223,37 +171,10 @@ const holidayDefaults = ['Holiday lights']
     height: 1px;
     overflow: hidden;
   }
-  .form-mode {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  .form-mode button {
-    font-family: 'Barlow Condensed', sans-serif;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-weight: 700;
-    font-size: 15px;
-    border: 2px solid rgba(27, 28, 30, 0.18);
-    background: transparent;
-    color: var(--ink);
-    padding: 8px 14px;
-    cursor: pointer;
-    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
-  }
-  .form-mode button.on {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: #fff;
-  }
   .form-api-error {
     color: #b42318;
     font-size: 14px;
     margin: 12px 0 0;
     line-height: 1.45;
-  }
-  .site-form-root[data-form-type='contact'] [data-estimate-only] {
-    display: none;
   }
 </style>

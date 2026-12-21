@@ -3,11 +3,12 @@ import BeforeAfter from '../components/BeforeAfter.astro'
 import FAQ from '../components/FAQ.astro'
 import Icon from '../components/Icon.astro'
 import ServiceMap from '../components/ServiceMap.astro'
-import SiteForm from '../components/SiteForm.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
+import ContactForm from '../components/ContactForm.astro'
 import {
   ADDRESS_FULL,
   CORE_TOWNS_LIST,
+  ESTIMATE_PATH,
   HERO_TOWNS,
   PAY_URL,
   PHONE,
@@ -109,7 +110,7 @@ const packages = [
           lawn, so you can sit back and relax while we handle the hard work.
         </p>
         <div class="ctas">
-          <a class="btn b-lime" href="#estimate">
+          <a class="btn b-lime" href={ESTIMATE_PATH}>
             Request an Estimate <Icon name="arrow" strokeWidth={2.2} />
           </a>
           <a class="btn b-line" href={PHONE_TEL}>
@@ -255,7 +256,7 @@ const packages = [
           <span>Aeration</span>
           <span>Verticut</span>
           <span style="border:0">Tree &amp; Shrub Care</span>
-          <a href="#estimate">
+          <a href={ESTIMATE_PATH}>
             Free estimate <Icon name="arrow" strokeWidth={2.2} />
           </a>
         </div>
@@ -330,9 +331,9 @@ const packages = [
         <div class="c"><span class="ck" aria-hidden="true"><Icon name="check" strokeWidth={3} /></span></div>
 
         <div class="q note">Quoted to your property — contact us for a free estimate.</div>
-        <div class="q"><a class="btn b-lineD" href="#estimate">Get a quote</a></div>
-        <div class="q fcol"><a class="btn b-lime" href="#estimate">Get a quote</a></div>
-        <div class="q"><a class="btn b-lineD" href="#estimate">Get a quote</a></div>
+        <div class="q"><a class="btn b-lineD" href={ESTIMATE_PATH}>Get a quote</a></div>
+        <div class="q fcol"><a class="btn b-lime" href={ESTIMATE_PATH}>Get a quote</a></div>
+        <div class="q"><a class="btn b-lineD" href={ESTIMATE_PATH}>Get a quote</a></div>
       </div>
 
       <div class="pkg-mobile">
@@ -352,7 +353,7 @@ const packages = [
                   </li>
                 ))}
               </ul>
-              <a class:list={['btn', pkg.featured ? 'b-lime' : 'b-lineD']} href="#estimate">
+              <a class:list={['btn', pkg.featured ? 'b-lime' : 'b-lineD']} href={ESTIMATE_PATH}>
                 Get a quote
               </a>
             </article>
@@ -430,8 +431,8 @@ const packages = [
           <small>Step one</small>
           <h4>Request an estimate</h4>
           <p>
-            Call {PHONE} or send the form below with your address and needs. Give us a call for a
-            free estimate.
+            Call {PHONE} or <a href={ESTIMATE_PATH}>request an estimate</a> with your address and needs. Give us
+            a call for a free estimate.
           </p>
         </article>
         <article class="zg">
@@ -551,16 +552,15 @@ const packages = [
 
     <FAQ />
 
-    <!-- Contact + Estimate forms share this band; #contact selects General contact mode -->
-    <section class="conv stripes" id="estimate" aria-labelledby="estimate-heading">
-      <div id="contact">
-        <span class="tag" style="color:var(--ink)">Request an estimate</span>
-        <h2 class="H" id="estimate-heading">
-          Let’s get your lawn <span>in line.</span>
+    <section class="conv stripes contact-section" id="contact" aria-labelledby="contact-heading">
+      <div>
+        <span class="tag" style="color:var(--ink)">Contact</span>
+        <h2 class="H" id="contact-heading">
+          Your green lawn <span>awaits.</span>
         </h2>
         <p class="lead">
-          Contact us today to get started and see the amazing results for yourself. Tell us about
-          your property and what you need — we’ll put together your free estimate.
+          Contact us today to get started and see the amazing results for yourself. Send a message
+          and we’ll get back to you.
         </p>
         <a class="cl" href={PHONE_TEL}>
           <Icon name="phone" strokeWidth={2} />
@@ -570,7 +570,15 @@ const packages = [
           </div>
         </a>
       </div>
-      <SiteForm formType="home" idPrefix="home" />
+      <div class="contact-form-stack">
+        <a class="estimate-banner" href={ESTIMATE_PATH}>
+          <span>
+            Need an estimate? <u>Click here</u>
+          </span>
+          <Icon name="arrow" strokeWidth={2.2} />
+        </a>
+        <ContactForm />
+      </div>
     </section>
   </main>
 </BaseLayout>

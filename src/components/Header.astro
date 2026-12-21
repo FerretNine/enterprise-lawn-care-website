@@ -1,5 +1,5 @@
 ---
-import { PAY_URL, PHONE, PHONE_TEL } from '../lib/constants'
+import { CONTACT_HREF, ESTIMATE_PATH, PAY_URL, PHONE, PHONE_TEL } from '../lib/constants'
 import Icon from './Icon.astro'
 
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/'
@@ -8,7 +8,7 @@ const NAV = [
   { href: '/#about', label: 'About Us' },
   { href: '/our-work', label: 'Our Work' },
   { href: '/#service-areas', label: 'Service Areas' },
-  { href: '/#contact', label: 'Contact' },
+  { href: CONTACT_HREF, label: 'Contact' },
 ] as const
 
 const SERVICE_ITEMS = [
@@ -68,7 +68,7 @@ const servicesActive = pathname === '/holiday-lighting'
     <b class="phone">{PHONE}</b>
   </a>
 
-  <a class="hcta" href="/#estimate">
+  <a class="hcta" href={ESTIMATE_PATH}>
     Request an Estimate <Icon name="arrow" strokeWidth={2.2} />
   </a>
 
@@ -119,7 +119,7 @@ const servicesActive = pathname === '/holiday-lighting'
       <a href={PHONE_TEL} class="mobile-phone">
         <Icon name="phone" /> <span class="phone">{PHONE}</span>
       </a>
-      <a class="btn b-lime" href="/#estimate" data-mobile-link>
+      <a class="btn b-lime" href={ESTIMATE_PATH} data-mobile-link>
         Request an Estimate <Icon name="arrow" strokeWidth={2.2} />
       </a>
     </nav>

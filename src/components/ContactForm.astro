@@ -1,0 +1,108 @@
+---
+/**
+ * Homepage general contact form (white underline fields).
+ * Posts formType: "contact" to the Cloudflare Worker / Resend API.
+ */
+import { PAY_URL, PHONE, PHONE_TEL } from '../lib/constants'
+
+const apiUrl = import.meta.env.PUBLIC_ESTIMATE_API_URL || ''
+---
+
+<div
+  class="contact-form-root"
+  data-contact-form
+  data-api-url={apiUrl}
+  data-page-path="/"
+  data-phone={PHONE}
+  data-phone-tel={PHONE_TEL}
+  data-pay-url={PAY_URL}
+>
+  <div class="cf success" data-form-success hidden role="status" aria-live="polite">
+    <h3>Thank you for filling out the form.</h3>
+    <p class="s" data-success-copy></p>
+    <p class="fine">
+      Existing customer?{' '}
+      <a href={PAY_URL} target="_blank" rel="noopener noreferrer">Pay your invoice online</a>.
+    </p>
+    <button type="button" class="reset-link" data-form-reset>Send another message</button>
+  </div>
+
+  <form class="cf" data-form-panel novalidate>
+    <div class="hp" aria-hidden="true">
+      <label for="contact-website">Website</label>
+      <input
+        type="text"
+        id="contact-website"
+        name="website"
+        tabindex="-1"
+        autocomplete="off"
+        data-honeypot
+      />
+    </div>
+    <input type="hidden" name="formType" value="contact" />
+    <input type="hidden" name="page" value="/" />
+
+    <div class="cf-field" data-field="name">
+      <label class="sr-only" for="contact-name">Full Name</label>
+      <input
+        id="contact-name"
+        name="name"
+        autocomplete="name"
+        placeholder="* Full Name"
+        required
+      />
+      <em data-error></em>
+    </div>
+    <div class="cf-field" data-field="email">
+      <label class="sr-only" for="contact-email">Email</label>
+      <input
+        id="contact-email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        placeholder="* Email"
+        required
+      />
+      <em data-error></em>
+    </div>
+    <div class="cf-field" data-field="phone">
+      <label class="sr-only" for="contact-phone">Phone Number</label>
+      <input
+        id="contact-phone"
+        name="phone"
+        type="tel"
+        autocomplete="tel"
+        placeholder="* Phone Number"
+        required
+      />
+      <em data-error></em>
+    </div>
+    <div class="cf-field" data-field="message">
+      <label class="sr-only" for="contact-message">Message</label>
+      <textarea id="contact-message" name="message" rows="4" placeholder="Message"></textarea>
+      <em data-error></em>
+    </div>
+
+    <p class="form-api-error" data-api-error hidden role="alert"></p>
+    <button type="submit" class="cf-submit" data-submit>
+      <span data-submit-label>SUBMIT</span>
+    </button>
+  </form>
+</div>
+
+<style>
+  .hp {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .form-api-error {
+    color: #b42318;
+    font-size: 14px;
+    margin: 0 0 12px;
+    line-height: 1.45;
+  }
+</style>

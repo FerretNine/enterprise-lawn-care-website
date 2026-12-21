@@ -172,7 +172,9 @@ function validate(formType: FormType, body: Payload): string | null {
   if (phone && phoneDigits.length > 0 && phoneDigits.length < 10) return 'Phone number is invalid.'
 
   if (formType === 'contact') {
-    if (!message) return 'Message is required.'
+    // Homepage contact form requires name + email + phone; message is optional.
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'A valid email address is required.'
+    if (phoneDigits.length < 10) return 'A valid phone number is required.'
   } else {
     if (!address || address.length < 5) return 'Property address is required.'
     if (services.length === 0 && !message) return 'Select at least one service or add details.'

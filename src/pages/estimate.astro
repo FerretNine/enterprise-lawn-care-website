@@ -1,0 +1,34 @@
+---
+import Icon from '../components/Icon.astro'
+import SiteForm from '../components/SiteForm.astro'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { CORE_TOWNS_LIST, PHONE, PHONE_TEL } from '../lib/constants'
+
+const title = `Request an Estimate | Enterprise Lawn Care — ${CORE_TOWNS_LIST}, MO`
+const description = `Request a free lawn care estimate from Enterprise Lawn Care serving ${CORE_TOWNS_LIST}, MO.`
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/estimate">
+  <main>
+    <section class="conv stripes estimate-page" aria-labelledby="estimate-heading">
+      <div>
+        <span class="tag" style="color:var(--ink)">Request an estimate</span>
+        <h1 class="H" id="estimate-heading">
+          Let’s get your lawn <span>in line.</span>
+        </h1>
+        <p class="lead">
+          Contact us today to get started and see the amazing results for yourself. Tell us about
+          your property and what you need — we’ll put together your free estimate.
+        </p>
+        <a class="cl" href={PHONE_TEL}>
+          <Icon name="phone" strokeWidth={2} />
+          <div>
+            <span>Rather talk? Call us</span>
+            <b class="phone">{PHONE}</b>
+          </div>
+        </a>
+      </div>
+      <SiteForm formType="estimate" idPrefix="estimate" />
+    </section>
+  </main>
+</BaseLayout>
