@@ -7,30 +7,40 @@ import {
   BUSINESS_NAME,
   CORE_TOWNS,
   LEGAL_NAME,
-  PHONE,
 } from '../lib/constants'
 
 interface Props {
   title: string
   description: string
   canonicalPath?: string
+  /** Absolute HTTPS URL or site-root path (e.g. `/og-image.jpg`). */
   ogImage?: string
+  ogImageAlt?: string
   jsonLdExtra?: Record<string, unknown>
 }
 
-const siteUrl = (import.meta.env.PUBLIC_SITE_URL || 'https://www.enterpriselawncarekc.com').replace(
-  /\/$/,
-  '',
-)
+/** Live canonical origin — Facebook requires absolute HTTPS image URLs. */
+const DEFAULT_SITE_URL = 'https://enterpriselawncarekc.com'
+
+const siteUrl = (import.meta.env.PUBLIC_SITE_URL || DEFAULT_SITE_URL).replace(/\/$/, '')
 const {
   title,
   description,
   canonicalPath = '/',
-  ogImage = `${siteUrl}/assets/gen/c3-hero.jpg`,
+  ogImage: ogImageProp,
+  ogImageAlt = `${BUSINESS_NAME} — professional lawn care and landscaping in Grain Valley, Odessa, Oak Grove, Blue Springs & Lee’s Summit, MO`,
   jsonLdExtra = {},
 } = Astro.props
 
 const canonical = `${siteUrl}${canonicalPath === '/' ? '/' : canonicalPath}`
+
+function absoluteUrl(pathOrUrl: string): string {
+  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl
+  const path = pathOrUrl.startsWith('/') ? pathOrUrl : `/${pathOrUrl}`
+  return `${siteUrl}${path}`
+}
+
+const ogImage = absoluteUrl(ogImageProp || '/og-image.jpg')
 const phoneE164 = '+1-816-263-7965'
 
 const jsonLd = {
@@ -40,6 +50,7 @@ const jsonLd = {
   legalName: LEGAL_NAME,
   url: siteUrl + '/',
   telephone: phoneE164,
+  image: ogImage,
   address: {
     '@type': 'PostalAddress',
     streetAddress: ADDRESS_LINE,
@@ -67,10 +78,16 @@ const jsonLd = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:secure_url" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <link rel="icon" type="image/jpeg" href="/favicon.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
