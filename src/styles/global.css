@@ -1953,6 +1953,24 @@ a[href^="tel:"] {
   align-content: center;
 }
 
+.estimate-page .cl b {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 8px 12px 6px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.estimate-page .cl:hover b,
+.estimate-page .cl:focus-visible b {
+  color: var(--lime);
+}
+
+.estimate-page .cl:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
 .contact-section .cf {
   width: 100%;
 }
@@ -2621,6 +2639,14 @@ a[href^="tel:"] {
 }
 
 /* Landscaping page */
+.ls-services {
+  padding-bottom: clamp(28px, 3.5vw, 40px);
+}
+
+.our-work.ls-gallery {
+  padding-top: clamp(28px, 3.5vw, 40px);
+}
+
 .ls-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
