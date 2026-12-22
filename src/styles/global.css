@@ -858,6 +858,8 @@ a[href^="tel:"] {
   overflow: hidden;
   color: #fff;
   background: var(--ink);
+  display: block;
+  text-decoration: none;
 }
 
 .tC img {
@@ -867,6 +869,7 @@ a[href^="tel:"] {
   width: 55%;
   height: 100%;
   object-fit: cover;
+  object-position: 32% 62%;
   clip-path: polygon(25% 0, 100% 0, 100% 100%, 0 100%);
 }
 
@@ -1468,6 +1471,62 @@ a[href^="tel:"] {
   margin-top: 16px;
 }
 
+.tst-review,
+.tst-review:visited {
+  margin-top: 22px;
+  clip-path: none;
+  background: var(--ink);
+  color: #fff;
+  border: 3px solid var(--ink);
+  box-shadow: 0 5px 0 var(--lime);
+  cursor: pointer;
+  padding: 16px 26px;
+}
+
+.tst-review .ic {
+  width: 22px;
+  height: 22px;
+  color: var(--lime);
+}
+
+.tst-review:hover {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+  box-shadow: 0 7px 0 var(--lime);
+  transform: translateY(-1px);
+}
+
+.tst-review:hover .ic {
+  color: var(--lime);
+}
+
+.tst-review:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 4px;
+}
+
+.tst-review:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--lime);
+}
+
+@media (max-width: 640px) {
+  .tst-review,
+  .tst-review:visited {
+    width: 100%;
+    padding: 16px 18px;
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tst-review:hover,
+  .tst-review:active {
+    transform: none;
+  }
+}
+
 .feat {
   background: var(--ink);
   color: #fff;
@@ -1892,6 +1951,24 @@ a[href^="tel:"] {
   clip-path: none;
   min-height: calc(100vh - 96px);
   align-content: center;
+}
+
+.estimate-page .cl b {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 8px 12px 6px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.estimate-page .cl:hover b,
+.estimate-page .cl:focus-visible b {
+  color: var(--lime);
+}
+
+.estimate-page .cl:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
 }
 
 .contact-section .cf {
@@ -2334,17 +2411,32 @@ a[href^="tel:"] {
   color: rgba(255, 255, 255, 0.62);
 }
 
-.foot-pay {
+.fb-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   margin-top: 20px;
-  font-size: 17px;
-  padding: 14px 22px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
 }
 
-.fb-link {
-  display: inline-block;
-  margin-top: 16px;
-  color: var(--gray);
-  font-size: 14px;
+.fb-link .ic {
+  width: 20px;
+  height: 20px;
+  color: var(--lime);
+  flex: none;
+}
+
+.fb-link:hover,
+.fb-link:focus-visible {
+  color: var(--lime);
+}
+
+.fb-link:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
 }
 
 .mega {
@@ -2367,6 +2459,16 @@ a[href^="tel:"] {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   font-size: 13.5px;
   color: rgba(255, 255, 255, 0.45);
+}
+
+.fb a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.fb a:hover {
+  color: var(--lime);
 }
 
 .fstripe {
@@ -2536,6 +2638,62 @@ a[href^="tel:"] {
   max-width: 540px;
 }
 
+/* Landscaping page */
+.ls-services {
+  padding-bottom: clamp(28px, 3.5vw, 40px);
+}
+
+.our-work.ls-gallery {
+  padding-top: clamp(28px, 3.5vw, 40px);
+}
+
+.ls-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.ls-card ul {
+  margin: 14px 0 0;
+  padding: 0 0 0 18px;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.55;
+  font-size: 15px;
+}
+
+.ls-card:last-child {
+  grid-column: 1 / -1;
+}
+
+.ls-card h3 {
+  margin-top: 0;
+}
+
+.ls-quote {
+  padding: clamp(70px, 9vw, 110px) var(--pad);
+}
+
+.ls-quote h2 {
+  font-size: clamp(42px, 6vw, 72px);
+  margin: 12px 0 16px;
+}
+
+.ls-quote p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: #203409;
+  max-width: 540px;
+}
+
+.ls-quote .ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -2645,8 +2803,12 @@ a[href^="tel:"] {
   .fg {
     grid-template-columns: 1fr 1fr;
   }
-  .hl-grid {
+  .hl-grid,
+  .ls-grid {
     grid-template-columns: 1fr;
+  }
+  .ls-card:last-child {
+    grid-column: auto;
   }
 }
 

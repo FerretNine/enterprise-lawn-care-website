@@ -34,7 +34,9 @@ const items = GALLERY_BY_CATEGORY[category]
       {
         category === 'holiday'
           ? 'Holiday lighting installs for homes and businesses across the Kansas City metro.'
-          : 'Lawn care and landscaping work for neighbors across the I-70 corridor.'
+          : category === 'landscaping'
+            ? 'Landscaping projects for neighbors across the I-70 corridor.'
+            : 'Lawn care work for neighbors across the I-70 corridor.'
       }
     </p>
   </div>

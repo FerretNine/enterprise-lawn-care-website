@@ -10,9 +10,11 @@ import {
   CORE_TOWNS_LIST,
   ESTIMATE_PATH,
   HERO_TOWNS,
+  LANDSCAPING_PATH,
   PAY_URL,
   PHONE,
   PHONE_TEL,
+  REVIEW_URL,
   TESTIMONIALS,
   TICKER_ITEMS,
 } from '../lib/constants'
@@ -208,14 +210,17 @@ const packages = [
           </span>
           <Icon class="big" name="leaf" strokeWidth={1.4} />
         </article>
-        <article class="tC">
-          <img src="/assets/gen/service-wall.jpg" alt="" aria-hidden="true" />
+        <a class="tC" href={LANDSCAPING_PATH}>
+          <img
+            src="/assets/gallery/lawns/lawn-fountain-mulch-retaining-wall.jpg"
+            alt="Curved stone retaining wall with mulch bed and decorative fountain"
+          />
           <div class="c">
             <span class="no">03</span>
             <h3>Landscaping</h3>
             <p>Beds, stone borders, retaining walls and front-yard makeovers.</p>
           </div>
-        </article>
+        </a>
         <div class="bar3 bar4">
           <div>
             <Icon name="rake" strokeWidth={1.4} />
@@ -456,6 +461,14 @@ const packages = [
       <div>
         <span class="tag">Customer testimonials</span>
         <h2 class="H" id="testimonials-heading">Word around <span>the block.</span></h2>
+        <a
+          class="btn tst-review"
+          href={REVIEW_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LEAVE US A REVIEW <Icon name="arrow" strokeWidth={2.2} />
+        </a>
         <blockquote class="feat">
           <div class="qm" aria-hidden="true">“</div>
           <p>{featured.quote}</p>
@@ -530,11 +543,11 @@ const packages = [
       <div class="l">
         <span class="tag" id="areas-heading">Service areas</span>
         <div class="towns">
-          <div class="on">Blue Springs</div>
+          <div class="on">Odessa <small>Home base</small></div>
           <div>Grain Valley</div>
-          <div>Lee’s Summit</div>
           <div>Oak Grove</div>
-          <div>Odessa <small>Home base</small></div>
+          <div>Blue Springs</div>
+          <div>Lee’s Summit</div>
         </div>
         <div class="hq">
           <Icon name="pin" />

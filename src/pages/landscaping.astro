@@ -1,0 +1,125 @@
+---
+import Icon from '../components/Icon.astro'
+import OurWork from '../components/OurWork.astro'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { CONTACT_HREF, CORE_TOWNS_LIST, PHONE, PHONE_TEL } from '../lib/constants'
+
+const title = `Landscaping | Enterprise Lawn Care — ${CORE_TOWNS_LIST}, MO`
+const description = `Landscaping by Enterprise Lawn Care serving ${CORE_TOWNS_LIST}, MO. Design and site prep, softscaping and planting, hardscaping, plant care, and irrigation and lighting.`
+
+const CATEGORIES = [
+  {
+    title: 'Design & site prep',
+    items: ['Layout planning', 'Soil evaluation', 'Grading', 'Excavation', 'Drainage correction'],
+  },
+  {
+    title: 'Softscaping & planting',
+    items: [
+      'Installing sod, trees, shrubs, and flower beds',
+      'Mulching',
+      'Edging',
+      'Fine gardening',
+    ],
+  },
+  {
+    title: 'Hardscaping',
+    items: [
+      'Patios',
+      'Walkways',
+      'Retaining walls',
+      'Decks',
+      'Fences',
+      'Pergolas',
+      'Fire pits',
+      'Water features',
+    ],
+  },
+  {
+    title: 'Plant care',
+    items: ['Planting', 'Trimming', 'Pruning', 'Fertilization'],
+  },
+  {
+    title: 'Irrigation & lighting',
+    items: [
+      'Sprinkler/drip system installation and repair',
+      'Path lighting',
+      'Accent lighting',
+    ],
+  },
+] as const
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/landscaping">
+  <main>
+    <section class="hl-hero" aria-labelledby="ls-hero-heading">
+      <div>
+        <span class="tag" style="color:var(--lime)">Landscaping</span>
+        <h1 class="H" id="ls-hero-heading">
+          Beds, walls, <span>and plantings.</span>
+        </h1>
+        <p>
+          Landscaping covers the beds, plantings, and hardscape around the lawn. We plan the site,
+          plant it, build the hardscape, and care for the plants across {CORE_TOWNS_LIST}.
+        </p>
+        <div class="ctas">
+          <a class="btn b-lime" href={CONTACT_HREF}>
+            Request a quote <Icon name="arrow" strokeWidth={2.2} />
+          </a>
+          <a class="btn b-line" href={PHONE_TEL}>
+            <Icon name="phone" /> Call us: <span class="phone">{PHONE}</span>
+          </a>
+        </div>
+      </div>
+      <div class="hl-hero-pic">
+        <img
+          src="/assets/gallery/lawns/lawn-front-yard-island-bed-wall.jpg"
+          alt="Front yard with river-rock island bed and stone retaining wall"
+        />
+      </div>
+    </section>
+
+    <section class="hl-section ls-services" aria-labelledby="ls-services-heading">
+      <span class="tag">Landscaping services</span>
+      <h2 class="H" id="ls-services-heading">What we <span>build and plant.</span></h2>
+      <p style="max-width:640px;line-height:1.65;color:#55565a">
+        Design and site prep, softscaping and planting, hardscaping, plant care, and irrigation and
+        lighting.
+      </p>
+      <div class="ls-grid">
+        {
+          CATEGORIES.map((category) => (
+            <article class="hl-card ls-card">
+              <h3>{category.title}</h3>
+              <ul>
+                {category.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <OurWork category="landscaping" headingId="ls-our-work-heading" class="our-work-hl ls-gallery" />
+
+    <section class="ls-quote stripes" aria-labelledby="ls-quote-heading">
+      <div>
+        <span class="tag" style="color:var(--ink)">Landscaping quote</span>
+        <h2 class="H" id="ls-quote-heading">Tell us about <span>the yard.</span></h2>
+        <p>
+          Send a message on the contact form and we’ll follow up about the landscaping work. Serving
+          {CORE_TOWNS_LIST}.
+        </p>
+        <div class="ctas">
+          <a class="btn b-ink" href={CONTACT_HREF}>
+            Request a quote <Icon name="arrow" strokeWidth={2.2} />
+          </a>
+          <a class="btn b-lineD" href={PHONE_TEL}>
+            <Icon name="phone" /> <span class="phone">{PHONE}</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

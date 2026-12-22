@@ -13,10 +13,11 @@ const NAV = [
 
 const SERVICE_ITEMS = [
   { href: '/#services', label: 'Lawn Care' },
+  { href: '/landscaping', label: 'Landscaping' },
   { href: '/holiday-lighting', label: 'Holiday Lighting' },
 ] as const
 
-const servicesActive = pathname === '/holiday-lighting'
+const servicesActive = pathname === '/holiday-lighting' || pathname === '/landscaping'
 ---
 
 <header class="site-header" data-site-header>
