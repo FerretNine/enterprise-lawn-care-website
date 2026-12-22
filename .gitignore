@@ -30,3 +30,6 @@ dist-ssr
 workers/**/.wrangler
 workers/**/node_modules
 workers/**/dist
+
+# Local font cache for scripts/generate-og-images.py
+scripts/og-fonts/
