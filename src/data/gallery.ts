@@ -1,9 +1,11 @@
-export type GalleryCategory = 'lawns' | 'holiday'
+export type GalleryCategory = 'lawns' | 'landscaping' | 'holiday'
 
 export type GalleryItem = {
   src: string
   alt: string
   category: GalleryCategory
+  /** Kept out of the public gallery until the photo is confirmed. */
+  hold?: boolean
 }
 
 /**
@@ -11,6 +13,8 @@ export type GalleryItem = {
  *   public/assets/gallery/lawns/
  *   public/assets/gallery/holiday/
  * then add an entry here with src, alt, and category.
+ * Landscaping photos can stay in gallery/lawns/; set category to 'landscaping'.
+ * Set hold: true to keep a photo registered but out of the public galleries.
  */
 export const GALLERY: GalleryItem[] = [
   // Existing lawns
@@ -22,32 +26,32 @@ export const GALLERY: GalleryItem[] = [
   {
     src: '/assets/gallery/lawns/lawn-project-01.jpg',
     alt: 'Landscaped residential front yard',
-    category: 'lawns',
+    category: 'landscaping',
   },
   {
     src: '/assets/gallery/lawns/lawn-project-02.jpg',
     alt: 'Stone retaining wall landscaping project',
-    category: 'lawns',
+    category: 'landscaping',
   },
   {
     src: '/assets/gallery/lawns/lawn-project-03.jpg',
     alt: 'Garden bed refresh with mulch and plantings',
-    category: 'lawns',
+    category: 'landscaping',
   },
   {
     src: '/assets/gallery/lawns/lawn-project-04.jpg',
     alt: 'Stone border landscaping along a lawn edge',
-    category: 'lawns',
+    category: 'landscaping',
   },
   {
     src: '/assets/gallery/lawns/lawn-project-05.jpg',
     alt: 'Newly installed garden bed',
-    category: 'lawns',
+    category: 'landscaping',
   },
   {
     src: '/assets/gallery/lawns/lawn-odessa-entrance.jpg',
     alt: 'Odessa community entrance landscaping',
-    category: 'lawns',
+    category: 'landscaping',
   },
   {
     src: '/assets/gallery/lawns/lawn-stripe-field.png',
@@ -68,7 +72,7 @@ export const GALLERY: GalleryItem[] = [
   {
     src: '/assets/gallery/lawns/lawn-patio-firepit.jpg',
     alt: 'Mowed lawn beyond a patio with fire pit seating',
-    category: 'lawns',
+    category: 'landscaping',
   },
   {
     src: '/assets/gallery/lawns/lawn-diagonal-stripes.jpg',
@@ -88,7 +92,7 @@ export const GALLERY: GalleryItem[] = [
   {
     src: '/assets/gallery/lawns/lawn-mulched-evergreen-bed.jpg',
     alt: 'Freshly mulched planting bed with evergreen beside the house',
-    category: 'lawns',
+    category: 'landscaping',
   },
   {
     src: '/assets/gallery/lawns/lawn-yard-cleanup-trailer.jpg',
@@ -98,7 +102,7 @@ export const GALLERY: GalleryItem[] = [
   {
     src: '/assets/gallery/lawns/lawn-mulch-bed-brick-wall.jpg',
     alt: 'Garden bed refresh with dark mulch along a brick wall',
-    category: 'lawns',
+    category: 'landscaping',
   },
   {
     src: '/assets/gallery/lawns/lawn-front-curved-walk.jpg',
@@ -118,7 +122,7 @@ export const GALLERY: GalleryItem[] = [
   {
     src: '/assets/gallery/lawns/lawn-landscape-rebuild.jpg',
     alt: 'Landscape rebuild with bare soil prepared for new plantings',
-    category: 'lawns',
+    category: 'landscaping',
   },
   {
     src: '/assets/gallery/lawns/lawn-simple-backyard.jpg',
@@ -128,7 +132,7 @@ export const GALLERY: GalleryItem[] = [
   {
     src: '/assets/gallery/lawns/lawn-stone-border-detail.jpg',
     alt: 'Stone masonry garden border detail',
-    category: 'lawns',
+    category: 'landscaping',
   },
   {
     src: '/assets/gallery/lawns/lawn-suburban-front.jpg',
@@ -218,12 +222,13 @@ export const GALLERY: GalleryItem[] = [
   {
     src: '/assets/gallery/lawns/lawn-island-bed-stripes.jpg',
     alt: 'Front yard landscaped island bed with striped turf',
-    category: 'lawns',
+    category: 'landscaping',
   },
   {
     src: '/assets/gallery/lawns/lawn-foundation-planting.jpg',
     alt: 'Foundation landscaping work along the side of a home',
-    category: 'lawns',
+    category: 'landscaping',
+    hold: true,
   },
   {
     src: '/assets/gallery/lawns/lawn-narrow-fence-stripes.jpg',
@@ -233,73 +238,73 @@ export const GALLERY: GalleryItem[] = [
   {
     src: '/assets/gallery/lawns/lawn-weed-fabric-bed.jpg',
     alt: 'New landscape bed with weed fabric prepared for planting',
-    category: 'lawns',
+    category: 'landscaping',
   },
   // Added from client Drive share (lawn / hardscape)
   {
     src: '/assets/gallery/lawns/lawn-fountain-mulch-retaining-wall.jpg',
     alt: 'Curved stone retaining wall with mulch bed and decorative fountain',
-    category: 'lawns',
+    category: 'landscaping',
   },
   {
     src: '/assets/gallery/lawns/lawn-tiered-retaining-wall-ac.jpg',
     alt: 'Three-tier grey stone retaining wall beside a home foundation',
-    category: 'lawns',
+    category: 'landscaping',
   },
   {
     src: '/assets/gallery/lawns/lawn-retaining-wall-construction-loader.jpg',
     alt: 'Crew building a curved dark stone retaining wall with a compact loader',
-    category: 'lawns',
+    category: 'landscaping',
   },
   {
     src: '/assets/gallery/lawns/lawn-tiered-wall-straw-seeding.jpg',
     alt: 'Tiered dark stone retaining wall with straw over newly seeded soil',
-    category: 'lawns',
+    category: 'landscaping',
   },
   {
     src: '/assets/gallery/lawns/lawn-curved-tiered-wall-slope.jpg',
     alt: 'Curved multi-tier retaining wall stepped into a side-yard slope',
-    category: 'lawns',
+    category: 'landscaping',
   },
   {
     src: '/assets/gallery/lawns/lawn-curved-wall-river-rock-maple.jpg',
     alt: 'Curved tan stone wall with river rock bed and a Japanese maple',
-    category: 'lawns',
+    category: 'landscaping',
   },
   {
     src: '/assets/gallery/lawns/lawn-stone-stairs-retaining-wall.jpg',
     alt: 'Dark stone retaining wall with matching stairs beside a driveway',
-    category: 'lawns',
+    category: 'landscaping',
   },
   {
     src: '/assets/gallery/lawns/lawn-flagstone-walkway-mulch.jpg',
     alt: 'Natural flagstone walkway set in dark mulch along a white house',
-    category: 'lawns',
+    category: 'landscaping',
   },
   {
     src: '/assets/gallery/lawns/lawn-pea-gravel-foundation-border.jpg',
     alt: 'Clean pea gravel foundation border with landscape edging',
-    category: 'lawns',
+    category: 'landscaping',
   },
   {
     src: '/assets/gallery/lawns/lawn-front-yard-island-bed-wall.jpg',
     alt: 'Front yard with river-rock island bed and stone retaining wall',
-    category: 'lawns',
+    category: 'landscaping',
   },
   {
     src: '/assets/gallery/lawns/lawn-dusk-fountain-sign-bed.jpg',
     alt: 'Front bed with stone wall and lit rock fountain at dusk',
-    category: 'lawns',
+    category: 'landscaping',
   },
   {
     src: '/assets/gallery/lawns/lawn-river-rock-evergreen-maples.jpg',
     alt: 'River rock garden bed with pruned evergreen and Japanese maples',
-    category: 'lawns',
+    category: 'landscaping',
   },
   {
     src: '/assets/gallery/lawns/lawn-patio-stone-steps-terraces.jpg',
     alt: 'Multi-tier grey stone retaining wall and steps from a patio',
-    category: 'lawns',
+    category: 'landscaping',
   },
   // Holiday lighting — real installs from live site (placeholders removed)
   {
@@ -451,6 +456,7 @@ export const GALLERY: GalleryItem[] = [
 ]
 
 export const GALLERY_BY_CATEGORY = {
-  lawns: GALLERY.filter((item) => item.category === 'lawns'),
-  holiday: GALLERY.filter((item) => item.category === 'holiday'),
+  lawns: GALLERY.filter((item) => item.category === 'lawns' && !item.hold),
+  landscaping: GALLERY.filter((item) => item.category === 'landscaping' && !item.hold),
+  holiday: GALLERY.filter((item) => item.category === 'holiday' && !item.hold),
 } as const

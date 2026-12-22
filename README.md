@@ -24,7 +24,8 @@ npm run preview
 | --- | --- |
 | `/` | Homepage (no gallery images). **General Contact** form at `#contact` |
 | `/estimate` | Lawn Care **Estimate** request form |
-| `/our-work` | Lawn Care gallery only (57 photos + lightbox) |
+| `/our-work` | Lawn Care gallery (lawn and cleanup photos + lightbox) |
+| `/landscaping` | Landscaping services page + landscaping gallery |
 | `/holiday-lighting` | Holiday Lighting page + holiday gallery (29 photos) + holiday estimate form |
 
 - Pay Now: https://www.yardbook.com/204720/pay_now
@@ -92,7 +93,7 @@ If `PUBLIC_ESTIMATE_API_URL` is unset (e.g. early Pages preview), forms show a g
 
 ## Our Work gallery photos
 
-- `public/assets/gallery/lawns/` — lawn / landscaping (shown on `/our-work`)
+- `public/assets/gallery/lawns/` — lawn photos (`category: 'lawns'`, shown on `/our-work`) and landscaping photos (`category: 'landscaping'`, shown on `/landscaping`)
 - `public/assets/gallery/holiday/` — holiday lighting (shown on `/holiday-lighting`)
 
 Register each file in `src/data/gallery.ts`.
