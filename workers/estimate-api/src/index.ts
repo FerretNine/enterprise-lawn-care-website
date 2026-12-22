@@ -207,14 +207,15 @@ async function handlePost(request: Request, env: Env, path: string, cors: Header
   const err = validate(formType, body)
   if (err) return json({ ok: false, error: err }, 400, cors)
 
-  if (!env.RESEND_API_KEY || !env.ESTIMATE_TO_EMAIL || !env.ESTIMATE_FROM_EMAIL) {
+  const toEmails = parseAllowed(env.ESTIMATE_TO_EMAIL)
+  if (!env.RESEND_API_KEY || toEmails.length === 0 || !env.ESTIMATE_FROM_EMAIL) {
     return json({ ok: false, error: 'Server email configuration is incomplete.' }, 500, cors)
   }
 
   const built = buildEmail(formType, body)
   const payload: Record<string, unknown> = {
     from: env.ESTIMATE_FROM_EMAIL,
-    to: [env.ESTIMATE_TO_EMAIL],
+    to: toEmails,
     subject: built.subject,
     html: built.html,
     text: built.text,

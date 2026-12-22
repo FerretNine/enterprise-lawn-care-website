@@ -4,6 +4,6 @@ compatibility_date = "2025-03-01"
 
 # Secrets / vars (set via dashboard or `wrangler secret put` — never commit):
 #   RESEND_API_KEY
-#   ESTIMATE_TO_EMAIL
+#   ESTIMATE_TO_EMAIL   (one or more comma-separated recipient addresses)
 #   ESTIMATE_FROM_EMAIL
 #   ALLOWED_ORIGINS   (comma-separated; exact origins and/or *.pages.dev / *.onrender.com)

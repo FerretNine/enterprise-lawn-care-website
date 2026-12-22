@@ -59,6 +59,8 @@ cd workers/estimate-api
 npm ci
 npx wrangler secret put RESEND_API_KEY
 npx wrangler secret put ESTIMATE_TO_EMAIL
+# ESTIMATE_TO_EMAIL accepts one or more comma-separated addresses, e.g.:
+# Jake@enterpriselawncarekc.com,ferret9@gmail.com
 npx wrangler secret put ESTIMATE_FROM_EMAIL
 # CORS allow-list (comma-separated exact origins and/or *.pages.dev / *.onrender.com):
 npx wrangler secret put ALLOWED_ORIGINS
