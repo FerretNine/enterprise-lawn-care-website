@@ -6,7 +6,9 @@ import {
   ADDRESS_LINE,
   BUSINESS_NAME,
   CORE_TOWNS,
+  FACEBOOK_URL,
   LEGAL_NAME,
+  REVIEW_URL,
 } from '../lib/constants'
 
 interface Props {
@@ -16,7 +18,10 @@ interface Props {
   /** Absolute HTTPS URL or site-root path (e.g. `/og-image.jpg`). */
   ogImage?: string
   ogImageAlt?: string
+  mainClass?: string
   jsonLdExtra?: Record<string, unknown>
+  /** Extra JSON-LD objects rendered as separate script tags (e.g. FAQPage). */
+  jsonLdAdditional?: Record<string, unknown>[]
 }
 
 /** Live canonical origin — Facebook requires absolute HTTPS image URLs. */
@@ -29,7 +34,9 @@ const {
   canonicalPath = '/',
   ogImage: ogImageProp,
   ogImageAlt = `${BUSINESS_NAME} — professional lawn care and landscaping in Grain Valley, Odessa, Oak Grove, Blue Springs & Lee’s Summit, MO`,
+  mainClass,
   jsonLdExtra = {},
+  jsonLdAdditional = [],
 } = Astro.props
 
 const canonical = `${siteUrl}${canonicalPath === '/' ? '/' : canonicalPath}`
@@ -41,16 +48,20 @@ function absoluteUrl(pathOrUrl: string): string {
 }
 
 const ogImage = absoluteUrl(ogImageProp || '/og-image.jpg')
+const logoUrl = absoluteUrl('/assets/logo.png')
 const phoneE164 = '+1-816-263-7965'
+const businessId = `${siteUrl}/#business`
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
+  '@id': businessId,
   name: BUSINESS_NAME,
   legalName: LEGAL_NAME,
   url: siteUrl + '/',
   telephone: phoneE164,
   image: ogImage,
+  logo: logoUrl,
   address: {
     '@type': 'PostalAddress',
     streetAddress: ADDRESS_LINE,
@@ -60,6 +71,7 @@ const jsonLd = {
     addressCountry: 'US',
   },
   areaServed: CORE_TOWNS.map((name) => ({ '@type': 'City', name })),
+  sameAs: [FACEBOOK_URL, REVIEW_URL],
   ...jsonLdExtra,
 }
 ---
@@ -97,13 +109,18 @@ const jsonLd = {
     />
     <title>{title}</title>
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {
+      jsonLdAdditional.map((node) => (
+        <script type="application/ld+json" set:html={JSON.stringify(node)} />
+      ))
+    }
   </head>
   <body>
     <a class="sr-only" href="#main">Skip to content</a>
     <Header />
-    <div id="main">
+    <main id="main" class={mainClass}>
       <slot />
-    </div>
+    </main>
     <Footer />
     <script src="../scripts/site.ts"></script>
   </body>

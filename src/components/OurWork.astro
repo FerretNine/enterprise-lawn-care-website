@@ -8,6 +8,11 @@ interface Props {
   headingId?: string
   class?: string
   sectionId?: string | false
+  /** Heading level for the gallery title. Use h1 on the standalone /our-work page. */
+  headingLevel?: 'h1' | 'h2'
+  /** Plain heading text. When omitted, renders “Our Work” with accent on Work. */
+  heading?: string
+  intro?: string
 }
 
 const {
@@ -15,9 +20,22 @@ const {
   headingId = 'our-work-heading',
   class: className = '',
   sectionId = 'our-work',
+  headingLevel = 'h2',
+  heading,
+  intro,
 } = Astro.props
 
 const items = GALLERY_BY_CATEGORY[category]
+const HeadingTag = headingLevel
+
+const defaultIntro =
+  category === 'holiday'
+    ? 'Holiday lighting installs for homes and businesses across the Kansas City metro.'
+    : category === 'landscaping'
+      ? 'Landscaping projects for neighbors across the I-70 corridor.'
+      : 'Lawn care work for neighbors across the I-70 corridor.'
+
+const introCopy = intro ?? defaultIntro
 ---
 
 <section
@@ -29,16 +47,19 @@ const items = GALLERY_BY_CATEGORY[category]
 >
   <div class="our-work-head">
     <span class="tag">Project gallery</span>
-    <h2 class="H" id={headingId}>Our <span>Work</span></h2>
-    <p>
+    <HeadingTag class="H" id={headingId}>
       {
-        category === 'holiday'
-          ? 'Holiday lighting installs for homes and businesses across the Kansas City metro.'
-          : category === 'landscaping'
-            ? 'Landscaping projects for neighbors across the I-70 corridor.'
-            : 'Lawn care work for neighbors across the I-70 corridor.'
+        heading ? (
+          heading
+        ) : (
+          <>
+            Our <span>Work</span>
+          </>
+        )
       }
-    </p>
+    </HeadingTag>
+    <p>{introCopy}</p>
+    <slot name="intro" />
   </div>
 
   <div class="our-work-grid">

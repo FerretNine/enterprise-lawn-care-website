@@ -25,7 +25,7 @@ const cols = [FAQS.slice(0, mid), FAQS.slice(mid)]
           return (
             <div class:list={['fq', isOpen && 'open']} data-faq-item>
               <small>Q.{String(idx + 1).padStart(2, '0')}</small>
-              <h4>
+              <h3>
                 <button
                   type="button"
                   id={btnId}
@@ -35,7 +35,7 @@ const cols = [FAQS.slice(0, mid), FAQS.slice(mid)]
                 >
                   {item.q}
                 </button>
-              </h4>
+              </h3>
               <button
                 type="button"
                 class="fq-toggle"

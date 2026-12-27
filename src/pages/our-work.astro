@@ -1,14 +1,39 @@
 ---
 import OurWork from '../components/OurWork.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
-import { CORE_TOWNS_LIST } from '../lib/constants'
+import { CORE_TOWNS_LIST, PHONE, PHONE_TEL } from '../lib/constants'
 
 const title = 'Our Work | Enterprise Lawn Care — Lawn care gallery'
 const description = `Lawn care projects by Enterprise Lawn Care serving ${CORE_TOWNS_LIST}, MO.`
+
+const intro = `Browse real lawn care and landscaping projects from Enterprise Lawn Care across ${CORE_TOWNS_LIST}, Missouri. This gallery shows the kind of work we do for homeowners along the I-70 corridor — from weekly mowing and fertilization to beds, mulch, stone borders, and retaining walls.`
 ---
 
-<BaseLayout title={title} description={description} canonicalPath="/our-work">
-  <main class="our-work-page">
-    <OurWork category="lawns" headingId="our-work-page-heading" />
-  </main>
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/our-work"
+  mainClass="our-work-page"
+>
+  <OurWork
+    category="lawns"
+    headingId="our-work-page-heading"
+    headingLevel="h1"
+    heading="Our Lawn Care & Landscaping Work"
+    intro={intro}
+  >
+    <p slot="intro">
+      Our crew handles lawn mowing packages and one-time mows, pet- and family-safe fertilization and
+      weed prevention, yard clean-up, leaf cleanup, gutter cleaning, and snow removal. On the
+      landscaping side, we plan and plant beds, build hardscape, and install retaining walls so the
+      whole property looks sharp — not just the turf.
+    </p>
+    <p slot="intro">
+      Photos here are from jobs in and around Grain Valley, Odessa, Oak Grove, Blue Springs, and
+      Lee’s Summit. Looking for holiday lighting installs? See our{' '}
+      <a href="/holiday-lighting">holiday lighting</a> page. Ready for a quote on your own yard?
+      <a href="/estimate"> Request a free estimate</a> or call{' '}
+      <a class="phone" href={PHONE_TEL}>{PHONE}</a>.
+    </p>
+  </OurWork>
 </BaseLayout>
