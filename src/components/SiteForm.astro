@@ -12,13 +12,16 @@ export type FormType = 'estimate' | 'holiday-estimate'
 interface Props {
   formType: FormType
   idPrefix?: string
+  /** Form title heading level. Use 2 on /estimate (no intervening h2); default 3 under page h2s. */
+  headingLevel?: 2 | 3
 }
 
-const { formType, idPrefix = 'site' } = Astro.props
+const { formType, idPrefix = 'site', headingLevel = 3 } = Astro.props
 const apiUrl = import.meta.env.PUBLIC_ESTIMATE_API_URL || ''
 const estimateDefaults = ['Mowing', 'Fertilization']
 const holidayDefaults = ['Holiday lights']
 const defaults = formType === 'holiday-estimate' ? holidayDefaults : estimateDefaults
+const FormHeading = headingLevel === 2 ? 'h2' : 'h3'
 ---
 
 <div
@@ -33,7 +36,7 @@ const defaults = formType === 'holiday-estimate' ? holidayDefaults : estimateDef
   data-default-services={JSON.stringify(defaults)}
 >
   <div class="fm success" data-form-success hidden role="status" aria-live="polite">
-    <h3>Request received</h3>
+    <p class="form-title">Request received</p>
     <p class="s" data-success-copy></p>
     <a class="btn b-lime" href={PHONE_TEL}>
       <Icon name="phone" /> Call <span class="phone">{PHONE}</span>
@@ -46,9 +49,9 @@ const defaults = formType === 'holiday-estimate' ? holidayDefaults : estimateDef
   </div>
 
   <form class="fm" data-form-panel novalidate>
-    <h3>
+    <FormHeading>
       {formType === 'holiday-estimate' ? 'Holiday lighting quote' : 'Estimate request'}
-    </h3>
+    </FormHeading>
     <p class="s">Takes about a minute.</p>
 
     <div class="hp" aria-hidden="true">

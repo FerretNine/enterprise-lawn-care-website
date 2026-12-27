@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://enterpriselawncarekc.com/sitemap-index.xml

@@ -9,6 +9,7 @@ import {
   ADDRESS_FULL,
   CORE_TOWNS_LIST,
   ESTIMATE_PATH,
+  FAQS,
   HERO_TOWNS,
   LANDSCAPING_PATH,
   PAY_URL,
@@ -19,13 +20,25 @@ import {
   TICKER_ITEMS,
 } from '../lib/constants'
 
-const title =
-  'Enterprise Lawn Care | Grain Valley, Odessa, Oak Grove, Blue Springs & Lee’s Summit, MO'
+const title = 'Enterprise Lawn Care | Grain Valley & Odessa, MO'
 const description =
-  'Enterprise Lawn Care — one-stop lawn care for Grain Valley, Odessa, Oak Grove, Blue Springs & Lee’s Summit, MO. Mowing, fertilization, landscaping, leaf cleanup, holiday lighting and more.'
+  'One-stop lawn care for Grain Valley, Odessa, Oak Grove, Blue Springs & Lee’s Summit, MO. Mowing, fertilization, landscaping & more. Get a free estimate.'
 
 const featured = TESTIMONIALS.find((t) => 'featured' in t && t.featured)!
 const others = TESTIMONIALS.filter((t) => !('featured' in t && t.featured))
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+}
 
 const LIGHT_BULBS = (() => {
   const pts = [
@@ -90,8 +103,12 @@ const packages = [
 ]
 ---
 
-<BaseLayout title={title} description={description} canonicalPath="/">
-  <main>
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/"
+  jsonLdAdditional={[faqJsonLd]}
+>
     <section class="hero" aria-labelledby="hero-heading">
       <div class="tex" aria-hidden="true"></div>
       <div class="vert" aria-hidden="true">
@@ -144,22 +161,22 @@ const packages = [
     <section class="nums" aria-label="At a glance">
       <div class="nm">
         <b>05</b>
-        <h4>Hometowns</h4>
+        <p class="nm-label">Hometowns</p>
         <p>{CORE_TOWNS_LIST}.</p>
       </div>
       <div class="nm">
         <b>13</b>
-        <h4>Services</h4>
+        <p class="nm-label">Services</p>
         <p>From weekly mowing to holiday lights — one company.</p>
       </div>
       <div class="nm">
         <b>01</b>
-        <h4>Call does it all</h4>
+        <p class="nm-label">Call does it all</p>
         <p>No more juggling multiple contractors.</p>
       </div>
       <div class="nm">
         <b>24/7</b>
-        <h4>Online bill pay</h4>
+        <p class="nm-label">Online bill pay</p>
         <p>
           Pay your invoice securely whenever it suits you via{' '}
           <a href={PAY_URL} target="_blank" rel="noopener noreferrer">Yardbook</a>.
@@ -226,7 +243,7 @@ const packages = [
             <Icon name="rake" strokeWidth={1.4} />
             <div>
               <small>04</small>
-              <h4>Yard clean-up</h4>
+              <h3>Yard clean-up</h3>
               <p>Seasonal &amp; one-time resets</p>
             </div>
           </div>
@@ -234,7 +251,7 @@ const packages = [
             <Icon name="leaf" strokeWidth={1.4} />
             <div>
               <small>05</small>
-              <h4>Leaf cleanup</h4>
+              <h3>Leaf cleanup</h3>
               <p>Fall &amp; seasonal leaf removal</p>
             </div>
           </div>
@@ -242,7 +259,7 @@ const packages = [
             <Icon name="gutter" strokeWidth={1.4} />
             <div>
               <small>06</small>
-              <h4>Gutter cleaning</h4>
+              <h3>Gutter cleaning</h3>
               <p>Protect your home’s drainage</p>
             </div>
           </div>
@@ -250,7 +267,7 @@ const packages = [
             <Icon name="snow" strokeWidth={1.4} />
             <div>
               <small>07</small>
-              <h4>Snow removal</h4>
+              <h3>Snow removal</h3>
               <p>Clear drives &amp; walks all winter</p>
             </div>
           </div>
@@ -382,7 +399,7 @@ const packages = [
         <article>
           <b>01</b>
           <Icon name="paw" strokeWidth={1.4} />
-          <h4>Healthy fertilization</h4>
+          <h3>Healthy fertilization</h3>
           <p>
             Safer fertilization, unlike other providers that might be more economical. We utilize
             products that we trust for our pets and family.
@@ -391,7 +408,7 @@ const packages = [
         <article>
           <b>02</b>
           <Icon name="house" strokeWidth={1.4} />
-          <h4>All-inclusive solutions</h4>
+          <h3>All-inclusive solutions</h3>
           <p>
             We go above and beyond just mowing your lawn. If you’re looking for more than just a
             basic mowing service, you’ve come to the right place!
@@ -400,7 +417,7 @@ const packages = [
         <article>
           <b>03</b>
           <Icon name="users" strokeWidth={1.4} />
-          <h4>Top-notch service</h4>
+          <h3>Top-notch service</h3>
           <p>
             When you choose our company for your lawn care needs, you can trust that our team is
             dedicated to providing the utmost professionalism and putting your needs first.
@@ -409,7 +426,7 @@ const packages = [
         <article>
           <b>04</b>
           <Icon name="shield" strokeWidth={1.4} />
-          <h4>Guaranteed results</h4>
+          <h3>Guaranteed results</h3>
           <p>
             We take pride in our work and stand behind our services with a guarantee of excellence.
             We’ll do everything we can to ensure your lawn looks better than ever in no time.
@@ -434,7 +451,7 @@ const packages = [
         <article class="zg">
           <b>1</b>
           <small>Step one</small>
-          <h4>Request an estimate</h4>
+          <h3>Request an estimate</h3>
           <p>
             Call {PHONE} or <a href={ESTIMATE_PATH}>request an estimate</a> with your address and needs. Give us
             a call for a free estimate.
@@ -443,13 +460,13 @@ const packages = [
         <article class="zg">
           <b>2</b>
           <small>Step two</small>
-          <h4>Pick package &amp; days</h4>
+          <h3>Pick package &amp; days</h3>
           <p>Choose a residential package and select your preferred mowing days.</p>
         </article>
         <article class="zg">
           <b>3</b>
           <small>Step three</small>
-          <h4>Sit back &amp; relax</h4>
+          <h3>Sit back &amp; relax</h3>
           <p>We handle the hard work. Pay online whenever it’s convenient.</p>
         </article>
       </div>
@@ -541,7 +558,8 @@ const packages = [
 
     <section class="area" id="service-areas" aria-labelledby="areas-heading">
       <div class="l">
-        <span class="tag" id="areas-heading">Service areas</span>
+        <span class="tag">Service areas</span>
+        <h2 class="sr-only" id="areas-heading">Service areas</h2>
         <div class="towns">
           <div class="on">Odessa <small>Home base</small></div>
           <div>Grain Valley</div>
@@ -593,5 +611,4 @@ const packages = [
         <ContactForm />
       </div>
     </section>
-  </main>
 </BaseLayout>
