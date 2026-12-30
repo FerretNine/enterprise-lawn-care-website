@@ -2,7 +2,12 @@
 import Icon from '../../components/Icon.astro'
 import ServiceAreaNap from '../../components/ServiceAreaNap.astro'
 import BaseLayout from '../../layouts/BaseLayout.astro'
-import { SERVICE_AREA_CITIES, SERVICE_AREAS_PATH, serviceAreaPath } from '../../data/service-areas'
+import {
+  SERVICE_AREA_CITIES,
+  SERVICE_AREAS_PATH,
+  SERVICE_LINK_LABELS,
+  serviceAreaPath,
+} from '../../data/service-areas'
 import {
   ADDRESS_FULL,
   BUSINESS_NAME,
@@ -70,7 +75,7 @@ const breadcrumbJsonLd = {
       </p>
       <div class="ctas">
         <a class="btn b-lime" href={ESTIMATE_PATH}>
-          Request a Free Estimate <Icon name="arrow" strokeWidth={2.2} />
+          {SERVICE_LINK_LABELS.estimate} <Icon name="arrow" strokeWidth={2.2} />
         </a>
         <a class="btn b-line" href={PHONE_TEL}>
           <Icon name="phone" /> Call <span class="phone">{PHONE}</span>
@@ -90,11 +95,11 @@ const breadcrumbJsonLd = {
       {
         SERVICE_AREA_CITIES.map((city) => (
           <a class="sa-city-link" href={serviceAreaPath(city.slug)}>
-            <span class="sa-city-name">{city.name} Lawn Care</span>
+            <span class="sa-city-name">{city.linkLabels.hubTitle}</span>
             <span class="sa-city-county">{city.countyNote}</span>
             <span class="sa-city-meta">{city.hubFocus}</span>
             <span class="sa-city-cta">
-              View {city.shortName} page <Icon name="arrow" strokeWidth={2.2} />
+              {city.linkLabels.hubCta} <Icon name="arrow" strokeWidth={2.2} />
             </span>
           </a>
         ))
@@ -114,11 +119,12 @@ const breadcrumbJsonLd = {
     </p>
     <p class="sa-copy sa-copy-light">
       Planning a larger outdoor upgrade or seasonal display? Explore our{' '}
-      <a href={LANDSCAPING_PATH}>Landscaping &amp; Hardscaping</a> page for retaining walls, patios,
-      walkways, decks, fences, fire pits, design, softscaping, irrigation, and lighting, view
-      completed projects on <a href="/our-work">Our Work</a>, or visit{' '}
-      <a href="/holiday-lighting">Holiday Lighting</a> for residential and commercial design,
-      installation, maintenance, and takedown.
+      <a href={LANDSCAPING_PATH}>{SERVICE_LINK_LABELS.landscapingInline}</a> page for retaining walls,
+      patios, walkways, decks, fences, fire pits, design, softscaping, irrigation, and lighting, view
+      completed projects in our{' '}
+      <a href="/our-work">{SERVICE_LINK_LABELS.ourWork}</a>, or book{' '}
+      <a href="/holiday-lighting">{SERVICE_LINK_LABELS.holidayLighting}</a> for residential and
+      commercial design, installation, maintenance, and takedown.
     </p>
   </section>
 
@@ -134,7 +140,7 @@ const breadcrumbJsonLd = {
       </p>
       <div class="ctas">
         <a class="btn b-ink" href={ESTIMATE_PATH}>
-          Request a Free Estimate <Icon name="arrow" strokeWidth={2.2} />
+          {SERVICE_LINK_LABELS.estimate} <Icon name="arrow" strokeWidth={2.2} />
         </a>
         <a class="btn b-lineD" href={PHONE_TEL}>
           <Icon name="phone" /> <span class="phone">{PHONE}</span>

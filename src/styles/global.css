@@ -1790,6 +1790,8 @@ a[href^="tel:"] {
   color: var(--gray);
   letter-spacing: 0.04em;
   text-transform: none;
+  max-width: 18ch;
+  line-height: 1.3;
 }
 
 .area-hub-link {
@@ -3526,11 +3528,12 @@ a[href^="tel:"] {
   font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  font-size: 15px;
+  font-size: 14px;
   padding: 10px 14px;
   border: 2px solid rgba(255, 255, 255, 0.18);
   color: #fff;
   text-decoration: none;
+  line-height: 1.2;
 }
 
 .sa-internal a:hover,
@@ -3603,13 +3606,15 @@ a[href^="tel:"] {
 .sa-neighbor-links a {
   font-family: "Barlow Condensed", sans-serif;
   font-weight: 800;
-  font-size: 20px;
+  font-size: clamp(16px, 2.4vw, 20px);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   padding: 12px 18px;
   border: 2px solid rgba(88, 89, 91, 0.2);
   text-decoration: none;
   color: var(--ink);
+  max-width: 100%;
+  line-height: 1.15;
 }
 
 .sa-neighbor-links a:hover,

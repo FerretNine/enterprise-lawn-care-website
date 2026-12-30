@@ -1,4 +1,5 @@
 ---
+import { SERVICE_LINK_LABELS } from '../data/service-areas'
 import { ESTIMATE_PATH, LEGAL_NAME, PAY_URL, PHONE, PHONE_TEL } from '../lib/constants'
 import { ADDRESS_FULL, BUSINESS_NAME } from '../lib/constants'
 ---
@@ -9,7 +10,8 @@ import { ADDRESS_FULL, BUSINESS_NAME } from '../lib/constants'
     <a class="phone" href={PHONE_TEL}>{PHONE}</a>
   </p>
   <p>
-    Free Estimate: <a href={ESTIMATE_PATH}>enterpriselawncarekc.com/estimate</a>
+    Free Estimate:{' '}
+    <a href={ESTIMATE_PATH}>{SERVICE_LINK_LABELS.estimate}</a>
     {' '}· Current Customers — Pay Online via Yardbook:{' '}
     <a href={PAY_URL} target="_blank" rel="noopener noreferrer">Yardbook Online Payment</a>
   </p>

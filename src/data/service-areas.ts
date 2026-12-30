@@ -56,9 +56,34 @@ export type ServiceAreaCity = {
   neighborhoodsCopy?: string[]
   neighborhoods?: string[]
   hubFocus: string
+  /** Varied keyword-rich anchors for different placements */
+  linkLabels: {
+    /** Hub card title, e.g. "Lawn Care in Odessa, MO" */
+    hubTitle: string
+    /** Hub card CTA */
+    hubCta: string
+    /** Homepage town subtitle under the large city name */
+    homeSubtitle: string
+    /** Neighbor / cross-link on other city pages */
+    neighbor: string
+  }
 }
 
 export const SERVICE_AREAS_PATH = '/service-areas'
+
+/** Descriptive anchors for shared service destinations (vary by context). */
+export const SERVICE_LINK_LABELS = {
+  hub: 'Missouri lawn care service areas',
+  hubFromHome: 'Browse lawn care service areas',
+  hubFromCity: 'All Missouri lawn care service areas',
+  landscaping: 'Landscaping & hardscaping services',
+  landscapingInline: 'Landscaping & Hardscaping',
+  holidayLighting: 'Holiday lighting design & installation',
+  ourWork: 'Lawn care & landscaping project gallery',
+  ourWorkShort: 'See our lawn care projects',
+  estimate: 'Request a free lawn care estimate',
+  estimateBanner: 'Need a free lawn care estimate? Start here',
+} as const
 
 export const SERVICE_AREA_CITIES: ServiceAreaCity[] = [
   {
@@ -154,6 +179,12 @@ export const SERVICE_AREA_CITIES: ServiceAreaCity[] = [
     neighborhoods: ['Centennial Hills', 'The Hill', 'Cobbs Addition'],
     hubFocus:
       'Our home base at 614 W. Main St. Full residential mowing packages, pet-safe lawn treatments, leaf cleanup, retaining walls, and seasonal maintenance across Centennial Hills, The Hill, Cobbs Addition, and surrounding Odessa neighborhoods.',
+    linkLabels: {
+      hubTitle: 'Lawn Care in Odessa, MO',
+      hubCta: 'Explore Odessa lawn care',
+      homeSubtitle: 'Lawn care in Odessa, MO · Home base',
+      neighbor: 'Lawn care in Odessa, MO',
+    },
   },
   {
     slug: 'grain-valley-mo',
@@ -269,6 +300,12 @@ export const SERVICE_AREA_CITIES: ServiceAreaCity[] = [
     neighborhoods: ['Rosewood Hills', 'Woodbury', 'Valley Hills Estates'],
     hubFocus:
       'Neighboring I-70 community just west of Odessa. Recurring mowing, cool-season fall aeration, overseeding, verticutting, leaf cleanup, landscaping, and holiday lighting in Rosewood Hills, Woodbury, Valley Hills Estates, and across 64029.',
+    linkLabels: {
+      hubTitle: 'Grain Valley Lawn Care Services',
+      hubCta: 'See Grain Valley lawn care',
+      homeSubtitle: 'Grain Valley lawn care services',
+      neighbor: 'Grain Valley lawn care services',
+    },
   },
   {
     slug: 'oak-grove-mo',
@@ -374,6 +411,12 @@ export const SERVICE_AREA_CITIES: ServiceAreaCity[] = [
     neighborhoods: ['Oaks of Edgewood', 'White Oaks Crossing', 'Royal Oak Estates'],
     hubFocus:
       'One-stop year-round lawn and property care right along I-70. Mowing packages, weed control, turf recovery, hardscaping, and seasonal care for Oaks of Edgewood, White Oaks Crossing, Royal Oak Estates, and nearby homes.',
+    linkLabels: {
+      hubTitle: 'Lawn Care in Oak Grove, MO',
+      hubCta: 'Browse Oak Grove lawn care',
+      homeSubtitle: 'Lawn care in Oak Grove, MO',
+      neighbor: 'Oak Grove lawn care & landscaping',
+    },
   },
   {
     slug: 'blue-springs-mo',
@@ -470,6 +513,12 @@ export const SERVICE_AREA_CITIES: ServiceAreaCity[] = [
     neighborhoods: ['Parkway Estates', 'Kingsridge', 'East Lakeview Annex'],
     hubFocus:
       'Curb-appeal mowing, pet-safe fertilization, fall leaf cleanup, gutter cleaning, landscaping, and holiday lighting aligned with clean yard-debris habits in Parkway Estates, Kingsridge, and East Lakeview Annex.',
+    linkLabels: {
+      hubTitle: 'Lawn Mowing & Care in Blue Springs, MO',
+      hubCta: 'Explore Blue Springs lawn care',
+      homeSubtitle: 'Lawn mowing & landscaping in Blue Springs',
+      neighbor: 'Lawn care in Blue Springs, MO',
+    },
   },
   {
     slug: 'lees-summit-mo',
@@ -577,6 +626,12 @@ export const SERVICE_AREA_CITIES: ServiceAreaCity[] = [
     neighborhoods: ['Lakewood', 'Raintree Lake', 'Eagle Creek'],
     hubFocus:
       'Full-service lawn care, retaining walls and hardscaping for sloped yards, leaf removal under mature trees, pet-safe treatments near waterways, and holiday lighting in Lakewood, Raintree Lake, and Eagle Creek.',
+    linkLabels: {
+      hubTitle: "Lawn Care in Lee's Summit, MO",
+      hubCta: "See Lee's Summit lawn care",
+      homeSubtitle: "Lawn care in Lee's Summit, MO",
+      neighbor: "Lee's Summit lawn care & hardscaping",
+    },
   },
 ]
 

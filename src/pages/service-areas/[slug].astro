@@ -5,6 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro'
 import {
   SERVICE_AREA_CITIES,
   SERVICE_AREAS_PATH,
+  SERVICE_LINK_LABELS,
   serviceAreaPath,
   type NamedService,
   type ServiceAreaCity,
@@ -175,7 +176,7 @@ const ogImageAlt = `${BUSINESS_NAME} — lawn care and landscaping in ${city.nam
       {city.intro.map((paragraph) => <p>{paragraph}</p>)}
       <div class="ctas">
         <a class="btn b-lime" href={ESTIMATE_PATH}>
-          Request a Free Estimate <Icon name="arrow" strokeWidth={2.2} />
+          {SERVICE_LINK_LABELS.estimate} <Icon name="arrow" strokeWidth={2.2} />
         </a>
         <a class="btn b-line" href={PHONE_TEL}>
           <Icon name="phone" /> Call <span class="phone">{PHONE}</span>
@@ -341,12 +342,20 @@ const ogImageAlt = `${BUSINESS_NAME} — lawn care and landscaping in ${city.nam
     }
 
     <div class="sa-internal">
-      <a href={SERVICE_AREAS_PATH}>Service Areas</a>
-      <a href={LANDSCAPING_PATH}>Landscaping</a>
-      {city.includeHolidayLighting && <a href="/holiday-lighting">Holiday lighting</a>}
-      <a href="/our-work">Our work</a>
-      <a href={ESTIMATE_PATH}>Request an estimate</a>
-      {neighbors.map((n) => <a href={serviceAreaPath(n.slug)}>{n.shortName}</a>)}
+      <a href={SERVICE_AREAS_PATH}>{SERVICE_LINK_LABELS.hub}</a>
+      <a href={LANDSCAPING_PATH}>{SERVICE_LINK_LABELS.landscaping}</a>
+      {
+        city.includeHolidayLighting && (
+          <a href="/holiday-lighting">{SERVICE_LINK_LABELS.holidayLighting}</a>
+        )
+      }
+      <a href="/our-work">{SERVICE_LINK_LABELS.ourWorkShort}</a>
+      <a href={ESTIMATE_PATH}>{SERVICE_LINK_LABELS.estimate}</a>
+      {
+        neighbors.map((n) => (
+          <a href={serviceAreaPath(n.slug)}>{n.linkLabels.neighbor}</a>
+        ))
+      }
     </div>
   </section>
 
@@ -470,7 +479,7 @@ const ogImageAlt = `${BUSINESS_NAME} — lawn care and landscaping in ${city.nam
       <p>{city.ctaCopy}</p>
       <div class="ctas">
         <a class="btn b-ink" href={ESTIMATE_PATH}>
-          Request a Free Estimate <Icon name="arrow" strokeWidth={2.2} />
+          {SERVICE_LINK_LABELS.estimate} <Icon name="arrow" strokeWidth={2.2} />
         </a>
         <a class="btn b-lineD" href={PHONE_TEL}>
           <Icon name="phone" /> Call <span class="phone">{PHONE}</span>
@@ -484,8 +493,12 @@ const ogImageAlt = `${BUSINESS_NAME} — lawn care and landscaping in ${city.nam
     <span class="tag">Nearby</span>
     <h2 class="H" id="neighbors-heading">More <span>service areas</span></h2>
     <div class="sa-neighbor-links">
-      <a href={SERVICE_AREAS_PATH}>All service areas</a>
-      {neighbors.map((n) => <a href={serviceAreaPath(n.slug)}>{n.name} Lawn Care</a>)}
+      <a href={SERVICE_AREAS_PATH}>{SERVICE_LINK_LABELS.hubFromCity}</a>
+      {
+        neighbors.map((n) => (
+          <a href={serviceAreaPath(n.slug)}>{n.linkLabels.neighbor}</a>
+        ))
+      }
     </div>
   </section>
 </BaseLayout>

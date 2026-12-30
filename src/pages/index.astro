@@ -5,6 +5,7 @@ import Icon from '../components/Icon.astro'
 import ServiceMap from '../components/ServiceMap.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import ContactForm from '../components/ContactForm.astro'
+import { SERVICE_AREA_CITIES, SERVICE_LINK_LABELS } from '../data/service-areas'
 import {
   ADDRESS_FULL,
   CORE_TOWNS_LIST,
@@ -19,6 +20,17 @@ import {
   TESTIMONIALS,
   TICKER_ITEMS,
 } from '../lib/constants'
+
+const homeTownLinks = [
+  { slug: 'odessa-mo', name: 'Odessa', homeBase: true },
+  { slug: 'grain-valley-mo', name: 'Grain Valley', homeBase: false },
+  { slug: 'oak-grove-mo', name: 'Oak Grove', homeBase: false },
+  { slug: 'blue-springs-mo', name: 'Blue Springs', homeBase: false },
+  { slug: 'lees-summit-mo', name: "Lee’s Summit", homeBase: false },
+].map((town) => {
+  const city = SERVICE_AREA_CITIES.find((c) => c.slug === town.slug)!
+  return { ...town, href: `/service-areas/${town.slug}`, subtitle: city.linkLabels.homeSubtitle }
+})
 
 const title = 'Enterprise Lawn Care | Grain Valley & Odessa, MO'
 const description =
@@ -130,7 +142,7 @@ const packages = [
         </p>
         <div class="ctas">
           <a class="btn b-lime" href={ESTIMATE_PATH}>
-            Request an Estimate <Icon name="arrow" strokeWidth={2.2} />
+            {SERVICE_LINK_LABELS.estimate} <Icon name="arrow" strokeWidth={2.2} />
           </a>
           <a class="btn b-line" href={PHONE_TEL}>
             <Icon name="phone" />
@@ -234,7 +246,7 @@ const packages = [
           />
           <div class="c">
             <span class="no">03</span>
-            <h3>Landscaping</h3>
+            <h3>Landscaping &amp; hardscaping</h3>
             <p>Beds, stone borders, retaining walls and front-yard makeovers.</p>
           </div>
         </a>
@@ -353,9 +365,15 @@ const packages = [
         <div class="c"><span class="ck" aria-hidden="true"><Icon name="check" strokeWidth={3} /></span></div>
 
         <div class="q note">Quoted to your property — contact us for a free estimate.</div>
-        <div class="q"><a class="btn b-lineD" href={ESTIMATE_PATH}>Get a quote</a></div>
-        <div class="q fcol"><a class="btn b-lime" href={ESTIMATE_PATH}>Get a quote</a></div>
-        <div class="q"><a class="btn b-lineD" href={ESTIMATE_PATH}>Get a quote</a></div>
+        <div class="q">
+          <a class="btn b-lineD" href={ESTIMATE_PATH}>Free lawn care estimate</a>
+        </div>
+        <div class="q fcol">
+          <a class="btn b-lime" href={ESTIMATE_PATH}>Free lawn care estimate</a>
+        </div>
+        <div class="q">
+          <a class="btn b-lineD" href={ESTIMATE_PATH}>Free lawn care estimate</a>
+        </div>
       </div>
 
       <div class="pkg-mobile">
@@ -376,7 +394,7 @@ const packages = [
                 ))}
               </ul>
               <a class:list={['btn', pkg.featured ? 'b-lime' : 'b-lineD']} href={ESTIMATE_PATH}>
-                Get a quote
+                Free lawn care estimate
               </a>
             </article>
           ))
@@ -547,7 +565,7 @@ const packages = [
           <li><Icon name="calendar" /> Takedown &amp; storage</li>
         </ul>
         <a class="btn b-lime" href="/holiday-lighting">
-          Book holiday lighting <Icon name="arrow" strokeWidth={2.2} />
+          Book holiday lighting design &amp; installation <Icon name="arrow" strokeWidth={2.2} />
         </a>
         <div class="ar">
           Serving Lee’s Summit, Blue Springs, Independence, Grain Valley, Oak Grove, Lone Jack,
@@ -561,14 +579,19 @@ const packages = [
         <span class="tag">Service areas</span>
         <h2 class="sr-only" id="areas-heading">Service areas</h2>
         <div class="towns">
-          <a class="on" href="/service-areas/odessa-mo">Odessa <small>Home base</small></a>
-          <a href="/service-areas/grain-valley-mo">Grain Valley</a>
-          <a href="/service-areas/oak-grove-mo">Oak Grove</a>
-          <a href="/service-areas/blue-springs-mo">Blue Springs</a>
-          <a href="/service-areas/lees-summit-mo">Lee’s Summit</a>
+          {
+            homeTownLinks.map((town) => (
+              <a class={town.homeBase ? 'on' : undefined} href={town.href}>
+                {town.name}
+                <small>{town.subtitle}</small>
+              </a>
+            ))
+          }
         </div>
         <p class="area-hub-link">
-          <a href="/service-areas">View all service areas <Icon name="arrow" strokeWidth={2.2} /></a>
+          <a href="/service-areas">
+            {SERVICE_LINK_LABELS.hubFromHome} <Icon name="arrow" strokeWidth={2.2} />
+          </a>
         </p>
         <div class="hq">
           <Icon name="pin" />
@@ -607,7 +630,7 @@ const packages = [
       <div class="contact-form-stack">
         <a class="estimate-banner" href={ESTIMATE_PATH}>
           <span>
-            Need an estimate? <u>Click here</u>
+            <u>{SERVICE_LINK_LABELS.estimateBanner}</u>
           </span>
           <Icon name="arrow" strokeWidth={2.2} />
         </a>
