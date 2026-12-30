@@ -1,4 +1,5 @@
 ---
+import { SERVICE_LINK_LABELS } from '../data/service-areas'
 import {
   ADDRESS_CITY,
   ADDRESS_LINE,
@@ -33,7 +34,7 @@ const year = new Date().getFullYear()
       <ul>
         <li><a href="/#services">Lawn Mowing</a></li>
         <li><a href="/#services">Fertilization &amp; Weed Prevention</a></li>
-        <li><a href={LANDSCAPING_PATH}>Landscaping</a></li>
+        <li><a href={LANDSCAPING_PATH}>{SERVICE_LINK_LABELS.landscaping}</a></li>
         <li><a href="/#services">Yard Clean-Up</a></li>
         <li><a href="/#services">Leaf Cleanup</a></li>
         <li><a href="/#services">Gutter Cleaning</a></li>
@@ -47,20 +48,20 @@ const year = new Date().getFullYear()
         <li><a href="/#services">Aeration</a></li>
         <li><a href="/#services">Verticut</a></li>
         <li><a href="/#services">Tree &amp; Shrub Care</a></li>
-        <li><a href="/holiday-lighting">Holiday Lighting</a></li>
+        <li><a href="/holiday-lighting">{SERVICE_LINK_LABELS.holidayLighting}</a></li>
       </ul>
     </div>
     <div>
       <p class="foot-heading">Company</p>
       <ul>
         <li><a href="/#about">About Us</a></li>
-        <li><a href="/our-work">Our Work</a></li>
-        <li><a href="/#service-areas">Service Areas</a></li>
+        <li><a href="/our-work">{SERVICE_LINK_LABELS.ourWorkShort}</a></li>
+        <li><a href="/service-areas">{SERVICE_LINK_LABELS.hub}</a></li>
         <li><a href={CONTACT_HREF}>Contact</a></li>
         <li>
           <a href={PAY_URL} target="_blank" rel="noopener noreferrer">Online Payment</a>
         </li>
-        <li><a href={ESTIMATE_PATH}>Request an Estimate</a></li>
+        <li><a href={ESTIMATE_PATH}>{SERVICE_LINK_LABELS.estimate}</a></li>
       </ul>
     </div>
     <div>

@@ -74,6 +74,7 @@ a {
 .film figcaption,
 .feat .who b,
 .qq b,
+.towns a,
 .towns div,
 .fq small,
 .fq h3,
@@ -1754,6 +1755,7 @@ a[href^="tel:"] {
   margin-top: 28px;
 }
 
+.towns a,
 .towns div {
   font-weight: 900;
   font-size: clamp(42px, 5.5vw, 78px);
@@ -1763,13 +1765,23 @@ a[href^="tel:"] {
   display: flex;
   align-items: center;
   gap: 16px;
+  text-decoration: none;
+  transition: color 0.2s ease, -webkit-text-stroke-color 0.2s ease;
 }
 
+.towns a:hover,
+.towns a:focus-visible {
+  color: #fff;
+  -webkit-text-stroke: 0;
+}
+
+.towns a.on,
 .towns div.on {
   color: var(--lime);
   -webkit-text-stroke: 0;
 }
 
+.towns a small,
 .towns div small {
   font-family: "DM Sans", sans-serif;
   font-size: 13px;
@@ -1778,6 +1790,35 @@ a[href^="tel:"] {
   color: var(--gray);
   letter-spacing: 0.04em;
   text-transform: none;
+  max-width: 18ch;
+  line-height: 1.3;
+}
+
+.area-hub-link {
+  margin: 22px 0 0;
+}
+
+.area-hub-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--lime);
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.area-hub-link a:hover,
+.area-hub-link a:focus-visible {
+  text-decoration: underline;
+}
+
+.area-hub-link .ic {
+  width: 18px;
+  height: 18px;
 }
 
 .area .hq {
@@ -3181,4 +3222,485 @@ a[href^="tel:"] {
   width: 24px;
   height: 24px;
   padding: 4px;
+}
+
+/* Service Areas hub + city pages */
+.sa-hero {
+  background: var(--ink);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(70px, 10vw, 120px) var(--pad) clamp(80px, 10vw, 130px);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 50px));
+}
+
+.sa-hero-inner {
+  max-width: 920px;
+}
+
+.sa-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 22px;
+}
+
+.sa-crumbs a {
+  color: var(--lime);
+  text-decoration: none;
+}
+
+.sa-crumbs a:hover,
+.sa-crumbs a:focus-visible {
+  text-decoration: underline;
+}
+
+.sa-hero h1 {
+  font-size: clamp(42px, 6.5vw, 84px);
+  margin: 18px 0 18px;
+}
+
+.sa-hero h1 span {
+  color: var(--lime);
+}
+
+.sa-hero p {
+  font-size: 17.5px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 720px;
+}
+
+.sa-hero .ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.sa-hub,
+.sa-section,
+.sa-neighbors {
+  padding: clamp(70px, 9vw, 110px) var(--pad);
+}
+
+.sa-hub .H span,
+.sa-section .H span,
+.sa-neighbors .H span,
+.sa-cta .H span {
+  color: var(--lime2);
+}
+
+.sa-section-ink .H span {
+  color: var(--lime);
+}
+
+.sa-lead,
+.sa-copy {
+  max-width: 720px;
+  line-height: 1.65;
+  color: #55565a;
+  font-size: 17px;
+}
+
+.sa-copy + .sa-copy {
+  margin-top: 14px;
+}
+
+.sa-section-ink {
+  background: var(--ink2);
+  color: #fff;
+}
+
+.sa-section-ink .H {
+  color: #fff;
+}
+
+.sa-copy-light {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.sa-section-soft {
+  background: var(--off);
+}
+
+.sa-city-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 36px;
+}
+
+.sa-city-link {
+  display: grid;
+  gap: 10px;
+  padding: 28px 26px;
+  background: var(--ink);
+  color: #fff;
+  text-decoration: none;
+  border-left: 5px solid var(--lime);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.sa-city-link:hover,
+.sa-city-link:focus-visible {
+  transform: translateY(-2px);
+  background: var(--ink2);
+}
+
+.sa-city-name {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  font-size: clamp(28px, 3vw, 36px);
+  text-transform: uppercase;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.sa-city-county {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lime);
+  font-weight: 700;
+}
+
+.sa-city-meta {
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.55;
+  font-size: 15px;
+}
+
+.sa-city-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lime);
+  font-size: 16px;
+}
+
+.sa-city-cta .ic {
+  width: 16px;
+  height: 16px;
+}
+
+.sa-neighborhoods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+}
+
+.sa-neighborhoods li {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  border: 2px solid rgba(88, 89, 91, 0.25);
+  color: var(--char);
+}
+
+.sa-section-ink .sa-neighborhoods li {
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.sa-svc-list {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 14px;
+  max-width: 860px;
+}
+
+.sa-svc-list li {
+  position: relative;
+  padding-left: 22px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 16px;
+}
+
+.sa-svc-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 10px;
+  height: 10px;
+  background: var(--lime);
+}
+
+.sa-svc-list a {
+  color: var(--lime);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.sa-svc-list strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+.sa-table-wrap {
+  margin-top: 28px;
+  overflow-x: auto;
+}
+
+.sa-svc-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+}
+
+.sa-svc-table th,
+.sa-svc-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 16px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  line-height: 1.55;
+  font-size: 15px;
+}
+
+.sa-svc-table thead th {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lime);
+  font-size: 16px;
+}
+
+.sa-svc-table tbody th {
+  font-weight: 700;
+  color: #fff;
+  width: 34%;
+}
+
+.sa-svc-table td {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.sa-svc-table a {
+  color: var(--lime);
+}
+
+.sa-matrix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 28px;
+}
+
+.sa-matrix-title {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  font-size: 28px;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin: 0 0 14px;
+  line-height: 1;
+}
+
+.sa-internal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 36px;
+}
+
+.sa-internal a {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 14px;
+  padding: 10px 14px;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.sa-internal a:hover,
+.sa-internal a:focus-visible {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+.sa-faq-hd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.sa-faq-list {
+  display: grid;
+  gap: 12px;
+  max-width: 900px;
+}
+
+.sa-faq .fq {
+  background: var(--off);
+}
+
+.sa-cta {
+  padding: clamp(70px, 9vw, 110px) var(--pad);
+  color: var(--ink);
+}
+
+.sa-cta .H {
+  max-width: 18ch;
+}
+
+.sa-cta p {
+  max-width: 640px;
+  line-height: 1.65;
+  font-size: 17px;
+}
+
+.sa-cta .ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.sa-nap {
+  margin-top: 28px;
+  max-width: 720px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(27, 28, 30, 0.8);
+}
+
+.sa-nap a {
+  color: inherit;
+  font-weight: 600;
+}
+
+.sa-neighbor-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.sa-neighbor-links a {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  font-size: clamp(16px, 2.4vw, 20px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 12px 18px;
+  border: 2px solid rgba(88, 89, 91, 0.2);
+  text-decoration: none;
+  color: var(--ink);
+  max-width: 100%;
+  line-height: 1.15;
+}
+
+.sa-neighbor-links a:hover,
+.sa-neighbor-links a:focus-visible {
+  border-color: var(--lime);
+  color: var(--lime2);
+}
+
+.sa-related {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 40px;
+  padding: clamp(70px, 9vw, 110px) var(--pad);
+  background: var(--off);
+  align-items: start;
+}
+
+.sa-service-links {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.sa-service-links a {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.sa-service-links a:hover,
+.sa-service-links a:focus-visible {
+  color: var(--lime2);
+}
+
+.sa-hq {
+  display: flex;
+  gap: 14px;
+  background: var(--ink);
+  color: #fff;
+  padding: 28px 24px;
+}
+
+.sa-hq .ic {
+  width: 24px;
+  height: 24px;
+  color: var(--lime);
+}
+
+.sa-hq b {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  font-size: 24px;
+  text-transform: uppercase;
+}
+
+.sa-hq p {
+  margin: 8px 0;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.sa-hq a.phone {
+  color: var(--lime);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .sa-city-grid,
+  .sa-matrix,
+  .sa-related {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .sa-hero h1 {
+    font-size: clamp(36px, 11vw, 52px);
+  }
+
+  .sa-svc-table tbody th {
+    width: auto;
+  }
 }

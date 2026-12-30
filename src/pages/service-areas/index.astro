@@ -1,0 +1,155 @@
+---
+import Icon from '../../components/Icon.astro'
+import ServiceAreaNap from '../../components/ServiceAreaNap.astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import {
+  SERVICE_AREA_CITIES,
+  SERVICE_AREAS_PATH,
+  SERVICE_LINK_LABELS,
+  serviceAreaPath,
+} from '../../data/service-areas'
+import {
+  ADDRESS_FULL,
+  BUSINESS_NAME,
+  ESTIMATE_PATH,
+  LEGAL_NAME,
+  LANDSCAPING_PATH,
+  PAY_URL,
+  PHONE,
+  PHONE_TEL,
+} from '../../lib/constants'
+
+const title = 'Service Areas | Enterprise Lawn Care'
+const description =
+  "Enterprise Lawn Care (Odessa HQ) serves Odessa, Grain Valley, Oak Grove, Blue Springs, and Lee's Summit, MO with mowing and landscaping. Free estimate."
+
+const siteUrl = (import.meta.env.PUBLIC_SITE_URL || 'https://enterpriselawncarekc.com').replace(
+  /\/$/,
+  '',
+)
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: `${siteUrl}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Service Areas',
+      item: `${siteUrl}${SERVICE_AREAS_PATH}`,
+    },
+  ],
+}
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={SERVICE_AREAS_PATH}
+  ogImageAlt={`${BUSINESS_NAME} service areas — Odessa, Grain Valley, Oak Grove, Blue Springs & Lee’s Summit, MO`}
+  jsonLdAdditional={[breadcrumbJsonLd]}
+>
+  <section class="sa-hero" aria-labelledby="sa-hero-heading">
+    <div class="sa-hero-inner">
+      <nav class="sa-crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Service Areas</span>
+      </nav>
+      <span class="tag" style="color:var(--lime)">Missouri service areas</span>
+      <h1 class="H" id="sa-hero-heading">
+        Lawn Care &amp; Landscaping Service Areas in <span>Western Missouri</span>
+      </h1>
+      <p>
+        {BUSINESS_NAME} ({LEGAL_NAME}) is headquartered at {ADDRESS_FULL}, serving residential
+        homeowners across Lafayette County and eastern Jackson County along the I-70 corridor. From
+        our home base in Odessa, our crew travels daily to neighboring Missouri communities for
+        dependable lawn mowing, turf treatments, landscaping, hardscaping, leaf cleanup, and seasonal
+        property care.
+      </p>
+      <div class="ctas">
+        <a class="btn b-lime" href={ESTIMATE_PATH}>
+          {SERVICE_LINK_LABELS.estimate} <Icon name="arrow" strokeWidth={2.2} />
+        </a>
+        <a class="btn b-line" href={PHONE_TEL}>
+          <Icon name="phone" /> Call <span class="phone">{PHONE}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sa-hub" aria-labelledby="sa-cities-heading">
+    <span class="tag">Where we serve</span>
+    <h2 class="H" id="sa-cities-heading">Missouri Communities <span>We Serve</span></h2>
+    <p class="sa-lead">
+      Select your city below to review local lawn care options, neighborhoods we serve, seasonal
+      recommendations, and answers to common questions:
+    </p>
+    <div class="sa-city-grid">
+      {
+        SERVICE_AREA_CITIES.map((city) => (
+          <a class="sa-city-link" href={serviceAreaPath(city.slug)}>
+            <span class="sa-city-name">{city.linkLabels.hubTitle}</span>
+            <span class="sa-city-county">{city.countyNote}</span>
+            <span class="sa-city-meta">{city.hubFocus}</span>
+            <span class="sa-city-cta">
+              {city.linkLabels.hubCta} <Icon name="arrow" strokeWidth={2.2} />
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="sa-section sa-section-ink" aria-labelledby="sa-full-heading">
+    <span class="tag" style="color:var(--lime)">Outdoor care</span>
+    <h2 class="H" id="sa-full-heading">Full-Service Outdoor Care Across <span>Every Location</span></h2>
+    <p class="sa-copy sa-copy-light">
+      Homeowners across our service area can choose from three residential mowing packages — Mowing,
+      Mow + Maintain, and All-Inclusive — along with one-time mows and preferred mowing days. We also
+      provide pet- and family-safe fertilization, weed prevention and weed control, à la carte
+      aeration, overseeding, and verticutting, fall leaf cleanup, tree and shrub care, seasonal yard
+      clean-up, gutter cleaning, and snow removal.
+    </p>
+    <p class="sa-copy sa-copy-light">
+      Planning a larger outdoor upgrade or seasonal display? Explore our{' '}
+      <a href={LANDSCAPING_PATH}>{SERVICE_LINK_LABELS.landscapingInline}</a> page for retaining walls,
+      patios, walkways, decks, fences, fire pits, design, softscaping, irrigation, and lighting, view
+      completed projects in our{' '}
+      <a href="/our-work">{SERVICE_LINK_LABELS.ourWork}</a>, or book{' '}
+      <a href="/holiday-lighting">{SERVICE_LINK_LABELS.holidayLighting}</a> for residential and
+      commercial design, installation, maintenance, and takedown.
+    </p>
+  </section>
+
+  <section class="sa-cta stripes" aria-labelledby="sa-ready-heading">
+    <div>
+      <span class="tag" style="color:var(--ink)">Free estimate</span>
+      <h2 class="H" id="sa-ready-heading">
+        Ready for a Free Lawn Care or <span>Landscaping Estimate?</span>
+      </h2>
+      <p>
+        Tell us your property address and the services you want to bundle or schedule à la carte. Call{' '}
+        <a class="phone" href={PHONE_TEL}>{PHONE}</a> or request a free estimate online.
+      </p>
+      <div class="ctas">
+        <a class="btn b-ink" href={ESTIMATE_PATH}>
+          {SERVICE_LINK_LABELS.estimate} <Icon name="arrow" strokeWidth={2.2} />
+        </a>
+        <a class="btn b-lineD" href={PHONE_TEL}>
+          <Icon name="phone" /> <span class="phone">{PHONE}</span>
+        </a>
+        <a class="btn b-lineD" href={PAY_URL} target="_blank" rel="noopener noreferrer">
+          Pay Online <Icon name="arrow" strokeWidth={2.2} />
+        </a>
+      </div>
+      <ServiceAreaNap />
+    </div>
+  </section>
+</BaseLayout>

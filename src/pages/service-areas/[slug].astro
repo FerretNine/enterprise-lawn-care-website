@@ -1,0 +1,504 @@
+---
+import Icon from '../../components/Icon.astro'
+import ServiceAreaNap from '../../components/ServiceAreaNap.astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import {
+  SERVICE_AREA_CITIES,
+  SERVICE_AREAS_PATH,
+  SERVICE_LINK_LABELS,
+  serviceAreaPath,
+  type NamedService,
+  type ServiceAreaCity,
+} from '../../data/service-areas'
+import {
+  BUSINESS_NAME,
+  ESTIMATE_PATH,
+  LANDSCAPING_PATH,
+  PHONE,
+  PHONE_TEL,
+} from '../../lib/constants'
+
+export function getStaticPaths() {
+  return SERVICE_AREA_CITIES.map((city) => ({
+    params: { slug: city.slug },
+    props: { city },
+  }))
+}
+
+interface Props {
+  city: ServiceAreaCity
+}
+
+const { city } = Astro.props
+const canonicalPath = serviceAreaPath(city.slug)
+const siteUrl = (import.meta.env.PUBLIC_SITE_URL || 'https://enterpriselawncarekc.com').replace(
+  /\/$/,
+  '',
+)
+const businessId = `${siteUrl}/#business`
+const pageUrl = `${siteUrl}${canonicalPath}`
+
+const neighbors = city.neighborSlugs
+  .map((slug) => SERVICE_AREA_CITIES.find((c) => c.slug === slug))
+  .filter((c): c is ServiceAreaCity => Boolean(c))
+
+const serviceJsonLd = {
+  '@type': 'Service',
+  name: city.serviceName,
+  provider: { '@id': businessId },
+  areaServed: {
+    '@type': 'City',
+    name: city.shortName,
+    containedInPlace: {
+      '@type': 'AdministrativeArea',
+      name: 'Missouri',
+    },
+  },
+  serviceType: city.serviceTypes,
+  url: pageUrl,
+}
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: `${siteUrl}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Service Areas',
+      item: `${siteUrl}${SERVICE_AREAS_PATH}`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: city.name,
+      item: pageUrl,
+    },
+  ],
+}
+
+const faqJsonLd = {
+  '@type': 'FAQPage',
+  mainEntity: city.faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+}
+
+const graphJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [serviceJsonLd, breadcrumbJsonLd, faqJsonLd],
+}
+
+/** Link the first occurrence of each label inside description text. */
+function linkedDescription(item: NamedService) {
+  if (!item.links?.length) return [{ type: 'text' as const, value: item.description }]
+  const parts: { type: 'text' | 'link'; value: string; href?: string }[] = []
+  let remaining = item.description
+  const sorted = [...item.links].sort((a, b) => b.label.length - a.label.length)
+  while (remaining.length) {
+    let earliest = -1
+    let match: (typeof sorted)[number] | null = null
+    for (const link of sorted) {
+      const idx = remaining.indexOf(link.label)
+      if (idx !== -1 && (earliest === -1 || idx < earliest)) {
+        earliest = idx
+        match = link
+      }
+    }
+    if (!match || earliest === -1) {
+      parts.push({ type: 'text', value: remaining })
+      break
+    }
+    if (earliest > 0) parts.push({ type: 'text', value: remaining.slice(0, earliest) })
+    parts.push({ type: 'link', value: match.label, href: match.href })
+    remaining = remaining.slice(earliest + match.label.length)
+    const used = match.label
+    sorted.splice(
+      sorted.findIndex((l) => l.label === used),
+      1,
+    )
+  }
+  return parts
+}
+
+function escapeHtml(s: string) {
+  return s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+}
+
+/** Light linkification for FAQ answers — visible text stays identical for schema parity. */
+function faqAnswerHtml(answer: string) {
+  let html = escapeHtml(answer)
+  html = html.replace(/\/estimate/g, '<a href="/estimate">/estimate</a>')
+  html = html.replace(/\/holiday-lighting/g, '<a href="/holiday-lighting">/holiday-lighting</a>')
+  html = html.replace(/\/landscaping/g, '<a href="/landscaping">/landscaping</a>')
+  html = html.replace(
+    /816-263-7965/g,
+    '<a class="phone" href="tel:816-263-7965">816-263-7965</a>',
+  )
+  return html
+}
+
+const ogImageAlt = `${BUSINESS_NAME} — lawn care and landscaping in ${city.name}`
+---
+
+<BaseLayout
+  title={city.title}
+  description={city.description}
+  canonicalPath={canonicalPath}
+  ogImageAlt={ogImageAlt}
+  jsonLdAdditional={[graphJsonLd]}
+>
+  <section class="sa-hero sa-city-hero" aria-labelledby="city-hero-heading">
+    <div class="sa-hero-inner">
+      <nav class="sa-crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href={SERVICE_AREAS_PATH}>Service Areas</a>
+        <span aria-hidden="true">/</span>
+        <span>{city.name}</span>
+      </nav>
+      <span class="tag" style="color:var(--lime)">{city.primaryKeyword}</span>
+      <h1 class="H" id="city-hero-heading">{city.h1}</h1>
+      {city.intro.map((paragraph) => <p>{paragraph}</p>)}
+      <div class="ctas">
+        <a class="btn b-lime" href={ESTIMATE_PATH}>
+          {SERVICE_LINK_LABELS.estimate} <Icon name="arrow" strokeWidth={2.2} />
+        </a>
+        <a class="btn b-line" href={PHONE_TEL}>
+          <Icon name="phone" /> Call <span class="phone">{PHONE}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {
+    city.slug === 'odessa-mo' && (
+      <section class="sa-section" aria-labelledby="local-heading">
+        <span class="tag">Local roots</span>
+        <h2 class="H" id="local-heading">{city.localSections[0].heading}</h2>
+        {city.localSections[0].paragraphs.map((p) => (
+          <p class="sa-copy">{p}</p>
+        ))}
+        {city.neighborhoods && (
+          <ul class="sa-neighborhoods" aria-label={`${city.shortName} neighborhoods`}>
+            {city.neighborhoods.map((place) => (
+              <li>{place}</li>
+            ))}
+          </ul>
+        )}
+      </section>
+    )
+  }
+
+  {
+    (city.slug === 'blue-springs-mo' ||
+      city.slug === 'oak-grove-mo' ||
+      city.slug === 'lees-summit-mo') && (
+      <section class="sa-section" aria-labelledby="local-heading">
+        <span class="tag">
+          {city.slug === 'blue-springs-mo'
+            ? 'Community care'
+            : city.slug === 'oak-grove-mo'
+              ? 'One crew'
+              : 'Local fit'}
+        </span>
+        <h2 class="H" id="local-heading">{city.localSections[0].heading}</h2>
+        {city.localSections[0].paragraphs.map((p) => (
+          <p class="sa-copy">{p}</p>
+        ))}
+        {city.slug === 'lees-summit-mo' && city.neighborhoods && (
+          <ul class="sa-neighborhoods" aria-label={`${city.shortName} neighborhoods`}>
+            {city.neighborhoods.map((place) => (
+              <li>{place}</li>
+            ))}
+          </ul>
+        )}
+      </section>
+    )
+  }
+
+  <section class="sa-section sa-section-ink" aria-labelledby="services-heading">
+    <span class="tag" style="color:var(--lime)">Services</span>
+    <h2 class="H" id="services-heading">{city.servicesHeading}</h2>
+
+    {
+      (city.servicesVariant === 'named' || city.servicesVariant === 'bullets') &&
+        city.namedServices && (
+          <ul class:list={['sa-svc-list', city.servicesVariant === 'bullets' && 'sa-svc-bullets']}>
+            {city.namedServices.map((item) => {
+              const titleLink = item.links?.find((l) => l.label === item.title)
+              const descLinks = item.links?.filter((l) => l.label !== item.title) ?? []
+              const parts = linkedDescription({ ...item, links: descLinks })
+              return (
+                <li>
+                  <strong>
+                    {titleLink ? <a href={titleLink.href}>{item.title}</a> : item.title}:
+                  </strong>{' '}
+                  {parts.map((part) =>
+                    part.type === 'link' && part.href ? (
+                      <a href={part.href}>{part.value}</a>
+                    ) : (
+                      part.value
+                    ),
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        )
+    }
+
+    {
+      city.servicesVariant === 'table' && city.serviceTable && (
+        <div class="sa-table-wrap">
+          <table class="sa-svc-table">
+            <caption class="sr-only">
+              Lawn care and property services available in {city.name}
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Service Category</th>
+                <th scope="col">What’s Available in {city.shortName}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {city.serviceTable.map((row) => (
+                <tr>
+                  <th scope="row">
+                    {row.categoryHref ? (
+                      <a href={row.categoryHref}>{row.category}</a>
+                    ) : (
+                      row.category
+                    )}
+                  </th>
+                  <td>
+                    {row.available}
+                    {row.availableLinks?.map((l) => (
+                      <>
+                        {' '}
+                        (<a href={l.href}>{l.label}</a>)
+                      </>
+                    ))}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )
+    }
+
+    {
+      city.servicesVariant === 'matrix' && city.matrix && (
+        <div class="sa-matrix">
+          <div>
+            <p class="sa-matrix-title">{city.matrix.leftTitle}</p>
+            <ul class="sa-svc-list sa-svc-bullets">
+              {city.matrix.leftItems.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p class="sa-matrix-title">{city.matrix.rightTitle}</p>
+            <ul class="sa-svc-list sa-svc-bullets">
+              {city.matrix.rightItems.map((item) => {
+                const titleLink = item.links?.find((l) => l.label === item.title)
+                const descLinks = item.links?.filter((l) => l.label !== item.title) ?? []
+                const parts = linkedDescription({ ...item, links: descLinks })
+                return (
+                  <li>
+                    <strong>
+                      {titleLink ? <a href={titleLink.href}>{item.title}</a> : item.title}:
+                    </strong>{' '}
+                    {parts.map((part) =>
+                      part.type === 'link' && part.href ? (
+                        <a href={part.href}>{part.value}</a>
+                      ) : (
+                        part.value
+                      ),
+                    )}
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        </div>
+      )
+    }
+
+    <div class="sa-internal">
+      <a href={SERVICE_AREAS_PATH}>{SERVICE_LINK_LABELS.hub}</a>
+      <a href={LANDSCAPING_PATH}>{SERVICE_LINK_LABELS.landscaping}</a>
+      {
+        city.includeHolidayLighting && (
+          <a href="/holiday-lighting">{SERVICE_LINK_LABELS.holidayLighting}</a>
+        )
+      }
+      <a href="/our-work">{SERVICE_LINK_LABELS.ourWorkShort}</a>
+      <a href={ESTIMATE_PATH}>{SERVICE_LINK_LABELS.estimate}</a>
+      {
+        neighbors.map((n) => (
+          <a href={serviceAreaPath(n.slug)}>{n.linkLabels.neighbor}</a>
+        ))
+      }
+    </div>
+  </section>
+
+  {
+    city.slug === 'odessa-mo' && city.localSections[1] && (
+      <section class="sa-section" aria-labelledby="seasonal-heading">
+        <span class="tag">Seasonal care</span>
+        <h2 class="H" id="seasonal-heading">{city.localSections[1].heading}</h2>
+        {city.localSections[1].paragraphs.map((p) => (
+          <p class="sa-copy">{p}</p>
+        ))}
+      </section>
+    )
+  }
+
+  {
+    city.slug === 'grain-valley-mo' && (
+      <>
+        <section class="sa-section" aria-labelledby="seasonal-heading">
+          <span class="tag">Turf renovation</span>
+          <h2 class="H" id="seasonal-heading">{city.localSections[0].heading}</h2>
+          {city.localSections[0].paragraphs.map((p) => (
+            <p class="sa-copy">{p}</p>
+          ))}
+        </section>
+        {city.neighborhoodsHeading && (
+          <section class="sa-section sa-section-soft" aria-labelledby="hoods-heading">
+            <span class="tag">Neighborhoods</span>
+            <h2 class="H" id="hoods-heading">{city.neighborhoodsHeading}</h2>
+            {city.neighborhoodsCopy?.map((p) => (
+              <p class="sa-copy">{p}</p>
+            ))}
+            {city.neighborhoods && (
+              <ul class="sa-neighborhoods" aria-label={`${city.shortName} neighborhoods`}>
+                {city.neighborhoods.map((place) => (
+                  <li>{place}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
+      </>
+    )
+  }
+
+  {
+    city.slug === 'blue-springs-mo' && city.neighborhoodsHeading && (
+      <section class="sa-section" aria-labelledby="hoods-heading">
+        <span class="tag">Neighborhoods</span>
+        <h2 class="H" id="hoods-heading">{city.neighborhoodsHeading}</h2>
+        {city.neighborhoodsCopy?.map((p) => (
+          <p class="sa-copy">{p}</p>
+        ))}
+        {city.neighborhoods && (
+          <ul class="sa-neighborhoods" aria-label={`${city.shortName} neighborhoods`}>
+            {city.neighborhoods.map((place) => (
+              <li>{place}</li>
+            ))}
+          </ul>
+        )}
+      </section>
+    )
+  }
+
+  <section class="sa-section sa-faq" aria-labelledby="city-faq-heading" data-faq>
+    <div class="sa-faq-hd">
+      <div>
+        <span class="tag">FAQ</span>
+        <h2 class="H" id="city-faq-heading">{city.faqsHeading}</h2>
+      </div>
+      <a class="btn b-ink" href={PHONE_TEL}>
+        <Icon name="phone" />
+        <span class="phone">{PHONE}</span>
+      </a>
+    </div>
+    <div class="sa-faq-list">
+      {
+        city.faqs.map((item, idx) => {
+          const panelId = `city-faq-panel-${idx}`
+          const btnId = `city-faq-btn-${idx}`
+          const isOpen = idx === 0
+          return (
+            <div class:list={['fq', isOpen && 'open']} data-faq-item>
+              <small>Q.{String(idx + 1).padStart(2, '0')}</small>
+              <h3>
+                <button
+                  type="button"
+                  id={btnId}
+                  aria-expanded={isOpen ? 'true' : 'false'}
+                  aria-controls={panelId}
+                  data-faq-trigger
+                >
+                  {item.q}
+                </button>
+              </h3>
+              <button
+                type="button"
+                class="fq-toggle"
+                aria-label={isOpen ? 'Collapse answer' : 'Expand answer'}
+                aria-expanded={isOpen ? 'true' : 'false'}
+                aria-controls={panelId}
+                data-faq-trigger
+              >
+                <Icon name="plus" strokeWidth={2.4} class="faq-icon-plus" />
+                <Icon name="minus" strokeWidth={2.4} class="faq-icon-minus" />
+              </button>
+              <div id={panelId} role="region" aria-labelledby={btnId} hidden={!isOpen}>
+                <p set:html={faqAnswerHtml(item.a)} />
+              </div>
+            </div>
+          )
+        })
+      }
+    </div>
+  </section>
+
+  <section class="sa-cta stripes" aria-labelledby="city-cta-heading">
+    <div>
+      <span class="tag" style="color:var(--ink)">{city.shortName}</span>
+      <h2 class="H" id="city-cta-heading">{city.ctaHeading}</h2>
+      <p>{city.ctaCopy}</p>
+      <div class="ctas">
+        <a class="btn b-ink" href={ESTIMATE_PATH}>
+          {SERVICE_LINK_LABELS.estimate} <Icon name="arrow" strokeWidth={2.2} />
+        </a>
+        <a class="btn b-lineD" href={PHONE_TEL}>
+          <Icon name="phone" /> Call <span class="phone">{PHONE}</span>
+        </a>
+      </div>
+      <ServiceAreaNap />
+    </div>
+  </section>
+
+  <section class="sa-neighbors" aria-labelledby="neighbors-heading">
+    <span class="tag">Nearby</span>
+    <h2 class="H" id="neighbors-heading">More <span>service areas</span></h2>
+    <div class="sa-neighbor-links">
+      <a href={SERVICE_AREAS_PATH}>{SERVICE_LINK_LABELS.hubFromCity}</a>
+      {
+        neighbors.map((n) => (
+          <a href={serviceAreaPath(n.slug)}>{n.linkLabels.neighbor}</a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

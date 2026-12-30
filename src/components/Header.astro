@@ -7,17 +7,18 @@ const pathname = Astro.url.pathname.replace(/\/$/, '') || '/'
 const NAV = [
   { href: '/#about', label: 'About Us' },
   { href: '/our-work', label: 'Our Work' },
-  { href: '/#service-areas', label: 'Service Areas' },
+  { href: '/service-areas', label: 'Service Areas' },
   { href: CONTACT_HREF, label: 'Contact' },
 ] as const
 
 const SERVICE_ITEMS = [
-  { href: '/#services', label: 'Lawn Care' },
-  { href: '/landscaping', label: 'Landscaping' },
+  { href: '/#services', label: 'Lawn Care & Mowing' },
+  { href: '/landscaping', label: 'Landscaping & Hardscaping' },
   { href: '/holiday-lighting', label: 'Holiday Lighting' },
 ] as const
 
 const servicesActive = pathname === '/holiday-lighting' || pathname === '/landscaping'
+const serviceAreasActive = pathname === '/service-areas' || pathname.startsWith('/service-areas/')
 ---
 
 <header class="site-header" data-site-header>
@@ -52,14 +53,16 @@ const servicesActive = pathname === '/holiday-lighting' || pathname === '/landsc
     </div>
 
     {
-      NAV.map((item) => (
-        <a
-          href={item.href}
-          class={item.href === '/our-work' && pathname === '/our-work' ? 'on' : undefined}
-        >
-          {item.label}
-        </a>
-      ))
+      NAV.map((item) => {
+        const isOn =
+          (item.href === '/our-work' && pathname === '/our-work') ||
+          (item.href === '/service-areas' && serviceAreasActive)
+        return (
+          <a href={item.href} class={isOn ? 'on' : undefined}>
+            {item.label}
+          </a>
+        )
+      })
     }
     <a href={PAY_URL} target="_blank" rel="noopener noreferrer">Online Payment</a>
   </nav>
