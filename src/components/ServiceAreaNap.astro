@@ -1,0 +1,16 @@
+---
+import { ESTIMATE_PATH, LEGAL_NAME, PAY_URL, PHONE, PHONE_TEL } from '../lib/constants'
+import { ADDRESS_FULL, BUSINESS_NAME } from '../lib/constants'
+---
+
+<div class="sa-nap">
+  <p>
+    {BUSINESS_NAME} ({LEGAL_NAME}) · {ADDRESS_FULL} · Phone:{' '}
+    <a class="phone" href={PHONE_TEL}>{PHONE}</a>
+  </p>
+  <p>
+    Free Estimate: <a href={ESTIMATE_PATH}>enterpriselawncarekc.com/estimate</a>
+    {' '}· Current Customers — Pay Online via Yardbook:{' '}
+    <a href={PAY_URL} target="_blank" rel="noopener noreferrer">Yardbook Online Payment</a>
+  </p>
+</div>
