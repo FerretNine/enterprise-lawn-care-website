@@ -887,26 +887,34 @@ a[href^="tel:"] {
   overflow: hidden;
   color: #fff;
   background: var(--ink);
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 55%;
+  align-items: stretch;
   text-decoration: none;
 }
 
 .tC img {
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: 55%;
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  width: 100%;
   height: 100%;
+  min-height: 250px;
+  max-width: 100%;
   object-fit: cover;
   object-position: 32% 62%;
   clip-path: polygon(25% 0, 100% 0, 100% 100%, 0 100%);
 }
 
 .tC .c {
-  position: absolute;
-  left: 32px;
-  top: 32px;
-  width: min(240px, 50%);
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  left: auto;
+  top: auto;
+  width: auto;
+  max-width: 100%;
+  padding: 32px 16px 28px 32px;
 }
 
 .tC p {
@@ -2183,6 +2191,8 @@ a[href^="tel:"] {
   color: #fff;
   padding: 40px 36px 34px;
   clip-path: polygon(36px 0, 100% 0, 100% 100%, 0 100%, 0 36px);
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .fm h2,
@@ -2549,6 +2559,7 @@ a[href^="tel:"] {
   white-space: nowrap;
   margin: 8px 0 -12px -4px;
   overflow: hidden;
+  max-width: 100%;
 }
 
 .fb {
@@ -2584,10 +2595,15 @@ a[href^="tel:"] {
   overflow: hidden;
   padding: clamp(70px, 10vw, 120px) var(--pad) clamp(80px, 10vw, 130px);
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   gap: 48px;
   align-items: center;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 50px));
+}
+
+.hl-hero > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .hl-hero .eyebrow {
@@ -2637,12 +2653,16 @@ a[href^="tel:"] {
 .hl-hero-pic {
   position: relative;
   min-height: 420px;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .hl-hero-pic img {
   width: 100%;
   height: 100%;
   min-height: 420px;
+  max-width: 100%;
   object-fit: cover;
   clip-path: polygon(40% 0, 100% 20%, 100% 100%, 0 100%, 0 24%);
 }
@@ -2722,9 +2742,17 @@ a[href^="tel:"] {
 .hl-cta-band {
   padding: clamp(70px, 9vw, 110px) var(--pad);
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: 40px;
   align-items: center;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.hl-cta-band > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .hl-cta-band h2 {
@@ -2855,7 +2883,7 @@ a[href^="tel:"] {
     min-height: 420px;
   }
   .sg {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .tA,
   .tB,
@@ -2865,6 +2893,51 @@ a[href^="tel:"] {
   }
   .tA {
     min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .tA .c {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    right: auto;
+    padding: 28px;
+    max-width: 100%;
+  }
+  /* Stack photo under/above copy so the diagonal crop never clips or covers text */
+  .tC {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+  }
+  .tC img {
+    grid-column: 1;
+    grid-row: 1;
+    position: relative;
+    width: 100%;
+    height: 200px;
+    min-height: 0;
+    max-width: 100%;
+    clip-path: polygon(0 0, 100% 0, 100% 82%, 0 100%);
+    object-position: 32% 62%;
+  }
+  .tC .c {
+    grid-column: 1;
+    grid-row: 2;
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    max-width: 100%;
+    padding: 24px 24px 28px;
+  }
+  .tC h3 {
+    max-width: 100%;
+  }
+  .tC p {
+    max-width: 100%;
   }
   .bar3 {
     grid-template-columns: 1fr;
@@ -3335,7 +3408,7 @@ a[href^="tel:"] {
 }
 
 .sa-hero-inner {
-  max-width: 920px;
+  max-width: min(920px, 100%);
 }
 
 .sa-crumbs {
@@ -3557,7 +3630,10 @@ a[href^="tel:"] {
 
 .sa-table-wrap {
   margin-top: 28px;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .sa-svc-table {
