@@ -19,6 +19,14 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 104px;
+  /*
+   * Clip horizontal overflow on html only.
+   * Do NOT set overflow-x on body — when overflow-x is non-visible, overflow-y
+   * computes to auto and body becomes the scroll container (breaks window scroll
+   * and was contributing to sticky-header shift on iOS). Prefer clip over hidden
+   * so we don't create a sticky-breaking scrollport.
+   */
+  overflow-x: clip;
 }
 
 body {
@@ -27,11 +35,15 @@ body {
   color: var(--ink);
   background: #fff;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  /* Reserve space for the fixed header (out of normal flow) */
+  padding-top: 96px;
 }
 
 img {
   max-width: 100%;
+  height: auto;
   display: block;
 }
 
@@ -141,6 +153,8 @@ a {
   border: 0;
   cursor: pointer;
   clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .btn .ic {
@@ -172,15 +186,19 @@ a {
   background: transparent;
 }
 
-/* Header */
+/* Header — fixed so it stays fully pinned on iOS (sticky + overflow-x:hidden on body was shifting it) */
 .site-header {
   display: flex;
   align-items: center;
   padding: 0 0 0 var(--pad);
   min-height: 96px;
   background: #fff;
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: 100%;
   z-index: 50;
   border-bottom: 1px solid rgba(27, 28, 30, 0.06);
 }
@@ -464,7 +482,8 @@ a {
   position: relative;
   z-index: 3;
   padding: clamp(48px, 8vw, 84px) var(--pad) 120px;
-  max-width: 720px;
+  max-width: min(720px, 100%);
+  box-sizing: border-box;
 }
 
 .hero .copy .tag {
@@ -522,6 +541,7 @@ a[href^="tel:"] {
   flex-wrap: wrap;
   gap: 16px;
   margin-top: 34px;
+  max-width: 100%;
 }
 
 .hero-media {
@@ -602,24 +622,28 @@ a[href^="tel:"] {
 }
 
 .ticker-wrap {
-  overflow: hidden;
+  /* Clip on the non-transformed parent so the rotated marquee can't widen the page */
+  overflow: clip;
   margin-top: -70px;
   padding: 24px 0 36px;
   position: relative;
   z-index: 4;
+  width: 100%;
+  max-width: 100%;
 }
 
 .ticker {
   position: relative;
+  /* Rotate an inner full-width band; avoid negative margins that leak past the viewport */
   transform: rotate(-2deg);
-  margin-left: -20px;
-  width: calc(100% + 40px);
+  width: 100%;
+  max-width: 100%;
   padding: 20px 0;
   display: flex;
   gap: 34px;
   align-items: center;
   white-space: nowrap;
-  overflow: hidden;
+  overflow: clip;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
 }
 
@@ -628,6 +652,8 @@ a[href^="tel:"] {
   gap: 34px;
   animation: marquee 28s linear infinite;
   width: max-content;
+  max-width: none;
+  flex: none;
 }
 
 .ticker span {
@@ -1642,10 +1668,18 @@ a[href^="tel:"] {
   position: relative;
   padding: clamp(80px, 10vw, 120px) var(--pad);
   display: grid;
-  grid-template-columns: minmax(280px, 1fr) minmax(280px, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 50px;
   align-items: center;
-  overflow: hidden;
+  overflow: clip;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.hol > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .hol .lights {
@@ -1661,11 +1695,16 @@ a[href^="tel:"] {
 .hol .pic {
   position: relative;
   height: clamp(360px, 42vw, 600px);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: clip;
 }
 
 .hol .pic img {
   width: 100%;
   height: 100%;
+  max-width: 100%;
   object-fit: cover;
   clip-path: polygon(50% 0, 100% 30%, 100% 100%, 0 100%, 0 30%);
 }
@@ -1972,10 +2011,19 @@ a[href^="tel:"] {
   position: relative;
   padding: clamp(90px, 12vw, 130px) var(--pad);
   display: grid;
-  grid-template-columns: 1fr minmax(280px, 640px);
+  /* minmax(0, …) prevents nowrap children from forcing the page wider than the viewport */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 640px);
   gap: 50px;
   align-items: center;
   clip-path: polygon(0 50px, 100% 0, 100% 100%, 0 100%);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.conv > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .conv h2,
@@ -2031,6 +2079,7 @@ a[href^="tel:"] {
   gap: 16px;
   width: fit-content;
   max-width: 100%;
+  box-sizing: border-box;
   background: #fff;
   color: var(--ink);
   text-decoration: none;
@@ -2047,6 +2096,11 @@ a[href^="tel:"] {
 .estimate-banner u {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.estimate-banner span {
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .estimate-banner .ic {
@@ -2076,8 +2130,10 @@ a[href^="tel:"] {
     box-shadow: 6px 6px 0 var(--ink);
   }
 
+  /* Allow wrap — nowrap was forcing ~421px min-content and horizontal page scroll */
   .estimate-banner span {
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -2793,7 +2849,7 @@ a[href^="tel:"] {
   .conv,
   .hl-hero,
   .hl-cta-band {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .area .map {
     min-height: 420px;
@@ -2916,6 +2972,42 @@ a[href^="tel:"] {
     max-width: min(220px, calc(100% - 32px));
     padding: 10px 12px;
     font-size: 12px;
+  }
+
+  /* Long CTA labels were forcing horizontal overflow via white-space: nowrap */
+  .btn {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.15;
+    padding: 16px 22px;
+    font-size: 18px;
+  }
+
+  .hero .ctas,
+  .hol .ctas,
+  .sa-hero .ctas,
+  .sa-cta .ctas,
+  .ls-quote .ctas {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero .ctas .btn,
+  .hol .btn,
+  .pkg-card .btn {
+    width: 100%;
+  }
+
+  .pk,
+  .svc,
+  .tst,
+  .how,
+  .why,
+  .area,
+  .faq {
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: clip;
   }
 }
 
@@ -3162,12 +3254,20 @@ a[href^="tel:"] {
 .pkg-mobile {
   display: none;
   gap: 16px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .pkg-card {
   background: #fff;
   padding: 28px 24px;
   border-bottom: 4px solid var(--ink);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-x: clip;
 }
 
 .pkg-card.feat {
